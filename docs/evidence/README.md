@@ -52,3 +52,5 @@ CP642: [synthetic framebuffer conversion](../../research/2026-11/checkpoint-642.
 - [CP896-915 research update](../../research/2026-11/updates-896-915/README.md): 20 reviewed outcomes and primary hashes; no new native boot or complete replay bundle.
 
 - [CP916-935 research update](../../research/2026-11/updates-916-935/README.md): 20 reviewed outcomes and primary hashes; no new boot or complete replay bundle.
+
+- [CP936-955 research update](../../research/2026-11/updates-936-955/README.md): 20 reviewed outcomes and primary hashes; no new boot or complete replay bundle.

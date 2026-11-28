@@ -36,3 +36,5 @@ CP895 reaches 1,012 regenerated and 102 retained inputs. See the [CP876-895 repo
 CP915 reaches 1,050 regenerated and 64 retained inputs. See the [CP896-915 report](../../research/2026-11/updates-896-915/README.md).
 
 CP935 reaches 1,071 regenerated and 43 retained inputs. See the [CP916-935 report](../../research/2026-11/updates-916-935/README.md).
+
+CP955 reaches 1,091 regenerated and 23 retained inputs. See the [CP936-955 report](../../research/2026-11/updates-936-955/README.md).

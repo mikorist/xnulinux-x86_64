@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 935,
-  "documentation_through": 935,
+  "research_checkpoint": 955,
+  "documentation_through": 955,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 420,
-    "completed_windows": 21,
+    "completed_window_records": 440,
+    "completed_windows": 22,
     "partial_records": 18,
     "partial_window": [
-      918,
-      937
+      938,
+      957
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 438
+    "verified_primary_evidence_hashes": 458
   },
   "monograph": {
     "public_chapters": 47,
@@ -24,7 +24,8 @@
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
-    "complete_individual_ledger_records": 0
+    "complete_individual_ledger_records": 0,
+    "indexed_source_records_scope": "Historical published index snapshot; current journal and individual monograph coverage are separate."
   },
   "candidate": {
     "checkpoint": 602,
@@ -69,7 +70,10 @@
     "independent_source_stage_objects_cp915": 1046,
     "regenerated_objects_cp935": 1071,
     "retained_objects_cp935": 43,
-    "independent_source_stage_objects_cp935": 1067
+    "independent_source_stage_objects_cp935": 1067,
+    "regenerated_objects_cp955": 1091,
+    "retained_objects_cp955": 23,
+    "independent_source_stage_objects_cp955": 1087
   },
   "qualification": {
     "intel_observed_standalone": {
@@ -271,11 +275,23 @@
       "amd_clock_timer_admission": "HOLD",
       "clean_source_build": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_cp936_955": {
+      "new_regenerated_inputs": 20,
+      "iig_raw_implementations_matched": 17,
+      "iig_final_objects_regenerated": 10,
+      "retained_iig_objects": 7,
+      "project_header_identities_held": 2,
+      "retained_link_identity": true,
+      "native_hosted": "HOLD",
+      "amd_clock_timer_admission": "HOLD",
+      "clean_source_build": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
   "next": "Prioritize eligible hosted and AMD functional prerequisites; independently advance source reproduction, SDK and license work. Tahoe preparation remains active; implementation gate unchanged.",
   "references": {
-    "current_report": "research/2026-11/updates-916-935/README.md",
+    "current_report": "research/2026-11/updates-936-955/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -424,11 +440,11 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 935,
+    "as_of_checkpoint": 955,
     "historical_reproduction": {
-      "regenerated": 1071,
-      "independent_source_stage": 1067,
-      "retained": 43,
+      "regenerated": 1091,
+      "independent_source_stage": 1087,
+      "retained": 23,
       "total": 1114,
       "scope": "CP602 byte identity only"
     },
