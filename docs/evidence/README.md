@@ -54,3 +54,5 @@ CP642: [synthetic framebuffer conversion](../../research/2026-11/checkpoint-642.
 - [CP916-935 research update](../../research/2026-11/updates-916-935/README.md): 20 reviewed outcomes and primary hashes; no new boot or complete replay bundle.
 
 - [CP936-955 research update](../../research/2026-11/updates-936-955/README.md): 20 reviewed outcomes and primary hashes; no new boot or complete replay bundle.
+
+- [CP956-975 research update](../../research/2026-11/updates-956-975/README.md): 20 verified primary evidence identities; experimental replacement TCG startup only, not a complete replay bundle.

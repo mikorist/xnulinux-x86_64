@@ -1,6 +1,6 @@
 # Qualification matrix
 
-Snapshot: research documentation through CP955, 2026-11-28. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through CP975, 2026-11-28. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Snapshot: research documentation through CP955, 2026-11-28. Last closed regular 
 
 The latest research checkpoint must be consulted before using this snapshot for a public status announcement.
 
-The [project state manifest](../PROJECT-STATE.json) records the distinct current research, regular review, monograph and ordinary-boot boundaries. Twenty-two recorded 20-checkpoint windows through CP937 and 18 later records remain open; 458 primary hashes verified; verified evidence hashes are not equivalent to technical closure.
+The [project state manifest](../PROJECT-STATE.json) records the distinct current research, regular review, monograph and ordinary-boot boundaries. Twenty-three recorded 20-checkpoint windows through CP957 and 18 later records remain open; 478 primary hashes verified; verified evidence hashes are not equivalent to technical closure.
 
 ## Version target boundary
 
@@ -145,9 +145,13 @@ CP916-935: accepted regenerated inputs increased from 1,050 to 1,071 of 1,114 (9
 
 CP936-955: accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (97.94%); 23 remain retained. Of the 1,091 regenerated inputs, 1,087 have independent source-stage evidence. All 17 raw IIG implementation inputs match; ten final IIG objects were independently reproduced. Complete retained-input links match CP602 on both hosts. No new boot or runtime qualification. AMD clock return and timer delivery, clean-source build, native hosted execution, source licensing and release remain HOLD. [Research update](../research/2026-11/updates-936-955/README.md).
 
-**A: Historical reproduction.** 1,091/1,114 regenerated inputs; 23 retained. This is CP602 byte identity, not product completion.
+## CP956-975 scoped results
 
-**B: Functional Monterey.** CP627 remains the Intel-model standalone owned Darwin PID 1 control. Actual AMD clock return, timer delivery and ordinary admission remain HOLD.
+CP956-975: historical reproduction increased from 1,091 to 1,097 of 1,114 inputs (98.47%); 1,093 have independent source-stage evidence and 17 remain retained. Both retained-input links match CP602. A separate experimental pthread registration replacement passed dual-host compile/link, 144 synthetic cases and CP974 ordinary Broadwell-v2 TCG UP owned PID 1 console completion (92.09 and 91.61 seconds). CP975 inventories 255 compile inputs; license wording is not grant clearance. Actual provider/lifecycle and psynch regressions, native AMD admission, hosted execution, clean-source qualification and distribution remain HOLD. [CP956-975 research update](../research/2026-11/updates-956-975/README.md).
+
+**A: Historical reproduction.** 1,097/1,114 regenerated inputs; 17 retained. This is CP602 byte identity, not product completion.
+
+**B: Functional Monterey.** CP627 remains the historical Intel-model standalone owned Darwin PID 1 control; CP974 establishes separate replacement-kernel ordinary TCG startup on both development hosts. Actual AMD clock return, timer delivery and ordinary admission remain HOLD.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. CP899/900/911/912 are scoped userspace fixtures, not native hosted XNU. No execution architecture has been selected; A need not finish before eligible B/C work.
 

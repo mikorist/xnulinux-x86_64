@@ -38,3 +38,8 @@ CP915 reaches 1,050 regenerated and 64 retained inputs. See the [CP896-915 repor
 CP935 reaches 1,071 regenerated and 43 retained inputs. See the [CP916-935 report](../../research/2026-11/updates-916-935/README.md).
 
 CP955 reaches 1,091 regenerated and 23 retained inputs. See the [CP936-955 report](../../research/2026-11/updates-936-955/README.md).
+
+
+## CP975 update
+
+CP956-975: historical reproduction increased from 1,091 to 1,097 of 1,114 inputs (98.47%); 1,093 have independent source-stage evidence and 17 remain retained. Both retained-input links match CP602. A separate experimental pthread registration replacement passed dual-host compile/link, 144 synthetic cases and CP974 ordinary Broadwell-v2 TCG UP owned PID 1 console completion (92.09 and 91.61 seconds). CP975 inventories 255 compile inputs; license wording is not grant clearance. Actual provider/lifecycle and psynch regressions, native AMD admission, hosted execution, clean-source qualification and distribution remain HOLD. [CP956-975 research update](../../research/2026-11/updates-956-975/README.md).

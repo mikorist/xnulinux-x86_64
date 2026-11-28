@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 955,
-  "documentation_through": 955,
+  "research_checkpoint": 975,
+  "documentation_through": 975,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 440,
-    "completed_windows": 22,
+    "completed_window_records": 460,
+    "completed_windows": 23,
     "partial_records": 18,
     "partial_window": [
-      938,
-      957
+      958,
+      977
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 458
+    "verified_primary_evidence_hashes": 478
   },
   "monograph": {
     "public_chapters": 47,
@@ -73,7 +73,10 @@
     "independent_source_stage_objects_cp935": 1067,
     "regenerated_objects_cp955": 1091,
     "retained_objects_cp955": 23,
-    "independent_source_stage_objects_cp955": 1087
+    "independent_source_stage_objects_cp955": 1087,
+    "regenerated_objects_cp975": 1097,
+    "retained_objects_cp975": 17,
+    "independent_source_stage_objects_cp975": 1093
   },
   "qualification": {
     "intel_observed_standalone": {
@@ -287,11 +290,30 @@
       "amd_clock_timer_admission": "HOLD",
       "clean_source_build": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "pthread_replacement_cp974": {
+      "status": "PASS_SCOPED",
+      "hosts": [
+        "diya",
+        "Ryzen"
+      ],
+      "model": "Broadwell-v2 TCG UP",
+      "elapsed_seconds": [
+        92.09,
+        91.61
+      ],
+      "scope": "Separate experimental candidate, owned PID 1 console only; provider/lifecycle/psynch and license review HOLD"
+    },
+    "pthread_replacement_notices_cp975": {
+      "status": "PASS_SCOPED",
+      "compile_inputs": 255,
+      "apsl_2_wording": 240,
+      "scope": "Notice inventory only; distribution HOLD"
     }
   },
-  "next": "Prioritize eligible hosted and AMD functional prerequisites; independently advance source reproduction, SDK and license work. Tahoe preparation remains active; implementation gate unchanged.",
+  "next": "Prioritize eligible hosted and AMD functional prerequisites; continue replacement provider/lifecycle and psynch regressions and source-license acceptance. Tahoe preparation and all existing gates unchanged.",
   "references": {
-    "current_report": "research/2026-11/updates-936-955/README.md",
+    "current_report": "research/2026-11/updates-956-975/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -440,11 +462,11 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 955,
+    "as_of_checkpoint": 975,
     "historical_reproduction": {
-      "regenerated": 1091,
-      "independent_source_stage": 1087,
-      "retained": 23,
+      "regenerated": 1097,
+      "independent_source_stage": 1093,
+      "retained": 17,
       "total": 1114,
       "scope": "CP602 byte identity only"
     },
@@ -455,7 +477,8 @@
         "AMD clock return",
         "timer delivery",
         "ordinary admission"
-      ]
+      ],
+      "replacement_startup": "CP974 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD"
     },
     "hosted_monterey": {
       "status": "HOLD",

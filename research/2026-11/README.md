@@ -101,3 +101,5 @@ Reports cover the recorded November 2026 research; their scope and limits are st
 [CP916-935 chronological research update](updates-916-935/README.md).
 
 [CP936-955 chronological research update](updates-936-955/README.md).
+
+[CP956-975 chronological research update](updates-956-975/README.md).
