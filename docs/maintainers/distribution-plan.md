@@ -19,6 +19,10 @@ CP637 is the first scheduled layout and distribution readiness assessment, not a
 
 Stage A preparation can begin now; CP637 is the first readiness assessment. Stage A does not depend on clean-source reproduction of the entire XNU kernel or completion of AMD boot, because it distributes only separately qualified userspace tools. Stage B depends on the complete source/provenance and redistribution gates for its own contents. CP627 ordinary standalone completion is valuable evidence but does not itself clear Stage B. CP639 reproduced the full retained link with 28 regenerated and 1,086 retained objects; this is not a clean full-source build. Tahoe preparation continues without changing the hosted implementation entry gate.
 
+## Source remediation and licensing
+
+Apply the [source remediation policy](../../LICENSES/README.md#source-remediation-policy) to all source, generated inputs, dependencies and artifacts in the proposed package. Restore verified notices, use compatible licensed alternatives or genuinely independent implementations where necessary, and remove unnecessary components only after dependency and regression review. Preserve the GPL/APSL boundary and distinguish exact historical reproduction from a functional replacement. Keep affected artifacts on distribution HOLD until rights and applicable technical acceptance criteria are established. The policy does not authorize a release or close an existing HOLD.
+
 ## Release packaging
 
 Keep source, small synthetic input fixtures, build recipes, tests, documentation and manifests in Git. Put generated executables, archives and boot images in GitHub Release assets, not repeated binary commits. Use a distinct research prerelease tag such as research/monterey/cpNNN-tools or research/monterey/cpNNN-standalone only when the relevant gates pass and the exact public source commit is verified. No product version is allocated now.

@@ -17,3 +17,6 @@ at build time at a pinned release (kexts/free/corecrypto/mbedtls.rev) and used u
 Files without a comment syntax (JSON manifests, property lists, patches) are under the license of the directory they are in.
 
 Copyright (c) 2026 Heyang Zhou and contributors.
+
+XNULINUX source remediation and minimal kernel policy: see LICENSES/README.md.
+This engineering and distribution policy does not modify the applicable license grants.

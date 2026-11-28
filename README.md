@@ -337,6 +337,8 @@ The original discussion and earlier public milestone report are available in [up
 
 The x86_64 platform implementation is intended to be fully open source, including its required build tools and dependencies. The Linux FKI and XNU sides retain separate licensing and provenance: GPL-2.0-only and APSL-2.0 respectively, with file-specific licenses preserved. See [LICENSE](LICENSE) and [LICENSES](LICENSES/). License compatibility and source redistribution remain subject to review.
 
+Our [source remediation policy](LICENSES/README.md#source-remediation-policy) requires restoring verified original attribution, finding a compatible licensed replacement, independently implementing required capabilities where necessary, removing unnecessary code after dependency and regression review, and keeping unresolved essential components and affected artifacts on redistribution HOLD. It applies to all supported version targets, Intel and AMD, the kernel, Darwin runtime, SDK, toolchain and their dependencies. Successful builds do not establish redistribution rights.
+
 Proprietary macOS system components, libraries and applications are separate from the open-source platform implementation. No proprietary Apple system images or binaries are distributed by this project. Compatibility does not grant permission to use or redistribute proprietary software; applicable licenses and hardware restrictions must be respected.
 
 This project preserves the Git history and attribution of [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The original ARM64 project remains independently maintained by its authors. Its documentation and achievements are not presented as x86_64 results.
