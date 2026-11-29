@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 995,
-  "documentation_through": 995,
+  "research_checkpoint": 1015,
+  "documentation_through": 1015,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 480,
-    "completed_windows": 24,
+    "completed_window_records": 500,
+    "completed_windows": 25,
     "partial_records": 18,
     "partial_window": [
-      978,
-      997
+      998,
+      1017
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 498
+    "verified_primary_evidence_hashes": 518
   },
   "monograph": {
     "public_chapters": 47,
@@ -348,16 +348,17 @@
       "distribution": "HOLD"
     }
   },
-  "next": "Prioritize eligible hosted and AMD functional prerequisites; continue replacement provider/lifecycle and psynch regressions and source-license acceptance. Tahoe preparation and all existing gates unchanged.",
+  "next": "DP017 controlled diagnostic runtime observation; preserve Intel regression and AMD admission. Continue eligible independent hosted and source/license work.",
   "references": {
-    "current_report": "research/2026-11/updates-976-995/README.md",
+    "current_report": "research/2026-11/updates-996-1015/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
     "publication": "docs/maintainers/publication-workflow.md",
     "monograph": "research/monograph/README.md",
     "post_kernel_platform": "docs/post-kernel-platform.md",
-    "batch_workflow": "docs/maintainers/dual-host-batch-build.md"
+    "batch_workflow": "docs/maintainers/dual-host-batch-build.md",
+    "latency_measurements": "research/2026-11/updates-996-1015/benchmarks/README.md"
   },
   "version_targets": {
     "goal": "One XNULINUX; shared compatible platform and product layers; per-version and per-vendor qualification",
@@ -499,7 +500,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 995,
+    "as_of_checkpoint": 1015,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -515,12 +516,13 @@
         "timer delivery",
         "ordinary admission"
       ],
-      "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD"
+      "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
+      "latest_scoped_candidate": "DP013 ordinary Intel-model PID1 PASS; Milan admission rejection retained. DP016 separate diagnostic strict link only."
     },
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary architecture objective",
-      "latest_scoped_component": "CP912 userspace harness recovery; no native XNU",
+      "latest_scoped_component": "DP004-DP010 isolated Linux deadline, actual FKI and private source-backed XNU timer tests; native scheduler HOLD.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Reference only"
     }

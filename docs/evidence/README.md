@@ -57,3 +57,7 @@ CP642: [synthetic framebuffer conversion](../../research/2026-11/checkpoint-642.
 
 - [CP956-975 research update](../../research/2026-11/updates-956-975/README.md): 20 verified primary evidence identities; experimental replacement TCG startup only, not a complete replay bundle.
 - [CP976-995 research update](../../research/2026-11/updates-976-995/README.md). 20 verified primary identities; scoped results, not a replay bundle.
+
+## Research update: CP996 to DP016
+
+CP996 to DP016: independently verified HFS ancestry and license notice inventory; Linux-owned FKI deadline tests and ABBA tail measurements; corrected i386 timer caller, separate strict link and DP013 ordinary Intel-model PID 1 regression. Milan admission rejection remains expected. DP016 fresh VMM diagnostic objects linked offline; native AMD clock return, timer delivery, hosted scheduler and physical qualification remain HOLD. No new historical object admission or distribution clearance. [Chronology](../../research/2026-11/updates-996-1015/README.md). [Latency charts and data](../../research/2026-11/updates-996-1015/benchmarks/README.md).
