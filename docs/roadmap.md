@@ -46,13 +46,13 @@ CP477 extends early AMD discovery with independently tested clock, performance, 
 
 CP460 closes the native SRSO gate for the tested Ryzen Linux KVM component configuration. Guest TSA and CPU feature dependency are separate open items, as is Hyper-V SRSO exposure. Continue AMD machine-layer development; see [native AMD KVM qualification](../research/2026-11/hosted/native-amd-kvm.md).
 
-## Current research boundary (DP016)
+## Current research boundary (DP036)
 
 **Parallel priorities:** prioritize qualified hosted and AMD functional prerequisites, preserve CP627 Intel-model ordinary boot, continue independently eligible source regeneration; continue active Tahoe preparation; complete Stage A package review and common pinned native build; review outstanding technical windows in order. The approved post-kernel plan adds independent source/host-only preparation, not a requirement to finish graphics before kernel qualification.
 
 Earlier Milan TCG UP observations establish machine_init return and the RTC/lock-timeout observation boundary; CP622 separately records the explicit unqualified admission rejection. CP602 is the current retained standalone candidate, with six strict Broadwell reference passes. Prior early discovery, normal MCA and UP/FPU lifecycle milestones are historical completed scoped tests rather than the immediate next tasks.
 
-Next: establish the complete AMD clock lifecycle, timer delivery and CPU admission; progress toward full AMD standalone PID 1, retain Intel regression, and qualify SMP and physical execution separately. Hosted integration progresses independently when its prerequisites are eligible. Continue source provenance and public reproducibility independently. See [current report](../research/2026-11/updates-976-995/README.md) and [earlier retained-link report](../research/2026-11/hosted/commpage-reproduction-599-612.md). CP613-620 establish additional offline and build reproducibility evidence, not a new boot. See [chronological outcomes](../research/2026-11/checkpoint-613-620.md). The regular technical review remains open from CP498; chronological documentation through DP016 does not close it.
+Next: establish legitimate AMD timer delivery and CPU admission after DP020 scoped clock return; progress toward full AMD standalone PID 1, retain Intel regression, and qualify SMP and physical execution separately. Hosted integration progresses independently when its prerequisites are eligible. Continue source provenance and public reproducibility independently. See [current report](../research/2026-11/updates-1016-1035/README.md) and [earlier retained-link report](../research/2026-11/hosted/commpage-reproduction-599-612.md). CP613-620 establish additional offline and build reproducibility evidence, not a new boot. See [chronological outcomes](../research/2026-11/checkpoint-613-620.md). The regular technical review remains open from CP498; chronological documentation through DP036 does not close it.
 
 Historical CP621: an independent completion-evidence gap was identified: four ordinary smoke launches time out without a validated completion marker. The subsequent CP626/627 Intel-model control resolves that scoped evidence gap; AMD qualification remains separate. No new AMD clock return or boot is qualified. [CP621 report](../research/2026-11/checkpoint-621.md).
 
@@ -108,17 +108,17 @@ CP756-775: original Monterey declaration probes expose 18 missing generated user
 
 Prioritize actionable existing HOLD prerequisites, including independent kernel source regeneration, genuine Monterey SDK declarations, common native build environment and AMD/hosted qualification; review the oldest open technical window. Continue Tahoe preparation and Golden Gate feasibility research without changing implementation gates. [Research update](../research/2026-11/updates-756-775/README.md).
 
-## Current work after DP016
+## Current work after DP036
 
 Previous snapshot (CP936-955): accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (97.94%); 23 remain retained. Of the 1,091 regenerated inputs, 1,087 have independent source-stage evidence. All 17 raw IIG implementation inputs match; ten final IIG objects were independently reproduced. Complete retained-input links match CP602 on both hosts. No new boot or runtime qualification. AMD clock return and timer delivery, clean-source build, native hosted execution, source licensing and release remain HOLD. [Research update](../research/2026-11/updates-936-955/README.md).
 
-## Functional priorities after DP016
+## Functional priorities after DP036
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** CP627 remains the historical Intel-model standalone owned Darwin PID 1 control; CP974 and CP982 establish separate replacement-kernel ordinary TCG startup on both development hosts. Actual AMD clock return, timer delivery and ordinary admission remain HOLD.
+**B: Functional Monterey.** CP627 remains the historical Intel-model standalone owned Darwin PID 1 control; CP974 and CP982 establish separate replacement-kernel ordinary TCG startup on both development hosts. DP020 establishes dual-host scoped Milan-model clock return; DP025 reaches Intel-model PID 1 with the separate HFS candidate. AMD timer delivery and ordinary admission remain HOLD.
 
-**C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. CP899/900/911/912 are scoped userspace fixtures, not native hosted XNU. No execution architecture has been selected; A need not finish before eligible B/C work.
+**C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP036 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, and fixed Mach-O C ABI execution with actual service snapshots. Native Darwin startup and live service dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 
 The intended product runs on the same physical Intel or AMD CPU as its Linux host, without mandatory conventional VM or instruction emulation. Linux retains hardware ownership. Real GPU acceleration through qualified Linux graphics infrastructure and maximum practical measured performance are goals, not demonstrated capabilities. Desktop may be the primary fullscreen startup session; Headless and Seamless remain separate modes of the shared runtime. Prefer compact maintainable code, mature host services, measured memory and runtime cost, focused defect regressions and preserved negative evidence. Lossless distribution compression is separate from runtime optimization. No fixed performance ratio, universal device support, bug-free claim or new release gate.
 
@@ -132,3 +132,7 @@ CP976-995: historical reproduction increased to 1,099/1,114 inputs (98.65%); 1,0
 ## Research update: CP996 to DP016
 
 CP996 to DP016: independently verified HFS ancestry and license notice inventory; Linux-owned FKI deadline tests and ABBA tail measurements; corrected i386 timer caller, separate strict link and DP013 ordinary Intel-model PID 1 regression. Milan admission rejection remains expected. DP016 fresh VMM diagnostic objects linked offline; native AMD clock return, timer delivery, hosted scheduler and physical qualification remain HOLD. No new historical object admission or distribution clearance. [Chronology](../research/2026-11/updates-996-1015/README.md). [Latency charts and data](../research/2026-11/updates-996-1015/benchmarks/README.md).
+
+## Research update: DP017 to DP036
+
+DP017-DP036: dual-host Milan-model diagnostic clock return PASS_SCOPED; Intel LAPIC timer return observed; AMD timer delivery and ordinary admission HOLD. Separate resident HFS registration candidate reached Intel-model owned PID 1 at 92.08 s; teardown remains open. Isolated Linux guest FKI, private IPC, thread/stack and page lifetime tests progressed to fixed RX Mach-O code using original Libplatform routines, historical hostcalls, and current FKI read-only service snapshots. Ten prepublication cancellations and sixteen normal child regressions passed. No native hosted Darwin process, live syscall dispatch, pmap, physical qualification or distribution clearance. [Chronology](../research/2026-11/updates-1016-1035/README.md).
