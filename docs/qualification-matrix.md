@@ -1,6 +1,6 @@
 # Qualification matrix
 
-Snapshot: research documentation through CP975, 2026-11-28. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through CP995, 2026-11-29. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Snapshot: research documentation through CP975, 2026-11-28. Last closed regular 
 
 The latest research checkpoint must be consulted before using this snapshot for a public status announcement.
 
-The [project state manifest](../PROJECT-STATE.json) records the distinct current research, regular review, monograph and ordinary-boot boundaries. Twenty-three recorded 20-checkpoint windows through CP957 and 18 later records remain open; 478 primary hashes verified; verified evidence hashes are not equivalent to technical closure.
+The [project state manifest](../PROJECT-STATE.json) records the distinct current research, regular review, monograph and ordinary-boot boundaries. Twenty-four recorded 20-checkpoint windows through CP977 and 18 later records remain open; 498 primary hashes verified; verified evidence hashes are not equivalent to technical closure.
 
 ## Version target boundary
 
@@ -149,9 +149,11 @@ CP936-955: accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (9
 
 CP956-975: historical reproduction increased from 1,091 to 1,097 of 1,114 inputs (98.47%); 1,093 have independent source-stage evidence and 17 remain retained. Both retained-input links match CP602. A separate experimental pthread registration replacement passed dual-host compile/link, 144 synthetic cases and CP974 ordinary Broadwell-v2 TCG UP owned PID 1 console completion (92.09 and 91.61 seconds). CP975 inventories 255 compile inputs; license wording is not grant clearance. Actual provider/lifecycle and psynch regressions, native AMD admission, hosted execution, clean-source qualification and distribution remain HOLD. [CP956-975 research update](../research/2026-11/updates-956-975/README.md).
 
-**A: Historical reproduction.** 1,097/1,114 regenerated inputs; 17 retained. This is CP602 byte identity, not product completion.
+CP976-995: historical reproduction increased to 1,099/1,114 inputs (98.65%); 1,095 independently reconstructed source-stage inputs, 15 retained. CP985 reproduced both provider objects and the exact CP602 link on both hosts. CP982 reached owned diagnostic PID 1 in ordinary Broadwell-v2 TCG UP on both hosts with the separate standard integer header candidate (92.35 and 91.61 seconds). CP986 ordered-dependency HOLD and CP987 failed trace assertions remain recorded; CP988/989 explain the trace omission and verify scoped layouts. CP995 confirms pinned LLVM header and license-text provenance, not distribution clearance. Actual provider/lifecycle and psynch, AMD admission, native hosted, clean-source and distribution gates remain HOLD. [CP976-995 research update](../research/2026-11/updates-976-995/README.md).
 
-**B: Functional Monterey.** CP627 remains the historical Intel-model standalone owned Darwin PID 1 control; CP974 establishes separate replacement-kernel ordinary TCG startup on both development hosts. Actual AMD clock return, timer delivery and ordinary admission remain HOLD.
+**A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
+
+**B: Functional Monterey.** CP627 remains the historical Intel-model standalone owned Darwin PID 1 control; CP974 and CP982 establish separate replacement-kernel ordinary TCG startup on both development hosts. Actual AMD clock return, timer delivery and ordinary admission remain HOLD.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. CP899/900/911/912 are scoped userspace fixtures, not native hosted XNU. No execution architecture has been selected; A need not finish before eligible B/C work.
 

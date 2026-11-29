@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 975,
-  "documentation_through": 975,
+  "research_checkpoint": 995,
+  "documentation_through": 995,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 460,
-    "completed_windows": 23,
+    "completed_window_records": 480,
+    "completed_windows": 24,
     "partial_records": 18,
     "partial_window": [
-      958,
-      977
+      978,
+      997
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 478
+    "verified_primary_evidence_hashes": 498
   },
   "monograph": {
     "public_chapters": 47,
@@ -76,7 +76,10 @@
     "independent_source_stage_objects_cp955": 1087,
     "regenerated_objects_cp975": 1097,
     "retained_objects_cp975": 17,
-    "independent_source_stage_objects_cp975": 1093
+    "independent_source_stage_objects_cp975": 1093,
+    "regenerated_objects_cp985": 1099,
+    "retained_objects_cp985": 15,
+    "independent_source_stage_objects_cp985": 1095
   },
   "qualification": {
     "intel_observed_standalone": {
@@ -309,11 +312,45 @@
       "compile_inputs": 255,
       "apsl_2_wording": 240,
       "scope": "Notice inventory only; distribution HOLD"
+    },
+    "pthread_stdint_alternative_cp982": {
+      "status": "PASS_SCOPED",
+      "model": "Broadwell-v2 TCG UP",
+      "hosts": [
+        "diya",
+        "Ryzen"
+      ],
+      "elapsed_seconds": [
+        92.35,
+        91.61
+      ],
+      "scope": "Owned diagnostic PID 1; provider lifecycle, psynch, native AMD, hosted, SMP, distribution HOLD"
+    },
+    "pthread_provider_cp985": {
+      "status": "PASS_SCOPED_HISTORICAL_REPRODUCTION",
+      "objects": 2,
+      "full_cp602_link_match_both_hosts": true,
+      "runtime": "HOLD",
+      "license": "HOLD"
+    },
+    "pthread_provider_alternative_cp986": {
+      "status": "HOLD_ORDERED_DEPENDENCIES",
+      "changed_positions": 21,
+      "nondebug_comparison": "PASS_SCOPED",
+      "failed_full_trace_cp987": true,
+      "cp988_availability_explanation": "PASS_SCOPED",
+      "cp989_record_layouts": "PASS_SCOPED",
+      "independent_acceptance": "HOLD"
+    },
+    "llvm_header_provenance_cp995": {
+      "status": "PASS_SCOPED",
+      "notice": "Apache-2.0 WITH LLVM-exception",
+      "distribution": "HOLD"
     }
   },
   "next": "Prioritize eligible hosted and AMD functional prerequisites; continue replacement provider/lifecycle and psynch regressions and source-license acceptance. Tahoe preparation and all existing gates unchanged.",
   "references": {
-    "current_report": "research/2026-11/updates-956-975/README.md",
+    "current_report": "research/2026-11/updates-976-995/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -462,11 +499,11 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 975,
+    "as_of_checkpoint": 995,
     "historical_reproduction": {
-      "regenerated": 1097,
-      "independent_source_stage": 1093,
-      "retained": 17,
+      "regenerated": 1099,
+      "independent_source_stage": 1095,
+      "retained": 15,
       "total": 1114,
       "scope": "CP602 byte identity only"
     },
@@ -478,7 +515,7 @@
         "timer delivery",
         "ordinary admission"
       ],
-      "replacement_startup": "CP974 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD"
+      "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD"
     },
     "hosted_monterey": {
       "status": "HOLD",

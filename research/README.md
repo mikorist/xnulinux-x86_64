@@ -66,6 +66,9 @@ The [public metadata validator regression](../tests/hosted/monterey/mach-header-
 
 These records support the [XNU for the PC philosophy](../docs/project-philosophy.md). Historical Intel-specific results retain their original scope.
 
+
+[CP976-995 research update](2026-11/updates-976-995/README.md).
+
 ---
 
 <p align="center">
