@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1035,
-  "documentation_through": 1035,
+  "research_checkpoint": 1055,
+  "documentation_through": 1055,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 520,
-    "completed_windows": 26,
+    "completed_window_records": 540,
+    "completed_windows": 27,
     "partial_records": 18,
     "partial_window": [
-      1018,
-      1037
+      1038,
+      1057
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 538
+    "verified_primary_evidence_hashes": 558
   },
   "monograph": {
     "public_chapters": 47,
@@ -356,11 +356,21 @@
       "snapshot_rollbacks": 10,
       "native_hosted": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp037_dp056": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "typed_live_diagnostic": "PASS_SCOPED_TCG",
+      "actual_exec_descriptor_controls": 32,
+      "milan_worker_page_ownership": "PASS_SCOPED_TCG",
+      "sdk_clock_priv_header": "PASS_SCOPED_GENERATION_ONLY",
+      "native_hosted": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
-  "next": "Advance eligible hosted execution, AMD timer/admission and source/license prerequisites; retain all physical and distribution gates.",
+  "next": "Advance controlled hosted execution, legitimate AMD timer/admission, SDK consumer and independent source/license prerequisites; retain all physical and distribution gates.",
   "references": {
-    "current_report": "research/2026-11/updates-1016-1035/README.md",
+    "current_report": "research/2026-11/updates-1036-1055/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -510,7 +520,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1035,
+    "as_of_checkpoint": 1055,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -532,7 +542,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary architecture objective",
-      "latest_scoped_component": "DP027-DP036 Linux guest FKI, private IPC/thread/stack/page lifecycle and fixed RX Mach-O C ABI snapshot consumption and rollback. Native hosted execution HOLD.",
+      "latest_scoped_component": "DP037-DP056 isolated Broadwell/Milan TCG fixed Mach-O and typed FKI diagnostics, descriptor exec and worker memory controls; native hosted execution HOLD.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Reference only"
     }
