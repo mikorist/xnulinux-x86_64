@@ -4,6 +4,12 @@
 
 **Software freedom is an architectural requirement.**
 
+The compiler may ignore copyright. We don't.
+
+If we cannot free it, we replace it. If we cannot replace it, we rewrite it. If we cannot justify it, we do not ship it.
+
+Any replacement or independent implementation must satisfy the actual licensing, provenance and technical review gates below.
+
 XNULINUX aims to preserve the freedom to run the software for any purpose, study and modify it using its preferred source form, redistribute copies, and distribute modified versions under the applicable license terms. Free means freedom, not price. This policy does not change existing grants or imply FSF endorsement or certification.
 
 ## Release gates

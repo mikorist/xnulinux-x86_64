@@ -6,6 +6,8 @@
 
 **XNU for the PC. One platform, multiple XNU versions, Intel and AMD.**
 
+**Your PC. Your kernel. Your freedom.**
+
 *GNU's Not Unix. XNU's Not Unix. XNU is not Linux. Hence XNULINUX.*
 
 **[Start here](docs/getting-started.md) · [Status](#current-status) · [Architecture](docs/architecture.md) · [Tests](tests/README.md) · [Evidence](docs/evidence/README.md) · [Documentation](docs/README.md)**
@@ -284,6 +286,8 @@ The historical reports are edited accounts of recorded experiments; they are not
 
 
 > If you’re in a hurry, remember: The compiler may ignore copyright. We don't.
+
+**🐃 GNU's Not Unix. XNU's Not Unix. Paranoia is a feature.**
 
 <p align="center">
   <sub>Support the maintainer via the existing <a href="https://diyaudio.rs/">diyAudio.rs</a> donation button. Thank you!</sub>

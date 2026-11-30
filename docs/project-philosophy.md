@@ -2,6 +2,10 @@
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 
+**Your PC. Your kernel. Your freedom.**
+
+Software freedom is an architectural requirement. See [license compliance](../LICENSE-COMPLIANCE.md).
+
 The long-term goal of XNULINUX is to eliminate the need for traditional Hackintosh setups by leveraging the existing Linux hardware infrastructure and bringing XNU to standard x86_64 PC hardware.
 
 Rather than making a PC pretend to be a Mac, we aim to make XNU work with the PC as it is.
@@ -21,6 +25,8 @@ GNU's Not Unix. XNU's Not Unix. XNU is not Linux. XNULINUX is what we call the a
 ## The name
 
 GNU's Not Unix. XNU's Not Unix. XNU is not Linux. Hence XNULINUX.
+
+**🐃 Paranoia is a feature.**
 
 The humor ends where the technical distinction begins: Linux remains the host kernel, XNU retains its own semantics, and GNU userspace is neither a requirement nor a target for replacement.
 
