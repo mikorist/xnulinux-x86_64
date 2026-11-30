@@ -19,6 +19,12 @@ XNULINUX is an independent experimental open-source project building a PC-orient
 > [!IMPORTANT]
 > **Research project, not an installable release.** Ordinary standalone execution of an owned Darwin PID 1 test program has been demonstrated under Intel-model emulation on both development hosts. Complete AMD boot, physical Linux-hosted XNU, Apple launchd and macOS application execution are not yet qualified.
 
+## Two parallel boot paths
+
+![Two parallel XNULINUX boot research paths](docs/assets/parallel-boot.svg)
+
+**Linux-hosted XNU (FKI)** remains the primary product architecture: boot Linux directly on physical Intel/AMD PCs, then start the qualified XNU/Darwin runtime. In parallel, **direct standalone XNU boot** is an active research priority: investigate GNU GRUB as a free boot path and prepare a reproducible removable-media diagnostic candidate for physical Intel and AMD testing. This does not require waiting for FKI completion. Physical standalone boot via GRUB and complete hosted execution remain unqualified; no live image is offered yet. See [boot research roadmap](docs/roadmap.md#parallel-boot-research).
+
 ## Start here
 
 **Follow the project:** [Official website](https://xnulinux.mikorist.com/) · [Discussions](https://github.com/mikorist/xnulinux-x86_64/discussions) · [Contributing](CONTRIBUTING.md). Star or watch the repository for future milestones and releases.

@@ -46,6 +46,19 @@ CP477 extends early AMD discovery with independently tested clock, performance, 
 
 CP460 closes the native SRSO gate for the tested Ryzen Linux KVM component configuration. Guest TSA and CPU feature dependency are separate open items, as is Hyper-V SRSO exposure. Continue AMD machine-layer development; see [native AMD KVM qualification](../research/2026-11/hosted/native-amd-kvm.md).
 
+## Parallel boot research
+
+The project actively pursues two separate boot paths alongside existing Intel/AMD development and source reproduction. Linux-hosted FKI remains the primary product architecture. Direct standalone XNU boot is a parallel engineering priority, not a prerequisite for hosted work or a replacement for it.
+
+![Parallel boot paths](assets/parallel-boot.svg)
+
+| Path | Next research objective |
+| --- | --- |
+| Linux-hosted | GRUB selects Linux on physical Intel or AMD hardware, then the qualified FKI/XNU runtime; investigate Desktop, Headless and Diagnostic profiles |
+| Standalone | Review GNU GRUB XNU loader compatibility with the Monterey candidate, validate a project-owned diagnostic fixture in isolation, then independently qualify physical Intel and AMD boot |
+
+Prepare a reproducible, legally eligible removable-media live diagnostic candidate as early as readiness permits. Record firmware mode, hardware, source pins, artifact hashes, recovery procedure and actual results. Physical testing requires a reviewed, reversible procedure; preserve installed systems. No mandatory OpenCore, proprietary bootloader or conventional VM is the target, not an established capability. Physical standalone GRUB boot, full hosted boot and distribution clearance remain unqualified. See [architecture](architecture.md#boot-paths).
+
 ## Current research boundary (DP076)
 
 **Parallel priorities:** prioritize qualified hosted and AMD functional prerequisites, preserve CP627 Intel-model ordinary boot, continue independently eligible source regeneration; continue active Tahoe preparation; complete Stage A package review and common pinned native build; review outstanding technical windows in order. The approved post-kernel plan adds independent source/host-only preparation, not a requirement to finish graphics before kernel qualification.

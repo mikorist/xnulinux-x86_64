@@ -22,6 +22,12 @@ flowchart TD
 
 *Proposed architecture, not a demonstrated end-to-end implementation.*
 
+## Boot paths
+
+![Parallel boot paths](assets/parallel-boot.svg)
+
+Both paths are active engineering priorities. The Linux-hosted product boots Linux on the physical PC and starts XNU through FKI; Linux retains hardware ownership. Direct standalone research evaluates GNU GRUB loading an XNU diagnostic environment without a running Linux host. Test Intel and AMD independently; neither path is qualified end to end on physical PCs. See [parallel boot research](roadmap.md#parallel-boot-research).
+
 ## Platform layers
 
 The architecture is intended as a complete PC-oriented compatibility platform, beyond the initial architecture port. A vendor-aware machine layer handles actual CPU identity, cache geometry, topology, time and processor-resource contracts. A common hosted execution and FKI boundary must preserve Linux ownership; a shared Darwin runtime provides the intended application modes. Each layer has independent acceptance criteria. See [platform scope and evidence](platform-scope.md).
