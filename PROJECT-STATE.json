@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1055,
-  "documentation_through": 1055,
+  "research_checkpoint": 1075,
+  "documentation_through": 1075,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 540,
-    "completed_windows": 27,
+    "completed_window_records": 560,
+    "completed_windows": 28,
     "partial_records": 18,
     "partial_window": [
-      1038,
-      1057
+      1058,
+      1077
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 558
+    "verified_primary_evidence_hashes": 578
   },
   "monograph": {
     "public_chapters": 47,
@@ -366,11 +366,26 @@
       "native_hosted": "HOLD",
       "amd_timer_delivery": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp057_dp076": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "sdk_mig_declarations": "PASS_SCOPED_SYNTAX",
+      "fki_owned_child_lifecycle": "PASS_SCOPED_TCG_INTEL_HOST_ONLY",
+      "sdk_provider_flat_link": "PASS_SCOPED_DUAL_HOST",
+      "defined_external_symbols": 140,
+      "unresolved_imports": 35,
+      "ordered_link_inputs": 47,
+      "coreentitlements_source_specific_grant": "HOLD",
+      "full_sdk": "HOLD",
+      "runtime": "HOLD",
+      "native_hosted": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
-  "next": "Advance controlled hosted execution, legitimate AMD timer/admission, SDK consumer and independent source/license prerequisites; retain all physical and distribution gates.",
+  "next": "Advance eligible controlled hosted execution and legitimate AMD timer/admission prerequisites independently; continue version-correct free SDK/runtime providers and source-license remediation. All existing qualification and distribution gates remain.",
   "references": {
-    "current_report": "research/2026-11/updates-1036-1055/README.md",
+    "current_report": "research/2026-11/updates-1056-1075/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -520,7 +535,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1055,
+    "as_of_checkpoint": 1075,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -542,7 +557,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary architecture objective",
-      "latest_scoped_component": "DP037-DP056 isolated Broadwell/Milan TCG fixed Mach-O and typed FKI diagnostics, descriptor exec and worker memory controls; native hosted execution HOLD.",
+      "latest_scoped_component": "DP062 isolated Broadwell-v2 TCG SMP4 owned-child completion and exit deadline controls; no native hosted execution. DP027-DP056 historical component scope unchanged.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Reference only"
     }

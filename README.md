@@ -40,7 +40,7 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP056 | November 29, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-11/updates-1036-1055/README.md)**
+**DP076 | November 30, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-11/updates-1056-1075/README.md)**
 
 | Research milestone | Evidence |
 | --- | --- |
@@ -55,6 +55,7 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 | Research tools distribution | CP742-770: scoped source packages, shared-input object and sanitizer checks PASS; full binary/release HOLD |
 | Post-kernel platform | CP661-689: graphics inventory and synthetic fixtures; full frameworks/display HOLD |
 | Versioned open SDK | CP754: 249 staged headers; declarations only |
+| Monterey SDK/runtime providers | DP076: identical dual-host relocatable link, 140 external definitions, 35 unresolved imports; execution HOLD |
 | Clean-source build and complete hosted runtime | HOLD |
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
@@ -80,6 +81,10 @@ DP017-DP036: dual-host Milan-model diagnostic clock return PASS_SCOPED; Intel LA
 ### Research update: DP037 to DP056
 
 DP037-DP056: fixed hosted Mach-O entry and current FKI elapsed diagnostics advanced through capacity recovery, loan lifetime, typed replies and bounded parsing. Broadwell and Milan TCG guest diagnostics passed, including actual exec descriptor closure and worker page ownership. Eight guest boots measured retained-descriptor callback overhead; no physical performance claim. Dual-host userspace EINTR deadline reference passed. HFS converter accounting and pthread dependency marker audit remain scoped; the original Monterey Libsyscall clock_priv.h generation matched historical bytes, but consumer qualification remains open. Native Darwin execution, native AMD timer delivery and admission, production recovery, VM/pmap, source-license and distribution gates remain HOLD. [Chronology](research/2026-11/updates-1036-1055/README.md).
+
+### Latest research: DP057 to DP076
+
+DP057-DP076 advances version-matched Monterey MIG declarations, actual userspace provider objects and flat relocatable linking (140 external definitions, 35 unresolved imports at DP076). Dual-host object identity does not establish execution or distribution rights. DP062 isolated Intel-model Linux guest lifecycle controls passed; native hosted execution and AMD timer/admission remain open. Seven CoreEntitlements inputs remain under source-specific license HOLD. Historical reproduction counts are unchanged. [Chronology](research/2026-11/updates-1056-1075/README.md).
 
 **Reading the results:** PASS means the stated test passed, not that the entire platform works. HOLD means qualification is incomplete. Planned means an intended feature, not a supported one.
 
@@ -176,9 +181,9 @@ CPU-specific behavior is selected by detected capabilities and vendor-aware adap
 
 ## Detailed engineering status
 
-**Current published research snapshot: November 29, 2026, DP056. Last closed regular integration review: CP497.**
+**Current published research snapshot: November 30, 2026, DP076. Last closed regular integration review: CP497.**
 
-The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. Twenty-seven recorded 20-checkpoint windows (CP498-1037) remain open for technical review, with 18 subsequent checkpoints; all 558 primary evidence hashes were verified. Historical chapters and full individual evidence clearance are tracked separately.
+The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. Twenty-eight recorded 20-checkpoint evidence windows (CP498-1057), with 18 subsequent checkpoints; 578 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
 
 CP936-955: accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (97.94%); 23 remain retained. Of the 1,091 regenerated inputs, 1,087 have independent source-stage evidence. All 17 raw IIG implementation inputs match; ten final IIG objects were independently reproduced. Complete retained-input links match CP602 on both hosts. No new boot or runtime qualification. AMD clock return and timer delivery, clean-source build, native hosted execution, source licensing and release remain HOLD. [CP936-955 research update](research/2026-11/updates-936-955/README.md).
 
