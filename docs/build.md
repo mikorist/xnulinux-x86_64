@@ -39,7 +39,7 @@ CP616-617 independently recompiled three retained source units and relinked the 
 
 The [Monterey descriptor](../targets/monterey/target.json) records the retained source pin, toolchain identity and four CP626/627 artifacts. CP629 validates identity offline on both hosts and rejects nine negative controls each. It is not a generic build recipe. Tahoe is in active preparation, with build and implementation gates unchanged; use separate version-specific inputs and qualify build orchestration before advertising it. See [version targets](version-targets.md).
 
-## Retained-input boundary through DP076
+## Retained-input boundary through DP096
 
 CP639 independently regenerates 28 of the 1,114 link inputs across both hosts, with the remaining 1,086 retained; the exact CP602 executable is reproduced. CP640 compares 25 utility units and 186 directly pinned source dependencies against Tahoe; only three units have all directly pinned dependencies identical, and all 25 also depend on generated/exported/toolchain inputs. Neither result establishes a full clean-source build or Tahoe compilation. See [CP639](../research/2026-11/checkpoint-639.md) and [CP640](../research/2026-11/checkpoint-640.md).
 
@@ -72,3 +72,7 @@ DP037-DP056: fixed hosted Mach-O entry and current FKI elapsed diagnostics advan
 ## Research update: DP057 to DP076
 
 DP057-DP076 advances version-matched Monterey MIG declarations, actual userspace provider objects and flat relocatable linking (140 external definitions, 35 unresolved imports at DP076). Dual-host object identity does not establish execution or distribution rights. DP062 isolated Intel-model Linux guest lifecycle controls passed; native hosted execution and AMD timer/admission remain open. Seven CoreEntitlements inputs remain under source-specific license HOLD. Historical reproduction counts are unchanged. [Chronology](../research/2026-11/updates-1056-1075/README.md).
+
+## Research update: DP077 to DP096
+
+DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host relocatable link (177 external definitions, 46 unresolved imports); compatible allocator feature dependencies remain HOLD. DP080-DP096 advanced direct GNU GRUB BIOS/EFI64 standalone diagnostics in Broadwell-v2 TCG UP from loader acceptance to kernel entry, measured early TSC initialization, virtual-memory startup, revision-correct ACPI discovery and standard LAPIC initialization. No timer delivery, GRUB PID 1, physical boot, complete AMD or native hosted qualification is established in this reporting window. Historical reproduction and source/license gates are unchanged. [Chronology](../research/2026-11/updates-1076-1095/README.md).

@@ -73,7 +73,7 @@ Adding a version target must extend the existing platform rather than duplicate 
 
 The repository layout in the version-target entry plan was approved by the owner on November 27, 2026. Introduce it incrementally without invalidating existing builds or moving historical artifacts.
 
-## Hosted-first architecture review (CP915; status updated through DP076)
+## Hosted-first architecture review (CP915; status updated through DP096)
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
@@ -110,3 +110,12 @@ DP037-DP056: fixed hosted Mach-O entry and current FKI elapsed diagnostics advan
 ## Research update: DP057 to DP076
 
 DP057-DP076 advances version-matched Monterey MIG declarations, actual userspace provider objects and flat relocatable linking (140 external definitions, 35 unresolved imports at DP076). Dual-host object identity does not establish execution or distribution rights. DP062 isolated Intel-model Linux guest lifecycle controls passed; native hosted execution and AMD timer/admission remain open. Seven CoreEntitlements inputs remain under source-specific license HOLD. Historical reproduction counts are unchanged. [Chronology](../research/2026-11/updates-1056-1075/README.md).
+
+## Unified core and direct boot boundary
+
+One kernel core. Four independently qualified execution modes: Intel standalone, AMD standalone, Intel hosted and AMD hosted. No custom bootloader required is the design objective, not a qualified capability. Standalone XNU discovers PC resources through standard platform interfaces. Hosted XNU uses Linux/FKI services and preserves Linux hardware ownership. The two upstream-oriented GRUB compiler flag corrections are not XNULINUX-specific modules.
+
+
+## Research update: DP077 to DP096
+
+DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host relocatable link (177 external definitions, 46 unresolved imports); compatible allocator feature dependencies remain HOLD. DP080-DP096 advanced direct GNU GRUB BIOS/EFI64 standalone diagnostics in Broadwell-v2 TCG UP from loader acceptance to kernel entry, measured early TSC initialization, virtual-memory startup, revision-correct ACPI discovery and standard LAPIC initialization. No timer delivery, GRUB PID 1, physical boot, complete AMD or native hosted qualification is established in this reporting window. Historical reproduction and source/license gates are unchanged. [Chronology](../research/2026-11/updates-1076-1095/README.md).

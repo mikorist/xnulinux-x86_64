@@ -59,13 +59,17 @@ The project actively pursues two separate boot paths alongside existing Intel/AM
 
 Prepare a reproducible, legally eligible removable-media live diagnostic candidate as early as readiness permits. Record firmware mode, hardware, source pins, artifact hashes, recovery procedure and actual results. Physical testing requires a reviewed, reversible procedure; preserve installed systems. No mandatory OpenCore, proprietary bootloader or conventional VM is the target, not an established capability. Physical standalone GRUB boot, full hosted boot and distribution clearance remain unqualified. See [architecture](architecture.md#boot-paths).
 
-## Current research boundary (DP076)
+## Current research boundary (DP096)
+
+Continue deferred LAPIC calibration and timer delivery/return in the isolated GRUB diagnostic; qualify clock epoch, EFI runtime, negative cases, CP627 regression and RAMDisk ABI. Independently advance eligible AMD, hosted FKI and source/license work.
+
+The shared kernel core and four execution-mode objective do not imply four qualified products.
 
 **Parallel priorities:** prioritize qualified hosted and AMD functional prerequisites, preserve CP627 Intel-model ordinary boot, continue independently eligible source regeneration; continue active Tahoe preparation; complete Stage A package review and common pinned native build; review outstanding technical windows in order. The approved post-kernel plan adds independent source/host-only preparation, not a requirement to finish graphics before kernel qualification.
 
 Earlier Milan TCG UP observations establish machine_init return and the RTC/lock-timeout observation boundary; CP622 separately records the explicit unqualified admission rejection. CP602 is the current retained standalone candidate, with six strict Broadwell reference passes. Prior early discovery, normal MCA and UP/FPU lifecycle milestones are historical completed scoped tests rather than the immediate next tasks.
 
-Next: establish legitimate AMD timer delivery and CPU admission after DP020 scoped clock return; progress toward full AMD standalone PID 1, retain Intel regression, and qualify SMP and physical execution separately. Hosted integration progresses independently when its prerequisites are eligible. Continue source provenance and public reproducibility independently. See [current report](../research/2026-11/updates-1016-1035/README.md) and [earlier retained-link report](../research/2026-11/hosted/commpage-reproduction-599-612.md). CP613-620 establish additional offline and build reproducibility evidence, not a new boot. See [chronological outcomes](../research/2026-11/checkpoint-613-620.md). The regular technical review remains open from CP498; chronological documentation through DP036 does not close it.
+Next: establish legitimate AMD timer delivery and CPU admission after DP020 scoped clock return; progress toward full AMD standalone PID 1, retain Intel regression, and qualify SMP and physical execution separately. Hosted integration progresses independently when its prerequisites are eligible. Continue source provenance and public reproducibility independently. See [current report](../research/2026-11/updates-1016-1035/README.md) and [earlier retained-link report](../research/2026-11/hosted/commpage-reproduction-599-612.md). CP613-620 establish additional offline and build reproducibility evidence, not a new boot. See [chronological outcomes](../research/2026-11/checkpoint-613-620.md). The regular technical review remains open from CP498; chronological documentation through DP096 does not close it.
 
 Historical CP621: an independent completion-evidence gap was identified: four ordinary smoke launches time out without a validated completion marker. The subsequent CP626/627 Intel-model control resolves that scoped evidence gap; AMD qualification remains separate. No new AMD clock return or boot is qualified. [CP621 report](../research/2026-11/checkpoint-621.md).
 
@@ -121,11 +125,11 @@ CP756-775: original Monterey declaration probes expose 18 missing generated user
 
 Prioritize actionable existing HOLD prerequisites, including independent kernel source regeneration, genuine Monterey SDK declarations, common native build environment and AMD/hosted qualification; review the oldest open technical window. Continue Tahoe preparation and Golden Gate feasibility research without changing implementation gates. [Research update](../research/2026-11/updates-756-775/README.md).
 
-## Current work after DP076
+## Historical work through DP076
 
 Previous snapshot (CP936-955): accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (97.94%); 23 remain retained. Of the 1,091 regenerated inputs, 1,087 have independent source-stage evidence. All 17 raw IIG implementation inputs match; ten final IIG objects were independently reproduced. Complete retained-input links match CP602 on both hosts. No new boot or runtime qualification. AMD clock return and timer delivery, clean-source build, native hosted execution, source licensing and release remain HOLD. [Research update](../research/2026-11/updates-936-955/README.md).
 
-## Functional priorities after DP076
+## Functional priorities after DP096
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
@@ -158,3 +162,7 @@ DP037-DP056: fixed hosted Mach-O entry and current FKI elapsed diagnostics advan
 ## Research update: DP057 to DP076
 
 DP057-DP076 advances version-matched Monterey MIG declarations, actual userspace provider objects and flat relocatable linking (140 external definitions, 35 unresolved imports at DP076). Dual-host object identity does not establish execution or distribution rights. DP062 isolated Intel-model Linux guest lifecycle controls passed; native hosted execution and AMD timer/admission remain open. Seven CoreEntitlements inputs remain under source-specific license HOLD. Historical reproduction counts are unchanged. [Chronology](../research/2026-11/updates-1056-1075/README.md).
+
+## Research update: DP077 to DP096
+
+DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host relocatable link (177 external definitions, 46 unresolved imports); compatible allocator feature dependencies remain HOLD. DP080-DP096 advanced direct GNU GRUB BIOS/EFI64 standalone diagnostics in Broadwell-v2 TCG UP from loader acceptance to kernel entry, measured early TSC initialization, virtual-memory startup, revision-correct ACPI discovery and standard LAPIC initialization. No timer delivery, GRUB PID 1, physical boot, complete AMD or native hosted qualification is established in this reporting window. Historical reproduction and source/license gates are unchanged. [Chronology](../research/2026-11/updates-1076-1095/README.md).
