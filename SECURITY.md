@@ -26,3 +26,7 @@ The maintainer should distinguish a functional defect, research limitation and c
 Production cryptographic assurance, guest isolation and full host lifecycle qualification remain separate release gates. Passing known-answer tests does not establish production security or certification.
 
 For ordinary non-sensitive build and compatibility failures, use the normal issue process described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Software freedom and provenance reports
+
+See [software freedom and license compliance](LICENSE-COMPLIANCE.md) and [source remediation](LICENSES/README.md). Report suspected licensing or provenance issues through [Discussions](https://github.com/mikorist/xnulinux-x86_64/discussions). Request private contact for sensitive reports without disclosing restricted material. Source clearance and security qualification are independent release gates.

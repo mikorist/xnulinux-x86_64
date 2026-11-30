@@ -81,3 +81,7 @@ Be direct, be curious, and keep the jokes aimed at the technology rather than th
 Lead with the question a reader is likely to have. Explain an unfamiliar term on first use or link to the [glossary](docs/glossary.md). Keep the quick answer separate from the detailed evidence. State what works, what is planned and what can be reproduced from the public tree. Give commands only for the environments in which they have been reviewed.
 
 Write in plain technical English. A little dry Unix humor is welcome in introductions and guides; keep specifications, test records, security instructions and license notices precise. Do not imitate another developer's authorship or imply their participation.
+
+## Free software contribution requirements
+
+Read [LICENSE-COMPLIANCE.md](LICENSE-COMPLIANCE.md). New contributions require DCO 1.1 sign-off (git commit -s), verified source provenance and preserved notices, including third-party and material AI-assisted inputs. Do not invent license grants or copyright metadata.

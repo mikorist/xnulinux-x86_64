@@ -34,3 +34,5 @@ CP614 traces the 27 inherited headers to historical retained candidates and reco
 CP641 records the retained ARM graphics/device source license map and upstream dependency declarations (not independent transitive license verification). See [post-kernel platform reuse](post-kernel-platform.md#licenses). No third-party code or proprietary software imported.
 
 The owner-approved CP641 platform plan requires per-file provenance and a transitive dependency/license inventory before reuse or distribution. Record source pins, hashes, original notices, patches, build dependencies and actual linking/distribution boundaries. Review GPL-2.0-only/Apache-2.0 combinations, Rust dependencies, patent terms, the LLVM exception and AdrenoMetal shim provenance separately. Keep Linux GPL and XNU APSL components distinct. An SPDX marker or matching blob alone does not clear a component. See [platform licenses](post-kernel-platform.md#licenses).
+
+The [compliance policy](../LICENSE-COMPLIANCE.md) requires a reviewed direct and transitive dependency inventory and SPDX SBOM. The current selected inventory is not that completed SBOM.

@@ -32,3 +32,7 @@ Maintain the GPL Linux-side and APSL XNU-side licensing and provenance boundarie
 - [Public licensing page](https://xnulinux.mikorist.com/licensing/)
 
 Refer to the actual rights and terms applicable to each file and dependency. Proprietary macOS software is not made open source by XNULINUX.
+
+## Software freedom and compliance
+
+See the [project-wide compliance policy](../LICENSE-COMPLIANCE.md) for the four freedoms, independent source and distribution gates, contribution sign-off, audit methodology and reporting. Inventory results are not license clearance.
