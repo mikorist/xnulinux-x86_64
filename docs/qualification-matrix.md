@@ -1,6 +1,6 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP096, 2026-11-30. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP116, 2026-12-01. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
@@ -54,13 +54,14 @@ Snapshot: research documentation through DP096, 2026-11-30. Last closed regular 
 | CP602 dependency provenance | CP607-610: 402 unique paths, 328 upstream content matches, 44 generated outputs matched, 27 inherited headers matched to predecessor | Original local authorship/licensing and clean full-source regeneration |
 | CP616-620 build closure | Three independently compiled objects; exact 1,114-input relink with 1,111 retained inputs; compiler inputs and linker metadata verified; 1,069 exact CP444 object matches | Full clean-source regeneration and source/license clearance |
 | Ordinary standalone boot observation | CP627: Broadwell TCG UP owned PID 1 marker PASS on diya (92.08s) and Ryzen (91.35s), identical artifacts, no prior devfs error or panic | Independent CPL measurement, Apple launchd, AMD-model admission, native and hosted boot remain HOLD |
-| Direct GNU GRUB standalone (DP096) | PASS_SCOPED: early clock/VM/ACPI/per-CPU and LAPIC initialization in Intel-model TCG UP | Timer delivery, clock epoch, EFI runtime, CP627 regression, RAMDisk ABI, GRUB PID 1, physical and AMD qualification |
+| Direct GNU GRUB standalone (DP115) | PASS_SCOPED: Intel-model TCG UP owned signed PID 1 and CP627 control; DP101 natural interrupt returns | Full EFI runtime, clock epoch, physical and AMD qualification |
+| Milan standard GRUB TSC (DP113-DP116) | PASS_SCOPED: 42 accepted samples, original AMD rejection retained; static epoch review | Invariant/stable TSC, native-entry timestamp, LAPIC ownership, timer delivery, ordinary AMD PID 1 |
 | Complete Linux-hosted XNU | Not demonstrated | Actual hosted boot and userspace |
 | Headless / desktop / seamless | Goals | End-to-end implementation |
 
 The latest research checkpoint must be consulted before using this snapshot for a public status announcement.
 
-The [project state manifest](../PROJECT-STATE.json) records the distinct current research, regular review, monograph and ordinary-boot boundaries. Twenty-nine complete 20-checkpoint evidence windows through CP1077 and 18 later records; 598 primary hashes verified; verified evidence hashes are not equivalent to technical closure.
+The [project state manifest](../PROJECT-STATE.json) records the distinct current research, regular review, monograph and ordinary-boot boundaries. Thirty complete 20-checkpoint evidence windows through CP1097 and 18 later records; 618 primary hashes verified; verified evidence hashes are not equivalent to technical closure.
 
 ## Version target boundary
 
@@ -154,7 +155,7 @@ CP976-995: historical reproduction increased to 1,099/1,114 inputs (98.65%); 1,0
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** CP627 remains the historical Intel-model standalone owned Darwin PID 1 control; CP974 and CP982 establish separate replacement-kernel ordinary TCG startup on both development hosts. DP020 establishes dual-host scoped Milan-model clock return; DP025 reaches Intel-model PID 1 with the separate HFS candidate. AMD timer delivery and ordinary admission remain HOLD.
+**B: Functional Monterey.** CP627 remains the historical dual-host Intel-model owned PID 1 control. DP108 and DP115 establish scoped standard GNU GRUB Intel-model owned signed PID 1 completion, with DP115 preserving the CP627 legacy control on the same DP113 diagnostic kernel. DP020 retains scoped Milan legacy clock return; DP113 measures TSC on Milan standard GRUB before the original rejection. AMD timer delivery and ordinary admission remain HOLD.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP056 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, fixed Mach-O entry with actual snapshots and bounded typed elapsed callbacks, including Broadwell and Milan guest controls. Native Darwin startup and native syscall dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 
@@ -180,3 +181,7 @@ DP057-DP076 advances version-matched Monterey MIG declarations, actual userspace
 ## Research update: DP077 to DP096
 
 DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host relocatable link (177 external definitions, 46 unresolved imports); compatible allocator feature dependencies remain HOLD. DP080-DP096 advanced direct GNU GRUB BIOS/EFI64 standalone diagnostics in Broadwell-v2 TCG UP from loader acceptance to kernel entry, measured early TSC initialization, virtual-memory startup, revision-correct ACPI discovery and standard LAPIC initialization. No timer delivery, GRUB PID 1, physical boot, complete AMD or native hosted qualification is established in this reporting window. Historical reproduction and source/license gates are unchanged. [Chronology](../research/2026-11/updates-1076-1095/README.md).
+
+## Research update: DP097 to DP116
+
+DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broadwell-v2 TCG UP (DP108); DP115 reproduced PID 1 write completion at 96.717 s and the original CP627 control at 92.08 s using the DP113 diagnostic kernel. Natural LAPIC interrupt returns were observed in the Intel-model path. Two Milan TCG UP boots yielded 42 accepted ACPI PM-reference TSC samples (medians 2,711,984,541 and 2,711,988,601 Hz; 1.497 ppm between boots), with the original AMD rejection and unpublished clock globals retained. InitialTSC is absent; invariant TSC is not advertised. Native BSP entry timestamp and boot-epoch semantics remain separate research issues. No ordinary AMD boot, physical standalone, native hosted, clean-source or distribution qualification. All five P0 HOLDs remain open. [Chronology](../research/2026-11/updates-1096-1115/README.md).

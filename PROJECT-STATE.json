@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1095,
-  "documentation_through": 1095,
+  "research_checkpoint": 1115,
+  "documentation_through": 1115,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 580,
-    "completed_windows": 29,
+    "completed_window_records": 600,
+    "completed_windows": 30,
     "partial_records": 18,
     "partial_window": [
-      1078,
-      1097
+      1098,
+      1117
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 598
+    "verified_primary_evidence_hashes": 618
   },
   "monograph": {
     "public_chapters": 47,
@@ -400,11 +400,34 @@
       "full_sdk": "HOLD",
       "runtime": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp097_dp116": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "intel_grub_pid1": "PASS_SCOPED_TCG_UP",
+      "intel_grub_pid1_dp115_seconds": 96.717,
+      "legacy_cp627_dp115_seconds": 92.08,
+      "intel_natural_timer_returns": 3,
+      "amd_grub_tsc": "PASS_SCOPED_TCG_UP",
+      "amd_tsc_samples": 42,
+      "amd_tsc_medians_hz": [
+        2711984541,
+        2711988601
+      ],
+      "amd_between_boot_ppm": 1.497,
+      "amd_initial_tsc_present": false,
+      "amd_invariant_tsc_advertised": false,
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD",
+      "boot_epoch": "HOLD",
+      "scope": "Owned signed fixture, not launchd; isolated TCG only; original AMD rejection retained."
     }
   },
-  "next": "Continue deferred LAPIC calibration and timer delivery/return in the isolated GRUB diagnostic; qualify clock epoch, EFI runtime, negative cases, CP627 regression and RAMDisk ABI. Independently advance eligible AMD, hosted FKI and source/license work.",
+  "next": "Review a separate isolated BSP vstart timestamp observation and its lifetime, ordering and provenance; seek independent TSC stability evidence without inventing a loader boot epoch, publishing unqualified clock values or relaxing admission. Preserve Intel and CP627 controls; advance eligible hosted FKI and source/license work independently.",
   "references": {
-    "current_report": "research/2026-11/updates-1076-1095/README.md",
+    "current_report": "research/2026-11/updates-1096-1115/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -554,7 +577,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1095,
+    "as_of_checkpoint": 1115,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -566,17 +589,15 @@
       "status": "HOLD",
       "intel_control": "CP627 scoped TCG UP",
       "remaining": [
-        "GRUB timer delivery and return",
-        "clock epoch and EFI runtime",
-        "CP627 regression",
-        "RAMDisk ABI",
-        "GRUB PID1",
-        "AMD timer delivery and ordinary admission",
+        "native-entry timestamp provenance and clock epoch",
+        "independent AMD TSC stability evidence",
+        "AMD LAPIC ownership, timer delivery and ordinary admission",
+        "full EFI runtime and negative qualification",
         "physical qualification"
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP096 direct GNU GRUB BIOS/EFI64 Intel-model TCG UP reached standard LAPIC initialization; timer delivery, CP627 regression and GRUB PID1 HOLD."
+      "latest_standalone_scoped_component": "DP115 same DP113 kernel: standard GNU GRUB Broadwell TCG UP owned signed PID1 and CP627 legacy control; Milan TSC-only DP113 original rejection retained."
     },
     "hosted_monterey": {
       "status": "HOLD",
