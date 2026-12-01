@@ -77,7 +77,7 @@ DP136: actual private XNU timer primitive execution on Milan TCG UP; ordinary AM
 
 The public ARM64 FKI v0 header is a reference, not a qualified x86 ABI. Compare hosted execution models using compatibility, failure containment, maintainability, host ownership and existing evidence before choosing one; the historical shadow-CR3 proposal is a hypothesis. A versioned semantic host-service contract and version/vendor adapters are intended, not an implemented production interface.
 
-**Next:** Review a separate isolated BSP vstart timestamp observation and its lifetime, ordering and provenance; seek independent TSC stability evidence without inventing a loader boot epoch, publishing unqualified clock values or relaxing admission. Preserve Intel and CP627 controls; advance eligible hosted FKI and source/license work independently.
+**Next:** Complete exact DP135 Intel GRUB and CP627 regressions at this reporting boundary, then establish native clock, actual accounting ownership and AMD timer prerequisites without inventing a loader epoch or relaxing admission. Advance eligible hosted FKI and source/license work independently.
 
 ![DP008 deadline delivery percentiles](research/2026-11/updates-996-1015/benchmarks/dp008-deadline-percentiles.svg)
 
@@ -102,9 +102,13 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 [Read the archived research update](research/2026-11/updates-1076-1095/README.md).
 
 
-## Research update: DP097 to DP116
+### Research update: DP097 to DP116
 
-DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broadwell-v2 TCG UP (DP108); DP115 reproduced PID 1 write completion at 96.717 s and the original CP627 control at 92.08 s using the DP113 diagnostic kernel. Natural LAPIC interrupt returns were observed in the Intel-model path. Two Milan TCG UP boots yielded 42 accepted ACPI PM-reference TSC samples (medians 2,711,984,541 and 2,711,988,601 Hz; 1.497 ppm between boots), with the original AMD rejection and unpublished clock globals retained. InitialTSC is absent; invariant TSC is not advertised. Native BSP entry timestamp and boot-epoch semantics remain separate research issues. No ordinary AMD boot, physical standalone, native hosted, clean-source or distribution qualification. All five P0 HOLDs remain open. [Chronology](research/2026-11/updates-1096-1115/README.md).
+[Read the archived research update](research/2026-11/updates-1096-1115/README.md).
+
+## Research update: DP117 to DP136
+
+DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1116-1135/README.md).
 
 **Reading the results:** PASS means the stated test passed, not that the entire platform works. HOLD means qualification is incomplete. Planned means an intended feature, not a supported one.
 
@@ -324,7 +328,3 @@ The historical reports are edited accounts of recorded experiments; they are not
 ---
 
 <sub>Personal thanks from the maintainer: to Linus Torvalds, for Linux and the engineering culture that grew around it, and to RehabMan, for years of practical knowledge shared with the Hackintosh community. After two decades of working with Hackintoshes, I owe both of you a great deal. Neither is involved in or endorses this project. The original upstream contributors and their work retain full attribution above.</sub>
-
-## Research update: DP117 to DP136
-
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1116-1135/README.md).
