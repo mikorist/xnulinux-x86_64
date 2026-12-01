@@ -1,16 +1,16 @@
 # Development roadmap
 
-The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp116) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
+The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp136) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
 
-## Current research boundary (DP116)
+## Current research boundary (DP136)
 
-Review a separate isolated BSP vstart timestamp observation and its lifetime, ordering and provenance; seek independent TSC stability evidence without inventing a loader boot epoch, publishing unqualified clock values or relaxing admission. Preserve Intel and CP627 controls; advance eligible hosted FKI and source/license work independently.
+Complete changed-candidate Intel GRUB and CP627 controls for the DP135 executable, retain the scoped DP136 private timer result, and establish native clock, actual accounting ownership and AMD timer prerequisites without inventing a loader epoch or relaxing admission. Advance eligible hosted FKI and source/license work independently.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
 **Parallel priorities:** prioritize qualified hosted and AMD functional prerequisites, preserve CP627 Intel-model ordinary boot, continue independently eligible source regeneration; continue active Tahoe preparation; complete Stage A package review and common pinned native build; review outstanding technical windows in order. The approved post-kernel plan adds independent source/host-only preparation, not a requirement to finish graphics before kernel qualification.
 
-## Functional priorities after DP116
+## Functional priorities after DP136
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
@@ -174,3 +174,7 @@ DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host rel
 ## Research update: DP097 to DP116
 
 DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broadwell-v2 TCG UP (DP108); DP115 reproduced PID 1 write completion at 96.717 s and the original CP627 control at 92.08 s using the DP113 diagnostic kernel. Natural LAPIC interrupt returns were observed in the Intel-model path. Two Milan TCG UP boots yielded 42 accepted ACPI PM-reference TSC samples (medians 2,711,984,541 and 2,711,988,601 Hz; 1.497 ppm between boots), with the original AMD rejection and unpublished clock globals retained. InitialTSC is absent; invariant TSC is not advertised. Native BSP entry timestamp and boot-epoch semantics remain separate research issues. No ordinary AMD boot, physical standalone, native hosted, clean-source or distribution qualification. All five P0 HOLDs remain open. [Chronology](../research/2026-11/updates-1096-1115/README.md).
+
+## Research update: DP117 to DP136
+
+DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1116-1135/README.md).

@@ -48,7 +48,9 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP116 | December 1, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-11/updates-1096-1115/README.md)**
+**DP136 | December 1, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1116-1135/README.md)**
+
+DP136: actual private XNU timer primitive execution on Milan TCG UP; ordinary AMD admission and changed-candidate Intel regressions remain open. See the [project philosophy](docs/project-philosophy.md#project-continuity).
 
 | Research milestone | Evidence |
 | --- | --- |
@@ -199,9 +201,9 @@ CPU-specific behavior is selected by detected capabilities and vendor-aware adap
 
 ## Detailed engineering status
 
-**Current published research snapshot: December 1, 2026, DP116. Last closed regular integration review: CP497.**
+**Current published research snapshot: December 1, 2026, DP136. Last closed regular integration review: CP497.**
 
-The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. Twenty-eight recorded 20-checkpoint evidence windows (CP498-1057), with 18 subsequent checkpoints; 578 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
+The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. Thirty-one complete 20-checkpoint evidence windows (CP498-1117), with 18 subsequent checkpoints; 638 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
 
 CP936-955: accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (97.94%); 23 remain retained. Of the 1,091 regenerated inputs, 1,087 have independent source-stage evidence. All 17 raw IIG implementation inputs match; ten final IIG objects were independently reproduced. Complete retained-input links match CP602 on both hosts. No new boot or runtime qualification. AMD clock return and timer delivery, clean-source build, native hosted execution, source licensing and release remain HOLD. [CP936-955 research update](research/2026-11/updates-936-955/README.md).
 
@@ -299,7 +301,7 @@ The [engineering history through CP612](research/2026-11/history/engineering-his
 
 - [Project navigation and responsibilities](docs/project-navigation.md)
 - [Developer documentation](docs/README.md)
-- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,094 indexed journal records through DP116; [coverage](research/monograph/README.md))
+- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,114 indexed journal records through DP136; [coverage](research/monograph/README.md))
 - [Architecture decisions](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 - [Changelog](CHANGELOG.md) and [AI-assisted development](AI-METHODOLOGY.md)
@@ -322,3 +324,7 @@ The historical reports are edited accounts of recorded experiments; they are not
 ---
 
 <sub>Personal thanks from the maintainer: to Linus Torvalds, for Linux and the engineering culture that grew around it, and to RehabMan, for years of practical knowledge shared with the Hackintosh community. After two decades of working with Hackintoshes, I owe both of you a great deal. Neither is involved in or endorses this project. The original upstream contributors and their work retain full attribution above.</sub>
+
+## Research update: DP117 to DP136
+
+DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1116-1135/README.md).

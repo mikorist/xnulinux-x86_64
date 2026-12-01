@@ -35,3 +35,9 @@ The humor ends where the technical distinction begins: Linux remains the host ke
 The intended product runs on the same physical Intel or AMD CPU as its Linux host, without mandatory conventional VM or instruction emulation. Linux retains hardware ownership. Real GPU acceleration through qualified Linux graphics infrastructure and maximum practical measured performance are goals, not demonstrated capabilities. Desktop may be the primary fullscreen startup session; Headless and Seamless remain separate modes of the shared runtime. Prefer compact maintainable code, mature host services, measured memory and runtime cost, focused defect regressions and preserved negative evidence. Lossless distribution compression is separate from runtime optimization. No fixed performance ratio, universal device support, bug-free claim or new release gate.
 
 Open-source provenance is equally important. Restore verified attribution, replace inadequately licensed components, implement required capabilities independently when no suitable alternative exists, or remove unnecessary code after review. Unresolved rights remain a release blocker. See the [source remediation policy](../LICENSES/README.md#source-remediation-policy).
+
+## Project continuity
+
+The maintainer's intention is to publish everything that can legally be redistributed: source code, patches, build recipes, research notes, test results, failed experiments and the reasoning behind engineering decisions. The work should not depend on one person, a particular machine, an AI agent or undocumented knowledge on a private disk. Someone else should be able to continue from the documented state instead of rediscovering it. This is a commitment to continuity, not a claim that every research artifact is already cleared for redistribution.
+
+Free software should outlive its original developers. Otherwise, we're missing half the point.

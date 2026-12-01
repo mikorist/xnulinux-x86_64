@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1115,
-  "documentation_through": 1115,
+  "research_checkpoint": 1135,
+  "documentation_through": 1135,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 600,
-    "completed_windows": 30,
+    "completed_window_records": 620,
+    "completed_windows": 31,
     "partial_records": 18,
     "partial_window": [
-      1098,
-      1117
+      1118,
+      1137
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 618
+    "verified_primary_evidence_hashes": 638
   },
   "monograph": {
     "public_chapters": 47,
-    "indexed_source_records": 1094,
-    "current_journal_records": 1094,
-    "journal_through_checkpoint": 1115,
+    "indexed_source_records": 1114,
+    "current_journal_records": 1114,
+    "journal_through_checkpoint": 1135,
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
@@ -33,7 +33,8 @@
       "755": 734,
       "895": 874,
       "996": 975,
-      "1115": 1094
+      "1115": 1094,
+      "1135": 1114
     }
   },
   "candidate": {
@@ -432,11 +433,30 @@
       "source_license_clearance": "HOLD",
       "boot_epoch": "HOLD",
       "scope": "Owned signed fixture, not launchd; isolated TCG only; original AMD rejection retained."
+    },
+    "research_dp117_dp136": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "amd_private_timer_primitives": "PASS_SCOPED_MILAN_TCG_UP",
+      "accounting_events": 12,
+      "accounting_snapshots": 24,
+      "negative_cases": 6,
+      "valid_control": 1,
+      "negative_snapshots": 14,
+      "tsc_hz": 2711987021,
+      "loader_epoch_present": false,
+      "public_clock_activated": false,
+      "original_amd_rejection_observed": true,
+      "dp135_intel_regressions": "PENDING_AT_BOUNDARY",
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
-  "next": "Review a separate isolated BSP vstart timestamp observation and its lifetime, ordering and provenance; seek independent TSC stability evidence without inventing a loader boot epoch, publishing unqualified clock values or relaxing admission. Preserve Intel and CP627 controls; advance eligible hosted FKI and source/license work independently.",
+  "next": "Complete exact DP135 Intel GRUB and CP627 regressions, then establish remaining native clock and actual accounting ownership prerequisites without public clock or AMD admission relaxation. Independent eligible hosted and source work continues.",
   "references": {
-    "current_report": "research/2026-11/updates-1096-1115/README.md",
+    "current_report": "research/2026-12/updates-1116-1135/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -586,7 +606,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1115,
+    "as_of_checkpoint": 1135,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -606,7 +626,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP115 same DP113 kernel: standard GNU GRUB Broadwell TCG UP owned signed PID1 and CP627 legacy control; Milan TSC-only DP113 original rejection retained."
+      "latest_standalone_scoped_component": "DP136 actual private XNU timer primitives on Milan TCG UP; original AMD rejection retained. Exact DP135 Intel controls pending at boundary."
     },
     "hosted_monterey": {
       "status": "HOLD",
