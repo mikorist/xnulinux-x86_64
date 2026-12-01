@@ -8,6 +8,10 @@ Experimental milestones, not product releases. Current development runs in paral
 
 The [platform scope and evidence overview](../docs/platform-scope.md) connects the individual research tracks to the complete PC-oriented XNU/Darwin platform goal. It does not replace historical reports or broaden their qualification.
 
+## Research update: DP117 to DP136
+
+DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](2026-12/updates-1116-1135/README.md).
+
 ## [November 2026](2026-11/README.md)
 
 | Topic | Report |
@@ -69,9 +73,6 @@ These records support the [XNU for the PC philosophy](../docs/project-philosophy
 
 [CP976-995 research update](2026-11/updates-976-995/README.md).
 
----
-
-
 ## Research update: CP996 to DP016
 
 CP996 to DP016: independently verified HFS ancestry and license notice inventory; Linux-owned FKI deadline tests and ABBA tail measurements; corrected i386 timer caller, separate strict link and DP013 ordinary Intel-model PID 1 regression. Milan admission rejection remains expected. DP016 fresh VMM diagnostic objects linked offline; native AMD clock return, timer delivery, hosted scheduler and physical qualification remain HOLD. No new historical object admission or distribution clearance. [Chronology](2026-11/updates-996-1015/README.md). [Latency charts and data](2026-11/updates-996-1015/benchmarks/README.md).
@@ -83,15 +84,6 @@ DP017-DP036: dual-host Milan-model diagnostic clock return PASS_SCOPED; Intel LA
 ## Research update: DP037 to DP056
 
 DP037-DP056: fixed hosted Mach-O entry and current FKI elapsed diagnostics advanced through capacity recovery, loan lifetime, typed replies and bounded parsing. Broadwell and Milan TCG guest diagnostics passed, including actual exec descriptor closure and worker page ownership. Eight guest boots measured retained-descriptor callback overhead; no physical performance claim. Dual-host userspace EINTR deadline reference passed. HFS converter accounting and pthread dependency marker audit remain scoped; the original Monterey Libsyscall clock_priv.h generation matched historical bytes, but consumer qualification remains open. Native Darwin execution, native AMD timer delivery and admission, production recovery, VM/pmap, source-license and distribution gates remain HOLD. [Chronology](2026-11/updates-1036-1055/README.md).
-
-<p align="center">
-  <sub>Support the maintainer via the existing <a href="https://diyaudio.rs/">diyAudio.rs</a> donation button. Thank you!</sub>
-</p>
-
-<p align="center">
-  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=AEXH39XRNHZQ2&amp;currency_code=EUR"><img src="https://img.shields.io/badge/PayPal-donate-0070BA?logo=paypal&amp;logoColor=white" alt="Donate via PayPal"></a>
-</p>
-
 
 ## Research update: DP057 to DP076
 
@@ -105,6 +97,12 @@ DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host rel
 
 DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broadwell-v2 TCG UP (DP108); DP115 reproduced PID 1 write completion at 96.717 s and the original CP627 control at 92.08 s using the DP113 diagnostic kernel. Natural LAPIC interrupt returns were observed in the Intel-model path. Two Milan TCG UP boots yielded 42 accepted ACPI PM-reference TSC samples (medians 2,711,984,541 and 2,711,988,601 Hz; 1.497 ppm between boots), with the original AMD rejection and unpublished clock globals retained. InitialTSC is absent; invariant TSC is not advertised. Native BSP entry timestamp and boot-epoch semantics remain separate research issues. No ordinary AMD boot, physical standalone, native hosted, clean-source or distribution qualification. All five P0 HOLDs remain open. [Chronology](2026-11/updates-1096-1115/README.md).
 
-## Research update: DP117 to DP136
+---
 
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](2026-12/updates-1116-1135/README.md).
+<p align="center">
+  <sub>Support the maintainer via the existing <a href="https://diyaudio.rs/">diyAudio.rs</a> donation button. Thank you!</sub>
+</p>
+
+<p align="center">
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=AEXH39XRNHZQ2&amp;currency_code=EUR"><img src="https://img.shields.io/badge/PayPal-donate-0070BA?logo=paypal&amp;logoColor=white" alt="Donate via PayPal"></a>
+</p>
