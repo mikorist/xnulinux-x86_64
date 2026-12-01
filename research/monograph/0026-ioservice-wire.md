@@ -4,7 +4,9 @@
 **Source checkpoint:** 47 (R0026)  
 **Scope:** Compile and host fixture evidence.
 
-The generated IOService adapter covers 34 own methods and 36 typed thunks including two inherited queue methods. Original generated signatures, OSObject fallback, metadata checks and bounded strings were preserved. Sixty-eight wire types were measured, with 204 layout assertions.
+IOService was the big generated dispatch surface. We could reuse the wire approach developed in the smaller families, but inheritance and method metadata still had to be checked method by method. A large successful compile would not settle the transport question.
+
+The generated IOService adapter covers 34 own methods and 36 typed thunks including two inherited queue methods. We kept the original generated signatures, OSObject fallback, metadata checks and bounded strings. Sixty-eight wire types were measured, with 204 layout assertions.
 
 Stop_async is the single void one-way method in this family; its pinned implementation is empty. Start and Stop are synchronous. The original report operations return Unsupported in their base provider. The prototype did not invent these implementations or change service lifecycle policy.
 

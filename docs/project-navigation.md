@@ -4,7 +4,7 @@ Start with the [root README](../README.md) and [project state manifest](../PROJE
 
 ## Choose your starting point
 
-The [getting-started guide](getting-started.md) is for new readers. Use this page for the repository map and engineering workflow. You do not need to read the entire monograph before filing a documentation issue.
+The [getting-started guide](getting-started.md) is for new readers. Use this page for the repository map and engineering workflow. The [monograph](../research/monograph/README.md) is the authored engineering history; the [qualification matrix](qualification-matrix.md) tells you what the evidence actually supports. You do not need to read the whole book before filing a documentation issue.
 
 ## Repository map
 

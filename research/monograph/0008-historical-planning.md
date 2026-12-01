@@ -4,9 +4,11 @@
 **Source checkpoint:** 29 (R0008)  
 **Status:** Historical estimate, not a measured result or current schedule.
 
+At 813 inputs, the linker still complained about 969 names. That sounds like 969 jobs until you look at the dependency graph. We needed a plan based on real providers, not a countdown based on the number of error messages.
+
 At this point 813 validated objects linked into a relocatable Mach-O with 969 unresolved symbols. The hibernation symbol had been resolved, but DriverKit generation and most IOKit C++ work remained open. No final executable, hosted module, runtime or boot had been produced.
 
-The historical estimate assumed one intensive full-time equivalent and an unchanged environment:
+Our estimate at the time assumed one intensive full-time equivalent and an unchanged environment:
 
 | Work package | Original estimate |
 | --- | --- |

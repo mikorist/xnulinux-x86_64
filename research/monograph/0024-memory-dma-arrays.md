@@ -4,7 +4,9 @@
 **Source checkpoint:** 45 (R0024)  
 **Scope:** Compile-only providers and extracted structural preflight fixtures.
 
-The memory-descriptor method uses a logical count bounded by a fixed 32-element array, while its wire representation contains 33 port descriptors and object references. The pinned provider rejects zero count and null entries. The adapter replaced silent count clamping and pointer-array aliasing with explicit bounds and typed local arrays, preserving metadata checks.
+A fixed array on the wire is not permission to use every slot in it. The logical count and the descriptor layout had to agree. We replaced silent clamping with explicit checks rather than guessing what the sender meant.
+
+The memory-descriptor method uses a logical count bounded by a fixed 32-element array, while its wire representation contains 33 port descriptors and object references. The pinned provider rejects zero count and null entries. We replaced silent count clamping and pointer-array aliasing in the adapter with explicit bounds and typed local arrays, preserving metadata checks.
 
 PrepareForDMA has an in/out segment count and a fixed 32-segment result. The prototype snapshots caller capacity, validates returned count before publishing output and preserves full 64-bit segment fields. This does not protect against a provider writing outside its supplied array before returning and does not establish DMA rollback.
 

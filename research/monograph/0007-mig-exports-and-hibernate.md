@@ -4,7 +4,9 @@
 **Source checkpoint:** 28 (R0007)  
 **Scope:** Corrected build environment and relocatable integration.
 
-The pinned Mach Makefile distinguishes public MIG_USHDRS from internal MIG_KSHDRS. Three overlapping names were incorrectly exported from the internal generation lane:
+The hibernation failure sent us back to the generated Mach headers. The names looked right; their origins did not. Fixing the export order was preferable to making the consumer accept whatever declarations happened to be on disk.
+
+The pinned Mach Makefile distinguishes public MIG_USHDRS from internal MIG_KSHDRS. We found three overlapping names exported from the wrong generation lane:
 
 - exc_server.h
 - mach_exc_server.h

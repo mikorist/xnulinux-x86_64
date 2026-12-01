@@ -2,9 +2,15 @@
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 
-This chronological series expands the thematic research reports into individual historical experiments. Original journal order is preserved, including nonsequential section numbers. Results are scoped to their original checkpoint; later corrections are identified explicitly.
+We started with a question: what would it take to make XNU run on a PC without asking the PC to pretend to be a Mac? The first answers came from a compiler, a linker, and a long list of things that did not work. This is the story of following those failures down to their causes, one experiment at a time.
+
+The point is not to collect green check marks. It is to understand the kernel well enough to change only what needs changing, to keep the software free, and to leave evidence that somebody else can check. A successful link is not a boot, and a boot is not a desktop. We will make those distinctions even when they spoil a perfectly good headline.
+
+The chapters follow the original journal appearance order, including nonsequential section numbers. Later corrections are marked as such. For the current state of the project rather than this historical narrative, use the [research journal](../README.md) and [qualification matrix](../../docs/qualification-matrix.md).
 
 ## Volume I: Recovering the Intel build chain
+
+Before a kernel can run, somebody has to build it. This volume starts with cctools and the original assembly offsets, works through missing Mach and BSD providers, and ends where the C++ and generated interfaces become the next real obstacle.
 
 | Chapter | Source checkpoint | Report |
 | --- | ---: | --- |
@@ -24,6 +30,8 @@ This chronological series expands the thematic research reports into individual 
 | 0014 | 35 | [First complete C++ target audit](0014-cxx-first-pass.md) |
 
 ## Volume II: DriverKit generation and C++ provider compatibility
+
+The compiler is now asking harder questions. A generator from a different XNU era can produce plausible C++ that is wrong for Monterey. This volume follows the work from parser setup through message layout, port direction, dispatch and the cross-translation-unit ABI.
 
 | Chapter | Source checkpoint | Report |
 | --- | ---: | --- |
@@ -45,6 +53,8 @@ This chronological series expands the thematic research reports into individual 
 | 0030 | 51 | [Cross-translation-unit vtable consistency](0030-cross-tu-vtable-audit.md) |
 
 ## Volume III: Handwritten providers and the first strict executable
+
+The remaining work moves from generated interfaces to handwritten code, callbacks, startup records and final-build machinery. The payoff is a strict executable link with no undefined names. It is a milestone, not the end of the boot story.
 
 | Chapter | Source checkpoint | Report |
 | --- | ---: | --- |
@@ -70,7 +80,7 @@ Current coverage (DP116 / CP1115): 47 public individual historical accounts thro
 
 Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP097-DP116](../2026-11/updates-1096-1115/README.md).
 
-These drafts do not constitute a complete public reproduction bundle. Historical commands, results and hashes require independent review. No new runtime tests were performed for this series.
+The original experiment records and evidence remain in the research archive. These historical accounts do not constitute a complete public reproduction bundle. Historical commands, results and hashes require independent review. No new runtime tests were performed for this series.
 
 [Back to research journal](../README.md)
 
@@ -79,6 +89,10 @@ The [CP643-755 chronology](../2026-11/updates-643-755/README.md) is a separate s
 
 ---
 
+
+## Later research: chronological cycle notes
+
+The numbered chapters above are the book. The dated summaries below point to later work while its individual accounts are still being written. They are not additional chapters.
 
 ## Research update: CP996 to DP016
 
@@ -92,13 +106,7 @@ DP017-DP036: dual-host Milan-model diagnostic clock return PASS_SCOPED; Intel LA
 
 DP037-DP056: fixed hosted Mach-O entry and current FKI elapsed diagnostics advanced through capacity recovery, loan lifetime, typed replies and bounded parsing. Broadwell and Milan TCG guest diagnostics passed, including actual exec descriptor closure and worker page ownership. Eight guest boots measured retained-descriptor callback overhead; no physical performance claim. Dual-host userspace EINTR deadline reference passed. HFS converter accounting and pthread dependency marker audit remain scoped; the original Monterey Libsyscall clock_priv.h generation matched historical bytes, but consumer qualification remains open. Native Darwin execution, native AMD timer delivery and admission, production recovery, VM/pmap, source-license and distribution gates remain HOLD. [Chronology](../2026-11/updates-1036-1055/README.md).
 
-<p align="center">
-  <sub>Support the maintainer via the existing <a href="https://diyaudio.rs/">diyAudio.rs</a> donation button. Thank you!</sub>
-</p>
 
-<p align="center">
-  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=AEXH39XRNHZQ2&amp;currency_code=EUR"><img src="https://img.shields.io/badge/PayPal-donate-0070BA?logo=paypal&amp;logoColor=white" alt="Donate via PayPal"></a>
-</p>
 
 
 ## Research update: DP057 to DP076
@@ -114,3 +122,11 @@ This is a reviewed chronological cycle synopsis, not a new individually expanded
 ## Research update: DP097 to DP116
 
 DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broadwell-v2 TCG UP (DP108); DP115 reproduced PID 1 write completion at 96.717 s and the original CP627 control at 92.08 s using the DP113 diagnostic kernel. Natural LAPIC interrupt returns were observed in the Intel-model path. Two Milan TCG UP boots yielded 42 accepted ACPI PM-reference TSC samples (medians 2,711,984,541 and 2,711,988,601 Hz; 1.497 ppm between boots), with the original AMD rejection and unpublished clock globals retained. InitialTSC is absent; invariant TSC is not advertised. Native BSP entry timestamp and boot-epoch semantics remain separate research issues. No ordinary AMD boot, physical standalone, native hosted, clean-source or distribution qualification. All five P0 HOLDs remain open. [Chronology](../2026-11/updates-1096-1115/README.md).
+
+<p align="center">
+  <sub>Support the maintainer via the existing <a href="https://diyaudio.rs/">diyAudio.rs</a> donation button. Thank you!</sub>
+</p>
+
+<p align="center">
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=AEXH39XRNHZQ2&amp;currency_code=EUR"><img src="https://img.shields.io/badge/PayPal-donate-0070BA?logo=paypal&amp;logoColor=white" alt="Donate via PayPal"></a>
+</p>

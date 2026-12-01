@@ -4,6 +4,8 @@
 **Source checkpoint:** 25 (R0003)  
 **Scope:** Historical component inventory and offline link.
 
+Getting OSFMK into shape was useful, but Mach is not the whole kernel. The next link had to bring the other providers into the room. The undefined-symbol list would tell us what was still missing, not what we were free to fake.
+
 ## Profile
 
 XNU 8020.140.41, pinned commit `27b03b360a988dfd3dfdf34262bb0042026747cc`; RELEASE X86_64 NONE, KERNEL_BASE_OFFSET=0x100000; custom Clang 24, MIG-122 and cctools ld64-711.
@@ -17,7 +19,7 @@ XNU 8020.140.41, pinned commit `27b03b360a988dfd3dfdf34262bb0042026747cc`; RELEA
 | security | 21 | 1 |
 | Total | 497 | 42 |
 
-This table preserves historical accounting. Chapter 9 documents the later correction of source-language classifications without changing object validity.
+The table uses the counts we recorded at the time. Chapter 9 documents the later correction of source-language classifications without changing object validity.
 
 NFS/gssd/lockd exports, vfs_conf, dtrace_ptss and mac_base fixes entered the main manifest. Ten UIO alignment probes and two Firehose SPI probes remained outside exact-root-recipe acceptance.
 

@@ -4,7 +4,9 @@
 **Source checkpoint:** 34 (R0013)  
 **Scope:** Explicit compatibility track, 867-input relocatable link.
 
-The 852-input baseline was preserved. All 15 remaining C targets were rebuilt from their recorded recipes with narrowly identified changes. All passed object checks.
+The last C failures were no longer just missing headers. In particular, an aligned one-byte type made the compiler reject arrays that the old build had accepted. We needed to understand the layout contract before changing the declaration.
+
+We kept the 852-input baseline intact and rebuilt the 15 remaining C targets from their recorded recipes, making only the narrowly identified changes. Every one passed its object check.
 
 ## UIO size and alignment
 

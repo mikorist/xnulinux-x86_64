@@ -4,7 +4,9 @@
 **Source checkpoint:** 42 (R0021)  
 **Scope:** Local callback wire adaptation; remote INVOKEREPLY remains unresolved.
 
-The pinned CheckForWork implementation produces a callback in reply storage only when both event and action exist; otherwise it returns NotReady. The modern generator's separate kernelContent assumption and reply-to-request transition did not match the Monterey four-field contract.
+Here the reply buffer was also the source of a subsequent request. That is not a detail a generic RPC adapter can ignore. We worked from the actual callback contract and kept the failure path intact.
+
+The pinned CheckForWork implementation produces a callback in reply storage only when both event and action exist; otherwise it returns NotReady. The modern generator assumed separate kernelContent and a reply-to-request transition that did not match Monterey's four-field contract.
 
 The local prototype validates returned callback structure, actual extent, one-way flag and object-reference presence, then constructs an independent four-field IORPC for the callback. It does not silently convert protocol versions or transfer ownership. The remote path expects ordinary reply version and original method ID, so this local fixture is not a remote protocol fix.
 

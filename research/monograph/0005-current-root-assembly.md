@@ -4,7 +4,9 @@
 **Source checkpoint:** 26 (R0005)  
 **Scope:** Compile and relocatable link.
 
-The actual root dry-run recipes 3646–3647 were recovered. The custom Clang invocation translated -arch x86_64 to -target x86_64-apple-macos12.5 and removed the unsupported historical Apple trivial-auto-var-init driver option; other recorded flags and include paths were preserved.
+The old offsets were not good enough for the current source tree. We rebuilt them from the actual configuration, then put the assembly through the linker again. That turned up a hibernation dependency we could not simply wish away.
+
+We recovered the actual root dry-run recipes 3646–3647. The custom Clang invocation translated -arch x86_64 to -target x86_64-apple-macos12.5 and removed the unsupported historical Apple trivial-auto-var-init driver option; other recorded flags and include paths were preserved.
 
 | Generator output | Bytes | SHA-256 |
 | --- | ---: | --- |

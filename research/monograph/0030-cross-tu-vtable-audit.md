@@ -4,7 +4,9 @@
 **Source checkpoint:** 51 (R0030)  
 **Scope:** Compiler IR, layout and relocation audit; no new provider object or link.
 
-Eight actual full translation units were compiled to isolated LLVM IR with compiler vtable dumps, using the same generated headers and recorded recipes. All exited zero, with no new diagnostic demotions. The existing object files were separately inspected for Mach-O relocations.
+Individual C++ objects can compile while disagreeing about a class across translation units. Before trusting the new providers, we compared the compiler's actual layouts and dispatch records. The linker is not a C++ ABI referee.
+
+We compiled eight actual full translation units to isolated LLVM IR with compiler vtable dumps, keeping the same generated headers and recorded recipes. All exited zero, with no new diagnostic demotions. The existing object files were separately inspected for Mach-O relocations.
 
 | Class | Entries | Audited TUs emitting layout |
 | --- | ---: | ---: |

@@ -4,9 +4,11 @@
 **Source checkpoint:** 39 (R0018)  
 **Scope:** Host fixtures and compile-only provider candidate.
 
+The compiler had a legitimate complaint about alignment. Rather than asking it to ignore the problem, we separated wire bytes from aligned C++ objects. This let us test parsing without pretending that a host fixture was a live Mach transport.
+
 The original transport processes object-reference descriptors separately from arbitrary port arguments. The generic parser prototype therefore checked structural bounds without assuming that a sender annotation determines every received descriptor's disposition.
 
-The isolated wire parser copies header, descriptors and content metadata into aligned locals. It validates capacity, size, version, supported descriptor types/counts and object-reference bounds, without returning typed pointers into potentially misaligned content. Right transfer and method-specific payload validation remain separate.
+Our isolated wire parser copies the header, descriptors and content metadata into aligned local objects. It validates capacity, size, version, supported descriptor types/counts and object-reference bounds, without returning typed pointers into potentially misaligned content. Right transfer and method-specific payload validation remain separate.
 
 The local build-test.py compiled actual pinned types with the Darwin recipe to LLVM IR, retargeted that IR to Linux ELF and executed a host fixture. All four stages exited zero; 121 checks covered byte alignments, mixed descriptors and invalid structure cases. IR showed alignment-one input accesses. This was not live Mach IPC.
 

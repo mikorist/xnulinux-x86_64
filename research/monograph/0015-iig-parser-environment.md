@@ -4,11 +4,13 @@
 **Source checkpoint:** 36 (R0015)  
 **Scope:** Generator and independent compile probes; accepted link unchanged.
 
+The DriverKit generator was available, but it expected an environment we did not have. Two attempts generated nothing. The trick was to give its parser the declarations it actually needed without turning every interface into a different language dialect.
+
 The portable DriverKit-440 generator was pinned to ea6d147d668ca15d490da638012243fcd705f30d, with an existing 77-line Linux/Darwin adaptation. Its binary SHA-256 was `c2bb4f774365f9d90c6d217d19f878cf4c58ae9ab0b1ab0094059fa86d10be8f`, linked against libclang 19. The reference XNU remained 8020.140.41.
 
 ## Recovering the parser context
 
-Seventeen original IIG recipes were extracted from the build dry-run. They selected C++17, __IIG, DRIVERKIT_PRIVATE, PRIVATE_WIFI_ONLY and PLATFORM_MacOSX, without a global KERNEL definition. The portable executable and explicit x86_64 Darwin target were substituted deliberately.
+We pulled seventeen original IIG recipes out of the build dry-run. They selected C++17, __IIG, DRIVERKIT_PRIVATE, PRIVATE_WIFI_ONLY and PLATFORM_MacOSX, without a global KERNEL definition. The portable executable and explicit x86_64 Darwin target were substituted deliberately.
 
 The original-flags attempt generated 0/17 interfaces because the user-space SDK symbol-aliasing header was missing. Adding KERNEL globally also generated 0/17: required user-style declarations disappeared and the annotation named KERNEL conflicted.
 

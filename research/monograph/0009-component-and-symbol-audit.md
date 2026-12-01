@@ -4,7 +4,9 @@
 **Source checkpoint:** 30 (R0009)  
 **Scope:** Static audit; no build or link was run.
 
-The generated RELEASE Makefiles supplied paired OBJS, COBJS, CXXOBJS and SOBJS lists. BSD qsort.o was already in OBJS and was not counted twice.
+The next question was whether our inventory was even counting the right things. Makefile target lists, existing objects and unresolved names describe different facts. Before spending time on more builds, we had to get those facts straight.
+
+We started with the paired OBJS, COBJS, CXXOBJS and SOBJS lists in the generated RELEASE Makefiles. BSD qsort.o was already in OBJS and was not counted twice.
 
 | Component | Accepted | Configured | Missing |
 | --- | ---: | ---: | ---: |

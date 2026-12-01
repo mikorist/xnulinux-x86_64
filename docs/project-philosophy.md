@@ -6,7 +6,7 @@
 
 Software freedom is an architectural requirement. See [license compliance](../LICENSE-COMPLIANCE.md).
 
-The long-term goal of XNULINUX is to eliminate the need for traditional Hackintosh setups by leveraging the existing Linux hardware infrastructure and bringing XNU to standard x86_64 PC hardware.
+A standard PC already has hardware, firmware and an operating system that know how to work together. We would rather use those contracts than invent Mac hardware to satisfy an assumption in XNU. The long-term goal is to remove the need for traditional Hackintosh setups by using existing Linux hardware infrastructure and adapting XNU to standard x86_64 PCs.
 
 Rather than making a PC pretend to be a Mac, we aim to make XNU work with the PC as it is.
 

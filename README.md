@@ -14,7 +14,9 @@
 
 ---
 
-XNULINUX is an independent experimental open-source project building a PC-oriented XNU/Darwin compatibility platform on Linux, derived from [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The goal is to run compatible Darwin and macOS software directly on standard x86_64 PCs through Linux-hosted XNU and a versioned Foreign Kernel Interface (FKI), without requiring a conventional macOS virtual machine or Hackintosh installation.
+We want XNU to work with the PC we already have, not make that PC pretend to be a Mac. XNULINUX is an independent experimental project committed to free software, derived from [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The goal is compatible Darwin and macOS software on standard x86_64 PCs, with Linux-hosted XNU and a versioned Foreign Kernel Interface (FKI), without a conventional macOS virtual machine or Hackintosh installation.
+
+If you want the story behind the engineering decisions, start with the [research monograph](research/monograph/README.md). If you want to know what actually works today, read the status below.
 
 > [!IMPORTANT]
 > **Research project, not an installable release.** Ordinary standalone execution of an owned Darwin PID 1 test program has been demonstrated under Intel-model emulation on both development hosts. Complete AMD boot, physical Linux-hosted XNU, Apple launchd and macOS application execution are not yet qualified.
@@ -83,19 +85,19 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 ### Research update: DP017 to DP036
 
-DP017-DP036: dual-host Milan-model diagnostic clock return PASS_SCOPED; Intel LAPIC timer return observed; AMD timer delivery and ordinary admission HOLD. Separate resident HFS registration candidate reached Intel-model owned PID 1 at 92.08 s; teardown remains open. Isolated Linux guest FKI, private IPC, thread/stack and page lifetime tests progressed to fixed RX Mach-O code using original Libplatform routines, historical hostcalls, and current FKI read-only service snapshots. Ten prepublication cancellations and sixteen normal child regressions passed. No native hosted Darwin process, live syscall dispatch, pmap, physical qualification or distribution clearance. [Chronology](research/2026-11/updates-1016-1035/README.md).
+[Read the archived research update](research/2026-11/updates-1016-1035/README.md).
 
 ### Research update: DP037 to DP056
 
-DP037-DP056: fixed hosted Mach-O entry and current FKI elapsed diagnostics advanced through capacity recovery, loan lifetime, typed replies and bounded parsing. Broadwell and Milan TCG guest diagnostics passed, including actual exec descriptor closure and worker page ownership. Eight guest boots measured retained-descriptor callback overhead; no physical performance claim. Dual-host userspace EINTR deadline reference passed. HFS converter accounting and pthread dependency marker audit remain scoped; the original Monterey Libsyscall clock_priv.h generation matched historical bytes, but consumer qualification remains open. Native Darwin execution, native AMD timer delivery and admission, production recovery, VM/pmap, source-license and distribution gates remain HOLD. [Chronology](research/2026-11/updates-1036-1055/README.md).
+[Read the archived research update](research/2026-11/updates-1036-1055/README.md).
 
 ### Research update: DP057 to DP076
 
-DP057-DP076 advances version-matched Monterey MIG declarations, actual userspace provider objects and flat relocatable linking (140 external definitions, 35 unresolved imports at DP076). Dual-host object identity does not establish execution or distribution rights. DP062 isolated Intel-model Linux guest lifecycle controls passed; native hosted execution and AMD timer/admission remain open. Seven CoreEntitlements inputs remain under source-specific license HOLD. Historical reproduction counts are unchanged. [Chronology](research/2026-11/updates-1056-1075/README.md).
+[Read the archived research update](research/2026-11/updates-1056-1075/README.md).
 
 ### Research update: DP077 to DP096
 
-DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host relocatable link (177 external definitions, 46 unresolved imports); compatible allocator feature dependencies remain HOLD. DP080-DP096 advanced direct GNU GRUB BIOS/EFI64 standalone diagnostics in Broadwell-v2 TCG UP from loader acceptance to kernel entry, measured early TSC initialization, virtual-memory startup, revision-correct ACPI discovery and standard LAPIC initialization. No timer delivery, GRUB PID 1, physical boot, complete AMD or native hosted qualification is established in this reporting window. Historical reproduction and source/license gates are unchanged. [Chronology](research/2026-11/updates-1076-1095/README.md).
+[Read the archived research update](research/2026-11/updates-1076-1095/README.md).
 
 
 ## Research update: DP097 to DP116

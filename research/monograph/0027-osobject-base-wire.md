@@ -4,7 +4,9 @@
 **Source checkpoint:** 48 (R0027)  
 **Scope:** Generated base wire adapter and compiler-layout evidence.
 
-OSObject derives from OSMetaClassBase. The two generated queue methods are abstract at the base kernel level; real implementations were found in IOService. The adapter retained qualified base dispatch and the original supermethod path rather than fabricating providers or retain/release behavior.
+The base OSObject interface made us distinguish an abstract declaration from a real provider. We followed the existing qualified calls and fallback rather than adding implementations just to fill a vtable slot.
+
+OSObject derives from OSMetaClassBase. The two generated queue methods are abstract at the base kernel level; real implementations were found in IOService. We kept qualified base dispatch and the original supermethod path rather than fabricating providers or retain/release behavior.
 
 Four wire structures were measured, with 12 assertions. SetDispatchQueue request/reply sizes were 372/60; CopyDispatchQueue 348/84. Bounds, typed output and string handling were checked. The original provider dereferences the queue argument, so the prototype explicitly rejects null queue input.
 

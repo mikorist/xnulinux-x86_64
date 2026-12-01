@@ -4,9 +4,11 @@
 **Source checkpoint:** 38 (R0017)  
 **Scope:** Generator correction, layout probes and two additional C++ objects.
 
+A pointer is not necessarily an output parameter. The generator got that distinction wrong for annotated Mach ports, with consequences for the actual message layout. We narrowed the correction to the declarations that established the intended direction.
+
 The parser environment represented mach_port_t as an ipc_port pointer. The generator classified parameters by canonical pointer depth, so three by-value input ports were incorrectly treated as output. The pinned interfaces and implementations explicitly used by-value ports with make-send or copy-send annotations.
 
-An isolated generator correction applied only to the exact type and the two annotations. Regeneration produced all 17 headers unchanged, 14 identical implementations and three modified implementations: IODispatchQueue, IOEventLink and IOWorkGroup. Static comparisons confirmed request-side descriptors and no invented reply fields. All three still failed compile on alignment diagnostics; the previous hard field errors were gone.
+We confined the generator correction to the exact type and the two annotations. Regeneration produced all 17 headers unchanged, 14 identical implementations and three modified implementations: IODispatchQueue, IOEventLink and IOWorkGroup. Static comparisons confirmed request-side descriptors and no invented reply fields. All three still failed compile on alignment diagnostics; the previous hard field errors were gone.
 
 ## Layout observation
 

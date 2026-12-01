@@ -4,7 +4,9 @@
 **Source checkpoint:** 33 (R0012)  
 **Scope:** Recompiled C objects and relocatable integration.
 
-All 22 remaining C targets were retried against the corrected export environment using captured recipes, changing only dependency/output paths. No new flags or source transformations were introduced.
+After the export fixes, we gave the remaining C files another shot with their original recipes. The idea was to separate stale build-environment trouble from actual source incompatibility. Seven files got through; the others gave us a much more useful set of failures.
+
+We retried all 22 remaining C targets against the corrected export environment using the captured recipes, changing only dependency/output paths. No new flags or source transformations were introduced.
 
 Seven passed: gss_krb5_mech, ipsec, kern_shutdown, kern_symfile, nfs_vfsops, uipc_mbuf and ptrauth_utils. This was consistent with earlier header corrections, although the exact exclusive cause was not established for every target.
 

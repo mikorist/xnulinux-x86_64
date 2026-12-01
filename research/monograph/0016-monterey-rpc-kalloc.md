@@ -4,7 +4,9 @@
 **Source checkpoint:** 37 (R0016)  
 **Scope:** Experimental source overlays and compile probes.
 
-The original IORPC structure has four fields. The prototype retained the combined Mach message and content layout rather than adding kernelContent. Two special units, IODispatchSource and IOInterruptDispatchSource, were deferred because CheckForWork and InterruptOccurred reuse reply storage as a request.
+Generating seventeen interfaces was progress, but the generated code was talking to the wrong IORPC layout. We kept the Monterey transport contract and started working out what the newer generator assumed. A field added just to make a compile succeed would have been the wrong answer.
+
+The original IORPC structure has four fields. The prototype retained the combined Mach message and content layout rather than adding kernelContent. We deferred two special units, IODispatchSource and IOInterruptDispatchSource, because CheckForWork and InterruptOccurred reuse reply storage as a request.
 
 The local adapt.py verified original hashes, retained all 17 headers and adapted 15 ordinary implementations. The experimental content helper checked message capacity, version, descriptors and object references before calling the pinned content locator. It also checked synchronous reply presence. The resulting typed packed access still emitted cast-align and unaligned-access diagnostics: this remained a blocker, not a production solution.
 

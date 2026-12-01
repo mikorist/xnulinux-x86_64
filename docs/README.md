@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 # Documentation
 
-Start with [Getting started](getting-started.md) if you are new here. For current engineering status use the [root README](../README.md#current-status); for exact evidence use the [qualification matrix](qualification-matrix.md). The rest of this page also records the original repository separation and retained reference components.
+Start with [Getting started](getting-started.md) if you are new here. For current engineering status use the [root README](../README.md#current-status); for exact evidence use the [qualification matrix](qualification-matrix.md). For the story of how we got here, read the [research monograph](../research/monograph/README.md). The rest of this page records the original repository separation and retained reference components.
 
 The original ARM64 implementation is preserved in the [arm64-reference branch](https://github.com/mikorist/xnulinux-x86_64/tree/arm64-reference), pinned at `7ed7153bd34b4d906a0f02320efc774850d5a5b0`. Its [original README](https://github.com/mikorist/xnulinux-x86_64/blob/arm64-reference/README.md), documentation, graphics screenshots, build scripts, CI and source remain available there. The historical license notice about the screenshots refers to those archived files.
 

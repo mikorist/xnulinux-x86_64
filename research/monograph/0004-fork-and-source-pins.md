@@ -4,7 +4,9 @@
 **Source checkpoint:** 21 (R0004, recorded out of numerical order)  
 **Scope:** Historical project organization, not a runtime experiment.
 
-The [fork](https://github.com/mikorist/xnulinux) and [x86_64-port branch](https://github.com/mikorist/xnulinux/tree/x86_64-port) were established with initial commit `7ed7153bd34b4d906a0f02320efc774850d5a5b0`. The local fork and research archive were separate; origin pointed to the fork and upstream to AFK-surf/xnulinux. No executable source changes were recorded at this initial point.
+Before going further, we had to decide what we were actually porting. A fork and a branch are easy; keeping two different XNU generations from quietly contaminating each other is harder. This decision belongs here in the journal even though its checkpoint number is out of sequence.
+
+The [fork](https://github.com/mikorist/xnulinux) and [x86_64-port branch](https://github.com/mikorist/xnulinux/tree/x86_64-port) were established with initial commit `7ed7153bd34b4d906a0f02320efc774850d5a5b0`. We kept the local fork separate from the research archive, with origin pointing to the fork and upstream to AFK-surf/xnulinux. No executable source changes were recorded at this initial point.
 
 The public [Issue #10 comment](https://github.com/AFK-surf/xnulinux/issues/10#issuecomment-7160958748) acknowledged parallel AI-assisted work, separate Intel integration, architecture-specific CPU state and the world switch. It explicitly did not claim a working kernel.
 

@@ -4,7 +4,9 @@
 **Source checkpoint:** 35 (R0014)  
 **Scope:** Compile probes and 869-input compatibility link.
 
-All 117 remaining C++ targets were attempted using original component dry-run recipes. The libkern OSObject recipe matched the prior root command token-for-token. The corrected IOKit include path and strict warning policy were retained. No portable IIG output or new source/macro changes were included.
+With C and assembly coverage complete, C++ was the next wall. We started with the original recipes, not a collection of switches to make warnings disappear. The results told us which problems belonged to the generator and which belonged to the source.
+
+We tried all 117 remaining C++ targets using the original component dry-run recipes. The libkern OSObject recipe matched the prior root command token-for-token. The corrected IOKit include path and strict warning policy were retained. No portable IIG output or new source/macro changes were included.
 
 | Outcome | Targets |
 | --- | ---: |

@@ -4,7 +4,9 @@
 **Source checkpoint:** 41 (R0020)  
 **Scope:** OSAction and IODataQueueDispatchSource prototype compilation and fixtures.
 
-The pinned OSAction Aborted and IODataQueueDispatchSource DataAvailable/DataServiced paths are one-way methods. The transport allocates no reply for one-way calls; the prototype preserved that behavior, checked the one-way flag and left unused reply storage untouched. Synchronous methods retained bounded replies.
+Some DriverKit calls do not get a reply at all. Others inherit their dispatch from a base class. If we treated both as ordinary synchronous calls, the generated code might compile and still be wrong. We kept those differences explicit.
+
+The pinned OSAction Aborted and IODataQueueDispatchSource DataAvailable/DataServiced paths are one-way methods. The transport allocates no reply for one-way calls. We kept that behavior in the prototype, checked the one-way flag and left unused reply storage untouched. Synchronous methods retained bounded replies.
 
 The adapter measured 22 wire layouts, added 66 assertions and replaced nine generated member-function union casts with typed thunks. Derived dispatch retained inherited invokers, forwarding and metadata-dependent checks.
 

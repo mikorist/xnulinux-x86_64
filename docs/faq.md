@@ -4,7 +4,7 @@ New to XNU? Start with the [guide for macOS, Hackintosh and Linux users](getting
 
 ## Is this a Hackintosh?
 
-No. The goal is to adapt XNU to standard PC hardware through Linux, rather than make a PC pretend to be a Mac. The intended design hosts XNU within Linux rather than replacing Linux with a conventional macOS installation. See [project philosophy](project-philosophy.md).
+No. The goal is to adapt XNU to standard PC hardware through Linux, rather than make a PC pretend to be a Mac. The primary product design hosts XNU within Linux rather than replacing Linux with a conventional macOS installation. Direct standalone XNU boot through standard GNU GRUB is a separate active research path; neither physical standalone boot nor the complete hosted environment is qualified. See [project philosophy](project-philosophy.md).
 
 ## Is this still just an x86_64 port?
 

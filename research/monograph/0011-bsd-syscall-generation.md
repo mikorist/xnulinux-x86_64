@@ -4,9 +4,11 @@
 **Source checkpoint:** 32 (R0011)  
 **Scope:** Generated sources and offline linking.
 
+The BSD syscall tables exposed an inconvenient truth: a more complete kernel can have more undefined symbols. We generated the real dispatch structures anyway. A shorter error list is not much of a victory if the missing calls have simply disappeared from the table.
+
 The original unifdef -URC_ENABLE_XNU_PRODUCT_INFO_FILTER operation regenerated the configured syscall master byte-for-byte. The pinned makesyscalls.sh generated sysproto.h and syscall.h; raw comparison initially differed only in the generated provenance-path comment. Normalized header content matched, and the exact diffs were retained.
 
-Four missing C sources were generated through the original systrace, audit, table and names modes, then compiled with the recorded BSD recipes and redirected source/output paths.
+We generated the four missing C sources using the original systrace, audit, table and names modes, then compiled them with the recorded BSD recipes and redirected source/output paths.
 
 | Object | Bytes | SHA-256 |
 | --- | ---: | --- |

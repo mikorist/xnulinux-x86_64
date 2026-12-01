@@ -5,9 +5,11 @@
 **Scope:** Compile and offline link; historical experiment.  
 **XNU:** 8020.140.41, `27b03b360a988dfd3dfdf34262bb0042026747cc`
 
+We could not start by booting XNU. First we needed a toolchain that could actually speak its language. Restoring cctools was only half the job; the other half was proving that the assembly code saw the same structure offsets as the C compiler.
+
 ## Recovered toolchain
 
-The handoff archive was checksum-verified before the cctools subtree was restored without overwriting the existing project. The source pin was `e101a6940dcb5988808a16626bc43851f00dc05f`; the linker identified itself as ld64-711. The assembler wrapper required explicit `-arch x86_64`. The restored cctools checkout contained packaged build products and was not assumed clean.
+We checked the handoff archive's checksum, then restored the cctools subtree without overwriting the existing project. The source pin was `e101a6940dcb5988808a16626bc43851f00dc05f`; the linker identified itself as ld64-711. The assembler wrapper required explicit `-arch x86_64`. The restored cctools checkout contained packaged build products and was not assumed clean.
 
 ## Structure offsets
 

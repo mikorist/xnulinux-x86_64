@@ -4,7 +4,9 @@
 **Source checkpoint:** 50 (R0029)  
 **Scope:** Six handwritten provider compile probes.
 
-The 32 remaining diagnostics were reviewed without repeating generated-interface work. Seven targets had only format-signedness diagnostics; six smaller cases were chosen. IOPolledInterface, with 52 occurrences, was deferred.
+After the generated code, the handwritten IOKit files looked almost refreshingly ordinary. Some failures really were format diagnostics. We started with the smaller cases and left the larger one for a proper pass instead of disabling the warning.
+
+We reviewed the 32 remaining diagnostics without repeating the generated-interface work. Seven targets had only format-signedness diagnostics; six smaller cases were chosen. IOPolledInterface, with 52 occurrences, was deferred.
 
 Nine isolated changes adjusted logging and panic argument types to match format specifiers, not the underlying device, DMA or VM logic. The original quoted-include search was preserved. All six compiled without new warning demotions.
 

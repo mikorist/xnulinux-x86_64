@@ -4,7 +4,7 @@
 
 GNU's Not Unix. XNU's Not Unix. XNU is not Linux. Hence XNULINUX. The last distinction matters here: Linux is the host, XNU is a different kernel, and XNULINUX is the project that aims to make them cooperate.
 
-This is an independent open-source research project. You can follow the research, read the code already published and run small public tests. You cannot install a supported macOS application environment from this repository today.
+This is an independent open-source research project. You can follow the research, read the code already published and run small public tests. You cannot install a supported macOS application environment from this repository today. If a boot log is your idea of light reading, the [monograph](../research/monograph/README.md) explains the work in chronological order.
 
 ## Coming from macOS
 

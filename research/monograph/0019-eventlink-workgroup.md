@@ -4,7 +4,9 @@
 **Source checkpoint:** 40 (R0019)  
 **Scope:** Two generated implementations and host fixtures.
 
-Each family has Create, SetPort-family and InvalidateKernel methods. Original compiler-measured layout was preserved.
+Once the parser approach was in place, the event-link and workgroup interfaces offered a concrete next test. Their message shapes had to stay compatible with the pinned implementation. The goal was to make the code legal without changing what it said on the wire.
+
+Each family has Create, SetPort-family and InvalidateKernel methods. We kept the original compiler-measured layout.
 
 | Method | Request size/offset | Reply size/offset |
 | --- | --- | --- |

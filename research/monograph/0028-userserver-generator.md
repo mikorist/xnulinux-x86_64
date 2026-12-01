@@ -4,7 +4,9 @@
 **Source checkpoint:** 49 (R0028)  
 **Scope:** Last generated IIG compile; handwritten transport is a distinct task.
 
-IOUserServer has three own synchronous generated methods: Create, Exit and LoadModule, plus inherited RegisterService. Create uses the original provider and existing thread-local server; Exit and LoadModule return Unsupported in the pinned kernel. No module-loading or credentials behavior was changed.
+The last generated unit was IOUserServer. Getting it through the compiler closed one part of the job, not the transport or module-loading problem. Its declared hierarchy and actual kernel hierarchy gave us one more reason to check the whole program.
+
+IOUserServer has three own synchronous generated methods: Create, Exit and LoadModule, plus inherited RegisterService. Create uses the original provider and existing thread-local server; Exit and LoadModule return Unsupported in the pinned kernel. We changed neither module-loading nor credentials behavior.
 
 Six compiler-measured layouts and 18 assertions covered mixed PORT/OOL Create input, typed server output and bounded strings. Create wire sizes were 196/84 bytes, Exit/LoadModule 1116/60. The original static Create and inherited RegisterService dispatch were retained.
 

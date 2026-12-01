@@ -4,7 +4,9 @@
 **Source checkpoint:** 31 (R0010)  
 **Scope:** Component compile and relocatable link.
 
-Direct generated Makefile dry-runs recovered recipes for 33 previously omitted C targets and IOAsmSupport.o. Reconstructed BSD, libkern and security recipe arguments were compared token-for-token with earlier targets. IOKit recipe arguments were checked against the corrected hibernation recipe. Target translation, unsupported driver-option removal and isolated output redirection were explicit; original include ordering and warning policies were retained.
+Some missing objects had never been given a fair compile attempt. We recovered their actual recipes and ran them without quietly changing the diagnostic policy. A missing build rule and a broken implementation are not the same problem.
+
+We recovered recipes for 33 previously omitted C targets and IOAsmSupport.o directly from the generated Makefile dry-runs. Reconstructed BSD, libkern and security recipe arguments were compared token-for-token with earlier targets. IOKit recipe arguments were checked against the corrected hibernation recipe. Target translation, unsupported driver-option removal and isolated output redirection were explicit; original include ordering and warning policies were retained.
 
 ## Results
 

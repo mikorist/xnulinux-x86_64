@@ -4,7 +4,9 @@
 **Source checkpoint:** 46 (R0025)  
 **Scope:** Generated unit compilation and host fixtures.
 
-The pinned nested KernelCompletion action derives from OSAction and routes to the shared AsyncCompletion invoker. The adapter preserves redirected IDs, action metadata checks and one-way semantics, without inventing task or memory-map policy.
+User-client completion calls brought the action hierarchy and one-way dispatch back into the picture. We preserved those mechanics without pretending to have solved the underlying task or memory-map policies.
+
+The pinned nested KernelCompletion action derives from OSAction and routes to the shared AsyncCompletion invoker. We kept the redirected IDs, action metadata checks and one-way semantics, leaving task and memory-map policy to the actual providers.
 
 The range prototype checks a count of 1 through 32, unsigned address-plus-length and cumulative-length overflow. Zero-length individual ranges are not prohibited. Scalar and asynchronous arrays have a maximum of 16 entries; returned counts are checked against captured capacity before copying. OOL descriptors retain the existing virtual-copy placeholders, not presumed transport addresses. Ownership after malformed successful returns remains unresolved.
 

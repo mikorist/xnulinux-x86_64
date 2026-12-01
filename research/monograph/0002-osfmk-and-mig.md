@@ -4,9 +4,11 @@
 **Source checkpoint:** 24 (R0002)  
 **Scope:** Compile and offline link; XNU 8020.140.41.
 
+With assembly coming together, the next mess was Mach IPC. Missing generated files made a lot of kernel code look unavailable when the real problem was the build machinery. We went back to the original MIG rules rather than inventing replacement interfaces.
+
 ## Generated MIG inputs
 
-Original pinned Makefile lists selected MIG sources for mach, UserNotification, atm, gssd, lockd and kextd. The generation run processed 53 targets: 23 newly generated sources, 30 already available, no missing .defs and no errors. UNDReplyServer and arcade_upcall were additionally generated using their original rules.
+The pinned Makefile was our starting point for mach, UserNotification, atm, gssd, lockd and kextd: it listed the original MIG sources. The generation run processed 53 targets: 23 newly generated sources, 30 already available, no missing .defs and no errors. UNDReplyServer and arcade_upcall were additionally generated using their original rules.
 
 Three kernel-user generated C files needed the original kern/ipc_mig.h as a forced include for real helper declarations. The mach_host server was regenerated with KERNEL_PRIVATE and MACH_KERNEL_PRIVATE because the earlier invocation omitted the memory_object_t intran conversion. All 43 previously missing generated MIG objects then compiled successfully.
 

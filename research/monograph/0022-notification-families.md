@@ -4,7 +4,9 @@
 **Source checkpoint:** 43 (R0022)  
 **Scope:** Generated notification dispatch compilation and host fixtures.
 
-Both notification classes derive from IODispatchSource. Ready callbacks are TARGET LOCAL callbacks, not ordinary instance switch cases. Service notification overrides CheckForWork (the pinned implementation returns NotReady); state notification does not.
+Notifications were another place where the declaration alone did not tell the whole story. A local ready callback is not an ordinary instance method. We followed the real inheritance and dispatch rules instead of manufacturing a convenient reply.
+
+Both notification classes derive from IODispatchSource. The ready callbacks belong to TARGET LOCAL, not the ordinary instance switch. Service notification overrides CheckForWork (the pinned implementation returns NotReady); state notification does not.
 
 The adapter preserved redirected IDs, action-class checks, inherited dispatch and one-way semantics. Sixteen measured layouts and 48 assertions covered both families, with aligned scalar and typed object results and initialized port descriptors.
 

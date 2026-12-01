@@ -4,9 +4,11 @@
 **Source checkpoint:** 27 (R0006)  
 **Status:** Historical failed build and rejected candidate.
 
+We had an object file with the symbol the linker wanted. Unfortunately, the symbol was the easy part. There was no successful matching build to explain how the object got there, so putting it into the kernel would have traded a visible error for an invisible assumption.
+
 An existing IOHibernateRestoreKernel.o had the desired _hibernate_kernel_entrypoint export, Mach-O x86_64 format, 54,216 bytes and SHA-256 `7f6a9c2ebf6726ddf29bb7d23b7f36ab55d47462b4ec449128d0a3a1b47482e1`.
 
-That evidence was insufficient. Its recorded attempt exited 1 with 26 warnings and 960 errors; the old base offset differed from the current 0x100000 profile. The object timestamp followed the failed compilation, but no successful matching command was established. It was excluded from the current 812-input baseline.
+The build record was the deciding factor: exit 1, 26 warnings and 960 errors. Worse, the old base offset differed from the current 0x100000 profile. The object timestamp followed the failed compilation, but we could not establish a successful matching command. We left it out of the current 812-input baseline.
 
 ## Current-root reconstruction
 
