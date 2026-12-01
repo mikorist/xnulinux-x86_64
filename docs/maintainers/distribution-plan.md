@@ -2,6 +2,10 @@
 
 Planning decision: November 27, 2026, CP631. The maintainer delegates technical staging to the documentation/integration agent. These are acceptance gates, not a release announcement.
 
+## Research update: DP117 to DP136
+
+DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1116-1135/README.md).
+
 ## Repository layout
 
 Continue the approved version-target layout incrementally. Monterey and Tahoe descriptors already exist, with Tahoe in active preparation; build and release gates unchanged. Add new qualified sources, target-specific build recipes and tests at their intended paths. Keep the existing shared FKI, loader and Linux interfaces in place. Do not move code merely to make the directory tree look finished.
@@ -92,7 +96,3 @@ DP077-DP079 advanced original Monterey SDK providers to a 62-input dual-host rel
 ## Research update: DP097 to DP116
 
 DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broadwell-v2 TCG UP (DP108); DP115 reproduced PID 1 write completion at 96.717 s and the original CP627 control at 92.08 s using the DP113 diagnostic kernel. Natural LAPIC interrupt returns were observed in the Intel-model path. Two Milan TCG UP boots yielded 42 accepted ACPI PM-reference TSC samples (medians 2,711,984,541 and 2,711,988,601 Hz; 1.497 ppm between boots), with the original AMD rejection and unpublished clock globals retained. InitialTSC is absent; invariant TSC is not advertised. Native BSP entry timestamp and boot-epoch semantics remain separate research issues. No ordinary AMD boot, physical standalone, native hosted, clean-source or distribution qualification. All five P0 HOLDs remain open. [Chronology](../../research/2026-11/updates-1096-1115/README.md).
-
-## Research update: DP117 to DP136
-
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1116-1135/README.md).
