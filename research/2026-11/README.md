@@ -1,6 +1,6 @@
 # November 2026 research index
 
-Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves individual checkpoint chronology.
+Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,094-record inventory (DP116 / CP1115) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](updates-1096-1115/README.md).
 
 | Report | Topic |
 | --- | --- |

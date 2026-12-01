@@ -20,12 +20,21 @@
   },
   "monograph": {
     "public_chapters": 47,
-    "indexed_source_records": 874,
+    "indexed_source_records": 1094,
+    "current_journal_records": 1094,
+    "journal_through_checkpoint": 1115,
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
     "complete_individual_ledger_records": 0,
-    "indexed_source_records_scope": "Historical published index snapshot; current journal and individual monograph coverage are separate."
+    "indexed_source_records_scope": "Current journal inventory in original appearance order; not complete monograph coverage. Historical CP680, CP755, CP895 and CP996 snapshots remain distinct.",
+    "historical_record_counts_by_checkpoint": {
+      "680": 659,
+      "755": 734,
+      "895": 874,
+      "996": 975,
+      "1115": 1094
+    }
   },
   "candidate": {
     "checkpoint": 602,
