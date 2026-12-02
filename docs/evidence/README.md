@@ -4,9 +4,9 @@ Measured results belong here. Planned functionality belongs in the roadmap. A sc
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP157 to DP176
+## Research update: DP177 to DP196
 
-DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1156-1175/README.md).
+DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1176-1195/README.md).
 
 ## Where to start
 
@@ -22,6 +22,8 @@ DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP C
 These are linked reports, not downloadable kernel artifacts. Consult the [current state](../../PROJECT-STATE.json) and [qualification matrix](../qualification-matrix.md) for the latest evidence and limits.
 
 ## Screenshots and recordings
+
+- [DP196 console capture](screenshots/dp196-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1176-1195/README.md).
 
 - [DP165 console capture](screenshots/dp165-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1156-1175/README.md).
 

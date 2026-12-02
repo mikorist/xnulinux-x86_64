@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1175,
-  "documentation_through": 1175,
+  "research_checkpoint": 1195,
+  "documentation_through": 1195,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 640,
-    "completed_windows": 32,
+    "completed_window_records": 680,
+    "completed_windows": 34,
     "partial_records": 18,
     "partial_window": [
-      1138,
-      1157
+      1178,
+      1197
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 658
+    "verified_primary_evidence_hashes": 698
   },
   "monograph": {
     "public_chapters": 47,
@@ -465,9 +465,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Review native pmap and memory capability prerequisites; preserve AMD admission and protections.",
+  "next": "Observe original initial VM bookkeeping and subsequent startup phases; preserve protection and admission gates.",
   "references": {
-    "current_report": "research/2026-12/updates-1156-1175/README.md",
+    "current_report": "research/2026-12/updates-1176-1195/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -617,7 +617,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1175,
+    "as_of_checkpoint": 1195,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -637,7 +637,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded."
+      "latest_standalone_scoped_component": "DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded."
     },
     "hosted_monterey": {
       "status": "HOLD",

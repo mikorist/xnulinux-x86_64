@@ -48,9 +48,9 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP176 | December 2, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1156-1175/README.md)**
+**DP196 | December 2, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1176-1195/README.md)**
 
-DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. See the [project philosophy](docs/project-philosophy.md#project-continuity).
+DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. See the [project philosophy](docs/project-philosophy.md#project-continuity).
 
 | Research milestone | Evidence |
 | --- | --- |
@@ -106,9 +106,9 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 [Read the archived research update](research/2026-11/updates-1096-1115/README.md).
 
-## Research update: DP157 to DP176
+## Research update: DP177 to DP196
 
-DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1156-1175/README.md).
+DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1176-1195/README.md).
 
 ## Research update: DP117 to DP136
 
@@ -209,7 +209,7 @@ CPU-specific behavior is selected by detected capabilities and vendor-aware adap
 
 ## Detailed engineering status
 
-**Current published research snapshot: December 2, 2026, DP176. Last closed regular integration review: CP497.**
+**Current published research snapshot: December 2, 2026, DP196. Last closed regular integration review: CP497.**
 
 The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. 32 complete 20-checkpoint evidence windows, with 18 subsequent checkpoints; 658 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
 
@@ -309,7 +309,7 @@ The [engineering history through CP612](research/2026-11/history/engineering-his
 
 - [Project navigation and responsibilities](docs/project-navigation.md)
 - [Developer documentation](docs/README.md)
-- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,134 indexed journal records through DP176; [coverage](research/monograph/README.md))
+- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,134 indexed journal records through DP196; [coverage](research/monograph/README.md))
 - [Architecture decisions](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 - [Changelog](CHANGELOG.md) and [AI-assisted development](AI-METHODOLOGY.md)

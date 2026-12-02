@@ -76,9 +76,9 @@ The remaining work moves from generated interfaces to handwritten code, callback
 | 0046 | 67 | [External Firehose and historical profiling providers](0046-firehose-and-historical-pgo.md) |
 | 0047 | 68 | [First strict Intel XNU executable link](0047-first-strict-executable.md) |
 
-Current coverage (DP176 / CP1175): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,154 records through CP1175. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
+Current coverage (DP196 / CP1195): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,174 records through CP1195. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
 
-Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP157-DP176](../2026-12/updates-1156-1175/README.md).
+Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP177-DP196](../2026-12/updates-1176-1195/README.md).
 
 The original experiment records and evidence remain in the research archive. These historical accounts do not constitute a complete public reproduction bundle. Historical commands, results and hashes require independent review. No new runtime tests were performed for this series.
 
@@ -90,11 +90,15 @@ The numbered chapters above are the book. The dated summaries below point to lat
 
 <a id="research-update-dp137-to-dp156"></a>
 
-## Research update: DP157 to DP176
+<a id="research-update-dp157-to-dp176"></a>
+
+## Research update: DP177 to DP196
+
+Previous cycle: [DP157-DP176](../2026-12/updates-1156-1175/README.md).
 
 Previous cycle: [DP137-DP156](../2026-12/updates-1136-1155/README.md).
 
-DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../2026-12/updates-1156-1175/README.md).
+DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../2026-12/updates-1176-1195/README.md).
 
 ## Research update: DP117 to DP136
 

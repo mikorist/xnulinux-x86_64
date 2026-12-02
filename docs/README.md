@@ -27,15 +27,15 @@ GPU acceleration is deferred until the shared x86_64 runtime reaches the require
 
 ## Current research: Intel reference and parallel AMD development
 
-The [individual monograph](../research/monograph/README.md) has 47 public historical accounts through CP68; the source journal inventory contains 1,154 records through CP1175. These are separate from technical acceptance and the chronological reports.
+The [individual monograph](../research/monograph/README.md) has 47 public historical accounts through CP68; the source journal inventory contains 1,174 records through CP1195. These are separate from technical acceptance and the chronological reports.
 
-The current research snapshot is DP176; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP157 to DP176 chronological research](../research/2026-12/updates-1156-1175/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
+The current research snapshot is DP196; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP177 to DP196 chronological research](../research/2026-12/updates-1176-1195/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP157 to DP176
+## Research update: DP177 to DP196
 
-DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1156-1175/README.md).
+DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1176-1195/README.md).
 
 ## Developer documentation
 
