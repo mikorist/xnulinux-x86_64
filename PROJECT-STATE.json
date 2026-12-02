@@ -463,6 +463,26 @@
       "physical_standalone": "HOLD",
       "native_hosted": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp157_dp176": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "scope": "DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded.",
+      "chronology": "research/2026-12/updates-1156-1175/README.md",
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD"
+    },
+    "research_dp177_dp196": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "scope": "DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded.",
+      "chronology": "research/2026-12/updates-1176-1195/README.md",
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
   "next": "Observe original initial VM bookkeeping and subsequent startup phases; preserve protection and admission gates.",

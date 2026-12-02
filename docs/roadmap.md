@@ -1,12 +1,15 @@
 # Development roadmap
 
-The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp156) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
+The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp196) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
 
 <a id="current-research-boundary-dp136"></a>
 
+<a id="current-research-boundary-dp156"></a>
+<a id="current-research-boundary-dp176"></a>
+
 ## Current research boundary (DP196)
 
-The next question is raw legacy epoch provenance and separation of private discovery from native clock ownership. Preserve AMD admission and all original protection gates.
+The next question is original VM page bookkeeping and startup phases before physical allocation. Preserve AMD admission and all original protection gates.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
