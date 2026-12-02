@@ -126,6 +126,12 @@ DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM
 
 **Reading the results:** PASS means the stated test passed, not that the entire platform works. HOLD means qualification is incomplete. Planned means an intended feature, not a supported one.
 
+**A word about boot times.** The times in our boot test reports are host-side observation times under QEMU TCG software emulation, not native XNU boot times. A screenshot taken 100 seconds into a test tells us when we checked, not when the kernel finished booting.
+
+We're testing whether the thing works, not how fast it boots. So don't mistake a 90-second test run for an operating system that takes a minute and a half to start. Native boot performance will be measured separately on real hardware.
+
+The PID 1 marker is an owned test program, not desktop readiness. Guest kernel timestamps are a separate clock domain, not independent physical wall-clock measurements.
+
 ## One platform, extensible version targets
 
 | Target | XNU family | Current status |
