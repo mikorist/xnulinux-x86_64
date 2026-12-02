@@ -14,7 +14,9 @@
 
 ---
 
-We want XNU to work with the PC we already have, not make that PC pretend to be a Mac. XNULINUX is an independent experimental project committed to free software, derived from [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The goal is compatible Darwin and macOS software on standard x86_64 PCs, with Linux-hosted XNU and a versioned Foreign Kernel Interface (FKI), without a conventional macOS virtual machine or Hackintosh installation.
+A PC is a perfectly good computer. Why make it pretend to be a Mac? We are adapting XNU and Darwin to ordinary Intel and AMD PCs, with two routes: direct GNU GRUB boot and Linux-hosted FKI. The hardware stays honest.
+
+XNULINUX is an independent experimental project committed to free software, derived from [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The goal is compatible Darwin and macOS software on standard x86_64 PCs, with Linux-hosted XNU and a versioned Foreign Kernel Interface (FKI), without a conventional macOS virtual machine or Hackintosh installation.
 
 If you want the story behind the engineering decisions, start with the [research monograph](research/monograph/README.md). If you want to know what actually works today, read the status below.
 
@@ -50,7 +52,7 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 **DP196 | December 2, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1176-1195/README.md)**
 
-DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. See the [project philosophy](docs/project-philosophy.md#project-continuity).
+The machine gets the last word. A successful compile is not a boot. A boot is not a desktop. See the research update below for the latest evidence, and the [project philosophy](docs/project-philosophy.md#project-continuity) for why we keep the record.
 
 | Research milestone | Evidence |
 | --- | --- |
@@ -106,13 +108,21 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 [Read the archived research update](research/2026-11/updates-1096-1115/README.md).
 
-## Research update: DP177 to DP196
-
-DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1176-1195/README.md).
-
-## Research update: DP117 to DP136
+### Research update: DP117 to DP136
 
 [Read the archived research update](research/2026-12/updates-1116-1135/README.md).
+
+### Research update: DP137 to DP156
+
+[Read the archived research update](research/2026-12/updates-1136-1155/README.md).
+
+### Research update: DP157 to DP176
+
+[Read the archived research update](research/2026-12/updates-1156-1175/README.md).
+
+### Research update: DP177 to DP196
+
+DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1176-1195/README.md).
 
 **Reading the results:** PASS means the stated test passed, not that the entire platform works. HOLD means qualification is incomplete. Planned means an intended feature, not a supported one.
 
@@ -136,7 +146,7 @@ The goal is a shared Intel/AMD platform with Linux-hosted XNU and version-matche
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 
-Linux retains hardware ownership in hosted mode; standalone XNU owns its platform resources. XNU should adapt to standard PC hardware rather than require Mac hardware emulation. One kernel core. Four independently qualified execution modes: Intel standalone, AMD standalone, Intel hosted and AMD hosted. No custom bootloader required is the design objective, not a qualified capability. [Design principles](docs/project-philosophy.md).
+Linux retains hardware ownership in hosted mode; standalone XNU owns its platform resources. XNU should adapt to standard PC hardware rather than require Mac hardware emulation. One shared kernel core per version. Four target execution modes, each requiring independent qualification: Intel standalone, AMD standalone, Intel hosted and AMD hosted. No custom bootloader required is the design objective, not a qualified capability. [Design principles](docs/project-philosophy.md).
 
 ## What we want to build
 
