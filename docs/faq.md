@@ -10,6 +10,10 @@ New to XNU? Start with the [guide for macOS, Hackintosh and Linux users](getting
 
 DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1196-1215/README.md).
 
+## Can I learn kernel engineering with AI here?
+
+Yes. The [AI kernel engineering cookbook](../WORKING_FOLDER/README.md) includes step-by-step setup, copy-and-paste prompts, scoped public exercises, research methods, independent review and handoff. The guide does not require access to the private lab or imply that the full kernel can be rebuilt from public inputs today.
+
 ## Is this a Hackintosh?
 
 No. The goal is to adapt XNU to standard PC hardware through Linux, rather than make a PC pretend to be a Mac. The primary product design hosts XNU within Linux rather than replacing Linux with a conventional macOS installation. Direct standalone XNU boot through standard GNU GRUB is a separate active research path; neither physical standalone boot nor the complete hosted environment is qualified. See [project philosophy](project-philosophy.md).

@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+
+# Recipe 05: Build, test and diagnose a kernel change
+
+This recipe is a method for using the actual public build/test recipes, not a substitute for missing toolchain pins or a universal XNU build command.
+
+## Ingredients
+
+An authorized isolated worktree, exact source revision, the relevant public build recipe, identified dependencies and licenses, and enough measured resource headroom. Follow the actual toolchain and target requirements. Start with read-only review if a required input is missing.
+
+## A concrete first test
+
+From a suitable Linux checkout, inspect the public [test index](../../tests/README.md) and the corresponding source and README. The following are reviewed public userspace tests, not kernel builds. The replay verifier requires Python 3; the Mach-O structural validator requires GCC with C11 and UBSan support. Run as an ordinary user after authorizing the exact test scope.
+
+~~~sh
+(cd tests/hosted/monterey/replay-verifier && python3 -B -m unittest -v test_replay_verify.py)
+CC=gcc sh tests/hosted/monterey/mach-header-validator/run.sh
+~~~
+
+The reviewed baseline includes three Python unit test methods and 229 synthetic structural checks. Record the actual result for your revision; do not treat expected output as a measured result. Neither test establishes a kernel boot or physical qualification. See the [getting-started guide](../../docs/getting-started.md).
+
+## Step 1: Find the recipe
+
+Use the repository state to locate its build report, qualification matrix and current report. Consult the relevant public source tree, scripts, tests, notices and documented build inputs at that commit. Do not run a command just because an AI generated it. Review the actual script and its effects first.
+
+Ask:
+
+> Identify the exact public build or test recipe for this assigned task. List the pinned source, toolchain, configuration, dependencies, commands, expected output and acceptance conditions. Distinguish verified inputs from missing ones. Do not launch anything until I approve the bounded plan.
+
+If the exact recipe or a legally usable dependency is missing, document the gap. Do not silently use a different SDK, compiler or binary and call it a reproduction.
+
+## Step 2: Run only the authorized scope
+
+Use the verified recipe on the assigned candidate and capture exit status, configuration, output hashes and relevant logs. Keep original inputs and prior qualified candidates intact. Do not claim a new kernel result from a successful tool invocation.
+
+A compile, link and runtime observation are separate results. Keep physical testing separately authorized; do not modify installed boot configuration or load privileged modules just because a guest passed.
+
+## Step 3: Diagnose instead of guessing
+
+If a result is unexpected, ask the agent to identify the earliest established divergence and list competing explanations. Examine original source, relevant documentation and the actual verifier before suggesting a change. Prefer a bounded check that distinguishes the explanations. A failed assertion may mean a defective kernel or a defective observation. Record both possibilities until the evidence resolves them.
+
+Use adaptive depth: a known routine build needs less context than an unfamiliar kernel initialization failure. Read additional source when needed, not by loading every historical file. Do not reduce required checks.
+
+## Step 4: Verify and report
+
+Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
+
+If uncertainty persists, use [Recipe 06](06-MULTIPLE-AGENTS.md). If verified, prepare the handoff described in [Recipe 07](07-HANDOFF-AND-CONTRIBUTION.md).

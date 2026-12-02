@@ -46,7 +46,7 @@ A change affecting common code needs an appropriate ARM64 regression assessment 
 
 ## AI-assisted contributions
 
-AI assistance is permitted. Describe its role when relevant, review generated changes, and provide actual test evidence. Do not submit invented test results, fabricated source references or unreviewed generated code. See [AI methodology](AI-METHODOLOGY.md).
+AI assistance is permitted. Describe its role when relevant, review generated changes, and provide actual test evidence. Do not submit invented test results, fabricated source references or unreviewed generated code. See [AI methodology](AI-METHODOLOGY.md) and the [AI kernel engineering cookbook](WORKING_FOLDER/README.md).
 
 ## Commits and pull requests
 

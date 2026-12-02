@@ -46,6 +46,7 @@ DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, ta
 | Document | Purpose |
 | --- | --- |
 | [Getting started](getting-started.md) | macOS, Hackintosh, Linux and developer starting points |
+| [AI kernel engineering cookbook](../WORKING_FOLDER/README.md) | Practical agent setup, tests, evidence and handoff |
 | [FAQ](faq.md) | Project scope and common questions |
 | [Hardware compatibility](hardware-compatibility.md) | Observed and target CPU environments |
 | [Glossary](glossary.md) | Technical terminology |

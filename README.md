@@ -10,13 +10,15 @@
 
 *GNU's Not Unix. XNU's Not Unix. XNU is not Linux. Hence XNULINUX.*
 
-**[Start here](docs/getting-started.md) · [Status](#current-status) · [Architecture](docs/architecture.md) · [Tests](tests/README.md) · [Evidence](docs/evidence/README.md) · [Documentation](docs/README.md)**
+**[Start here](docs/getting-started.md) · [Status](#current-status) · [Architecture](docs/architecture.md) · [Tests](tests/README.md) · [Evidence](docs/evidence/README.md) · [Documentation](docs/README.md) · [AI engineering cookbook](WORKING_FOLDER/README.md)**
 
 ---
 
 A PC is a perfectly good computer. Why make it pretend to be a Mac? We are adapting XNU and Darwin to ordinary Intel and AMD PCs, with two routes: direct GNU GRUB boot and Linux-hosted FKI. The hardware stays honest.
 
 XNULINUX is an independent experimental project committed to free software, derived from [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The goal is compatible Darwin and macOS software on standard x86_64 PCs, with Linux-hosted XNU and a versioned Foreign Kernel Interface (FKI), without a conventional macOS virtual machine or Hackintosh installation.
+
+The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) teaches how to use AI agents in real systems development: from workspace setup and first prompts to evidence, tests, independent review and handoff. The method is worth sharing even if the kernel never reaches every goal.
 
 If you want the story behind the engineering decisions, start with the [research monograph](research/monograph/README.md). If you want to know what actually works today, read the status below.
 

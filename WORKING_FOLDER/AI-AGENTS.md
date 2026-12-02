@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+
+# AI-assisted engineering
+
+The original development uses ChatGPT as a central development and integration assistant, with optional independent review by Grok Heavy when the technical problem warrants a second opinion. The maintainer refers to the preferred OpenAI setup as "Astra." That label is maintainer-reported; it is not evidence of a particular underlying model version. The preparation session for this guide identifies its model as GPT-6.2. Record the actual model identifier shown by the relevant product or API when available; otherwise record it as unverified. Do not infer a model from a subscription name or a generated answer. Grok Heavy is a requested optional review configuration; its exact underlying version is not established here.
+
+Contributors may use their own suitable agents and authorized tools. The software architecture and evidence requirements are provider-independent. Generated confidence is not evidence.
+
+See [the author's reasoning principles](project-context/XNULINUX-MIKORIST-THINKING.md) and [the reusable two-phase independent review form](project-context/XNULINUX-GROK-FORMULAR.md).
+
+## Roles
+
+The central integrator admits reviewed results, maintains coherent state, and prepares publication under maintainer control. A development or compute agent works on a bounded assigned task in an isolated workspace and supplies evidence, not competing central state. An independent reviewer evaluates the exact claim, sources and evidence, identifies contradictions and missing controls, and stays read-only unless separately authorized. The maintainer makes authorization and publication decisions.
+
+## Development prompt
+
+Read WORKING_FOLDER/AGENTS.md and the public project state at the checked-out commit. Continue one eligible technical task under the existing architecture and acceptance requirements. Use only this authorized workspace and actual available tools. Apply Adaptive Engineering Mode. Identify the expected technical delta, record exact evidence and limitations, and leave a reproducible handoff. Do not publish or weaken a gate.
+
+## Independent review prompt
+
+Review the supplied technical claim against the public sources, exact revision, applicable requirements and supplied evidence. Distinguish observations, inference and uncertainty. Identify the strongest contrary explanation and missing evidence or controls. Do not mutate files, run development jobs, change Git state, or advance checkpoints. Missing private evidence is a limitation, not permission to access another system. Return specific findings and the next safe test or review question.
+
+Seek independent review when evidence conflicts, an unfamiliar mechanism matters, an approach repeats without progress, or consequences justify it. Do not create an automatic review quota or assume agreement constitutes qualification.

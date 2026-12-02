@@ -6,6 +6,8 @@ Intel and AMD Ryzen development uses separate working environments and a shared 
 
 The broader engineering task is a PC compatibility platform, not just a successful boot. Independent builds, cross-vendor tests, negative controls and physical hardware qualification must preserve their distinct scope. See [platform scope](docs/platform-scope.md).
 
+The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) is the practical companion to this document. The original project uses OpenAI ChatGPT (the maintainer calls the preferred setup Astra) for central development and optional Grok Heavy for independent review. The workflow is model-independent. Record actual model identifiers when verified, rather than inferring them from a product name.
+
 ## Workflow
 
 1. Read the durable project decisions and the latest verified research checkpoint.

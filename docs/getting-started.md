@@ -40,6 +40,8 @@ You do not need to be a kernel maintainer to contribute. A broken link, an incor
 
 Read the [source map](source-map.md), [build reference](build.md), [contribution guide](../CONTRIBUTING.md) and [current qualification matrix](qualification-matrix.md). The [research journal](../research/README.md) is the detailed history; the [state manifest](../PROJECT-STATE.json) is the short current snapshot. The [glossary](glossary.md) translates the local alphabet soup.
 
+For a hands-on guide to working with AI agents, read the [AI kernel engineering cookbook](../WORKING_FOLDER/README.md). Start with read-only inspection and the public component tests below.
+
 ## What you can run today
 
 The following are documented public userspace component tests, not kernel builds or macOS installers. Run them on a suitable Linux development system from a checkout of this repository. No root, kernel module insertion or proprietary Apple image is needed.
