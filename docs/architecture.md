@@ -22,9 +22,11 @@ flowchart TD
 
 *Proposed architecture, not a demonstrated end-to-end implementation.*
 
-## Research update: DP117 to DP136
+<a id="research-update-dp117-to-dp136"></a>
 
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1116-1135/README.md).
+## Research update: DP137 to DP156
+
+DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1136-1155/README.md).
 
 ## Boot paths
 
@@ -77,7 +79,7 @@ Adding a version target must extend the existing platform rather than duplicate 
 
 The repository layout in the version-target entry plan was approved by the owner on November 27, 2026. Introduce it incrementally without invalidating existing builds or moving historical artifacts.
 
-## Hosted-first architecture review (CP915; status updated through DP136)
+## Hosted-first architecture review (CP915; status updated through DP156)
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 

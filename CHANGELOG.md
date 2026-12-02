@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Research update: DP137 to DP156
+
+DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. [Chronology](research/2026-12/updates-1136-1155/README.md). Documentation only; qualification and release HOLDs remain.
+
 There is no x86_64 product release represented by this document. The entries below distinguish recorded research milestones from integrated, supported functionality.
 
 ### Target planning (2026-11-27)

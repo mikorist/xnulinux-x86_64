@@ -3,9 +3,11 @@
 > [!WARNING]
 > This documents the research build chain, not an available end-user installer. A complete public kernel source/build and reproduction bundle has not yet been assembled. The [independent metadata regression](../tests/hosted/monterey/mach-header-validator/README.md) is runnable separately.
 
-## Research update: DP117 to DP136
+<a id="research-update-dp117-to-dp136"></a>
 
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1116-1135/README.md).
+## Research update: DP137 to DP156
+
+DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1136-1155/README.md).
 
 ## Recorded inputs
 
@@ -43,7 +45,7 @@ CP616-617 independently recompiled three retained source units and relinked the 
 
 The [Monterey descriptor](../targets/monterey/target.json) records the retained source pin, toolchain identity and four CP626/627 artifacts. CP629 validates identity offline on both hosts and rejects nine negative controls each. It is not a generic build recipe. Tahoe is in active preparation, with build and implementation gates unchanged; use separate version-specific inputs and qualify build orchestration before advertising it. See [version targets](version-targets.md).
 
-## Retained-input boundary through DP136
+## Retained-input boundary through DP156
 
 CP639 independently regenerates 28 of the 1,114 link inputs across both hosts, with the remaining 1,086 retained; the exact CP602 executable is reproduced. CP640 compares 25 utility units and 186 directly pinned source dependencies against Tahoe; only three units have all directly pinned dependencies identical, and all 25 also depend on generated/exported/toolchain inputs. Neither result establishes a full clean-source build or Tahoe compilation. See [CP639](../research/2026-11/checkpoint-639.md) and [CP640](../research/2026-11/checkpoint-640.md).
 

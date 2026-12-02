@@ -1,20 +1,24 @@
 # Development roadmap
 
-The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp136) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
+The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp156) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
 
-## Current research boundary (DP136)
+<a id="current-research-boundary-dp136"></a>
 
-Complete changed-candidate Intel GRUB and CP627 controls for the DP135 executable, retain the scoped DP136 private timer result, and establish native clock, actual accounting ownership and AMD timer prerequisites without inventing a loader epoch or relaxing admission. Advance eligible hosted FKI and source/license work independently.
+## Current research boundary (DP156)
+
+The next question is raw legacy epoch provenance and separation of private discovery from native clock ownership. Preserve AMD admission and all original protection gates.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
 **Parallel priorities:** prioritize qualified hosted and AMD functional prerequisites, preserve CP627 Intel-model ordinary boot, continue independently eligible source regeneration; continue active Tahoe preparation; complete Stage A package review and common pinned native build; review outstanding technical windows in order. The approved post-kernel plan adds independent source/host-only preparation, not a requirement to finish graphics before kernel qualification.
 
-## Research update: DP117 to DP136
+<a id="research-update-dp117-to-dp136"></a>
 
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1116-1135/README.md).
+## Research update: DP137 to DP156
 
-## Functional priorities after DP136
+DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1136-1155/README.md).
+
+## Functional priorities after DP156
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 

@@ -1,13 +1,16 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP136, 2026-12-01. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP156, 2026-12-02. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
-## Research update: DP117 to DP136
+<a id="research-update-dp117-to-dp136"></a>
 
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1116-1135/README.md).
+## Research update: DP137 to DP156
+
+DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1136-1155/README.md).
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
+| Clock calibration, private first store and Intel regression (DP137-DP156) | Scoped standalone observations and Intel regression; see [chronology](../research/2026-12/updates-1136-1155/README.md) | Full AMD admission, physical/hosted execution and source clearance remain HOLD |
 | Strict executable link | Confirmed | Clean public reproduction |
 | Legacy clock | Standalone confirmed | Hardware and hosted timers |
 | UEFI | Firmware probe only | XNU handoff and execution |

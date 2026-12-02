@@ -4,9 +4,11 @@
 
 XNULINUX uses a local batch regeneration workflow to reduce repeated manual build operations. The same reviewed candidate set is compiled independently on Intel and AMD development hosts, using a pinned XNU source tree and qualified historical build inputs. The workflow is designed for reproducibility research, not for installing or running XNU on a host.
 
-## Research update: DP117 to DP136
+<a id="research-update-dp117-to-dp136"></a>
 
-DP117-DP136: private BSP timestamp lifetime, same-boot serialized Milan TCG clock discovery and native nanotime rebase were verified in scoped experiments. Original private XNU accounting primitives then executed in the DP135 kernel (DP136): 12 accounting events, 24 accounting snapshots, six negative validator cases and one valid control, with original AMD rejection and sampled public clock state preserved. No ordinary AMD boot, natural AMD accounting or timer delivery, physical or hosted qualification. Exact DP135 Intel GRUB and CP627 regressions remain pending at this boundary. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1116-1135/README.md).
+## Research update: DP137 to DP156
+
+DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1136-1155/README.md).
 
 ## Workflow
 

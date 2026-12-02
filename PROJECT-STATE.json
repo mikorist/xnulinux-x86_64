@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1135,
-  "documentation_through": 1135,
+  "research_checkpoint": 1155,
+  "documentation_through": 1155,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 620,
-    "completed_windows": 31,
+    "completed_window_records": 640,
+    "completed_windows": 32,
     "partial_records": 18,
     "partial_window": [
-      1118,
-      1137
+      1138,
+      1157
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 638
+    "verified_primary_evidence_hashes": 658
   },
   "monograph": {
     "public_chapters": 47,
-    "indexed_source_records": 1114,
-    "current_journal_records": 1114,
-    "journal_through_checkpoint": 1135,
+    "indexed_source_records": 1134,
+    "current_journal_records": 1134,
+    "journal_through_checkpoint": 1155,
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
@@ -34,7 +34,8 @@
       "895": 874,
       "996": 975,
       "1115": 1094,
-      "1135": 1114
+      "1135": 1114,
+      "1155": 1134
     }
   },
   "candidate": {
@@ -452,11 +453,21 @@
       "physical_standalone": "HOLD",
       "native_hosted": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp137_dp156": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "scope": "DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression.",
+      "chronology": "research/2026-12/updates-1136-1155/README.md",
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
-  "next": "Complete exact DP135 Intel GRUB and CP627 regressions, then establish remaining native clock and actual accounting ownership prerequisites without public clock or AMD admission relaxation. Independent eligible hosted and source work continues.",
+  "next": "The next question is raw legacy epoch provenance and separation of private discovery from native clock ownership. Preserve AMD admission and all original protection gates.",
   "references": {
-    "current_report": "research/2026-12/updates-1116-1135/README.md",
+    "current_report": "research/2026-12/updates-1136-1155/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -606,7 +617,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1135,
+    "as_of_checkpoint": 1155,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -626,7 +637,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP136 actual private XNU timer primitives on Milan TCG UP; original AMD rejection retained. Exact DP135 Intel controls pending at boundary."
+      "latest_standalone_scoped_component": "DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression."
     },
     "hosted_monterey": {
       "status": "HOLD",
