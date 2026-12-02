@@ -8,6 +8,14 @@ December 2, 2026. Chronological evidence through CP1155.
 
 DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression.
 
+## Genuine GRUB boot evidence
+
+![DP154: Intel-model XNU console showing HFS root and owned PID 1 PASS](../../../docs/evidence/screenshots/dp154-grub-pid1.png)
+
+**DP154, DP152 kernel:** ordinary GNU GRUB, Broadwell-v2 TCG UP, 512 MiB, VGA capture at 102.261 s. The console shows HFS root mounted and `XNUL_PID1_624_PASS`. This is the project-owned PID 1 fixture, not Apple launchd, not an AMD or physical boot. The preceding capture at 65.311 s did not contain the marker; final capture is byte-identical. No independent syscall return is established by the screenshot.
+
+Original unmodified PNG SHA256: `0a603ffa300f35a6f1428790e3c876586ea3d6d47d256c463845a02c773a265e`. Original PPM SHA256: `7380449792e53ae0583a07da6f952131fb230eae51091b5e03c4c39584b01f9b`.
+
 ## Chronology
 
 ### DP137: Observe exact DP135 Intel GRUB regression timeout and retain changed-candidate control HOLD

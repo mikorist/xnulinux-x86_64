@@ -23,7 +23,9 @@ These are linked reports, not downloadable kernel artifacts. Consult the [curren
 
 ## Screenshots and recordings
 
-No new screenshots or videos have been published here yet. Add genuine captures under a version/checkpoint directory when available, with meaningful alt text and a caption stating the exact artifact, test environment, observation, limitations and related report. Do not publish identifying host data, secrets, proprietary material without permission, or mockups as evidence. Large recordings belong in a reviewed release or evidence archive. See the [distribution plan](../maintainers/distribution-plan.md).
+- [DP154 console capture](screenshots/dp154-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1136-1155/README.md).
+
+The following captures are from ordinary Intel-model GNU GRUB research runs, not physical hardware or a released product. Add genuine captures under a version/checkpoint directory when available, with meaningful alt text and a caption stating the exact artifact, test environment, observation, limitations and related report. Do not publish identifying host data, secrets, proprietary material without permission, or mockups as evidence. Large recordings belong in a reviewed release or evidence archive. See the [distribution plan](../maintainers/distribution-plan.md).
 
 CP642: [synthetic framebuffer conversion](../../research/2026-11/checkpoint-642.md), identical PNG output across both x86 development environments. No live display or GPU execution.
 
