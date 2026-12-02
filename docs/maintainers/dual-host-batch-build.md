@@ -6,9 +6,11 @@ XNULINUX uses a local batch regeneration workflow to reduce repeated manual buil
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP177 to DP196
+<a id="research-update-dp177-to-dp196"></a>
 
-DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1176-1195/README.md).
+## Research update: DP197 to DP216
+
+DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved. All five P0 HOLDs remain open. [Chronology](../../research/2026-12/updates-1196-1215/README.md).
 
 ## Workflow
 

@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1195,
-  "documentation_through": 1195,
+  "research_checkpoint": 1215,
+  "documentation_through": 1215,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 680,
-    "completed_windows": 34,
+    "completed_window_records": 700,
+    "completed_windows": 35,
     "partial_records": 18,
     "partial_window": [
-      1178,
-      1197
+      1198,
+      1217
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 698
+    "verified_primary_evidence_hashes": 718
   },
   "monograph": {
     "public_chapters": 47,
-    "indexed_source_records": 1134,
-    "current_journal_records": 1134,
-    "journal_through_checkpoint": 1155,
+    "indexed_source_records": 1194,
+    "current_journal_records": 1194,
+    "journal_through_checkpoint": 1215,
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
@@ -35,7 +35,8 @@
       "996": 975,
       "1115": 1094,
       "1135": 1114,
-      "1155": 1134
+      "1155": 1134,
+      "1215": 1194
     }
   },
   "candidate": {
@@ -483,11 +484,21 @@
       "physical_standalone": "HOLD",
       "native_hosted": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp197_dp216": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "scope": "DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved.",
+      "chronology": "research/2026-12/updates-1196-1215/README.md",
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
-  "next": "Observe original initial VM bookkeeping and subsequent startup phases; preserve protection and admission gates.",
+  "next": "Observe the main-to-fragment transition within region 3 on Milan, then verify iterator exhaustion and the original pmap_startup return. Preserve AMD admission and all original protection gates.",
   "references": {
-    "current_report": "research/2026-12/updates-1176-1195/README.md",
+    "current_report": "research/2026-12/updates-1196-1215/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -637,7 +648,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1195,
+    "as_of_checkpoint": 1215,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -657,7 +668,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded."
+      "latest_standalone_scoped_component": "DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved."
     },
     "hosted_monterey": {
       "status": "HOLD",

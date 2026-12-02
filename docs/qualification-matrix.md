@@ -1,16 +1,18 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP196, 2026-12-02. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP216, 2026-12-02. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP177 to DP196
+<a id="research-update-dp177-to-dp196"></a>
 
-DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1176-1195/README.md).
+## Research update: DP197 to DP216
+
+DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1196-1215/README.md).
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
-| Native pmap, VM and kernel bootstrap (DP177-DP196) | Scoped standalone observations and Intel controls; [chronology](../research/2026-12/updates-1176-1195/README.md) | Full AMD admission, physical/hosted execution and source clearance remain HOLD |
+| Native VM allocation and frame release (DP197-DP216) | Scoped standalone observations and Intel controls; [chronology](../research/2026-12/updates-1196-1215/README.md) | Full AMD admission, physical/hosted execution and source clearance remain HOLD |
 | Strict executable link | Confirmed | Clean public reproduction |
 | Legacy clock | Standalone confirmed | Hardware and hosted timers |
 | UEFI | Firmware probe only | XNU handoff and execution |

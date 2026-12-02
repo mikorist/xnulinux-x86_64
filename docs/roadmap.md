@@ -1,15 +1,17 @@
 # Development roadmap
 
-The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp196) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
+The sequence below reflects project priorities rather than release dates. Start with the [current research boundary](#current-research-boundary-dp216) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
 
 <a id="current-research-boundary-dp136"></a>
 
 <a id="current-research-boundary-dp156"></a>
 <a id="current-research-boundary-dp176"></a>
 
-## Current research boundary (DP196)
+<a id="current-research-boundary-dp196"></a>
 
-The next question is original VM page bookkeeping and startup phases before physical allocation. Preserve AMD admission and all original protection gates.
+## Current research boundary (DP216)
+
+Observe the main-to-fragment transition within region 3 on Milan, then verify iterator exhaustion and the original pmap_startup return. Preserve AMD admission and all original protection gates.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
@@ -17,11 +19,13 @@ The shared kernel core and four execution-mode objective do not imply four quali
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP177 to DP196
+<a id="research-update-dp177-to-dp196"></a>
 
-DP177-DP196: native Milan pmap/VM, SMEP/SMAP activation, framebuffer console, PM/lock and processor/thread bootstrap advanced to kernel_bootstrap before vm_mem_bootstrap. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1176-1195/README.md).
+## Research update: DP197 to DP216
 
-## Functional priorities after DP196
+DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1196-1215/README.md).
+
+## Functional priorities after DP216
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
