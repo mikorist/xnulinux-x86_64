@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-### Research update: DP137 to DP156
+### Research update: DP157 to DP176
 
-DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. [Chronology](research/2026-12/updates-1136-1155/README.md). Documentation only; qualification and release HOLDs remain.
+DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. [Chronology](research/2026-12/updates-1156-1175/README.md). Documentation only; qualification and release HOLDs remain.
 
 There is no x86_64 product release represented by this document. The entries below distinguish recorded research milestones from integrated, supported functionality.
 

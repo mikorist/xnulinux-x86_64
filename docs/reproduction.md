@@ -4,9 +4,9 @@ Independent Intel/Ryzen reproduction and native AMD KVM component qualification 
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP137 to DP156
+## Research update: DP157 to DP176
 
-DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1136-1155/README.md).
+DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1156-1175/README.md).
 
 | Experiment | Required evidence |
 | --- | --- |
@@ -33,7 +33,7 @@ The exact CP602 relink with three regenerated and 1,111 retained inputs is not a
 
 CP627 ordinary Intel-model owned PID 1 completion passes on both hosts with identical kernel, root, loader and initrd. CP629 validates their identity via the Monterey descriptor. HFS was transferred, not independently regenerated on Ryzen. Clean-source and complete public replay remain HOLD. Tahoe uses separate future source/build/runtime qualification. See [CP627](../research/2026-11/checkpoint-627.md) and [CP629](../research/2026-11/checkpoint-629.md).
 
-## Retained-input boundary through DP156
+## Retained-input boundary through DP176
 
 CP639 establishes exact dual-host relink with 28 regenerated and 1,086 retained inputs, not full clean-source reproduction. CP637 shows reproducibility within each GCC environment but different cross-environment binaries for the public C test; CP638 reproduces a self-contained private source package. Distribution still requires attribution, common pinned binary reproduction and separate approval. See [CP639](../research/2026-11/checkpoint-639.md) and [distribution plan](maintainers/distribution-plan.md).
 

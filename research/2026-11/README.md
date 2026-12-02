@@ -1,12 +1,12 @@
 # November 2026 research index
 
-Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,134-record inventory (DP156 / CP1155) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1136-1155/README.md).
+Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,134-record inventory (DP176 / CP1175) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1156-1175/README.md).
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP137 to DP156
+## Research update: DP157 to DP176
 
-DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../2026-12/updates-1136-1155/README.md).
+DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../2026-12/updates-1156-1175/README.md).
 
 | Report | Topic |
 | --- | --- |

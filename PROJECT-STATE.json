@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1155,
-  "documentation_through": 1155,
+  "research_checkpoint": 1175,
+  "documentation_through": 1175,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
@@ -465,9 +465,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "The next question is raw legacy epoch provenance and separation of private discovery from native clock ownership. Preserve AMD admission and all original protection gates.",
+  "next": "Review native pmap and memory capability prerequisites; preserve AMD admission and protections.",
   "references": {
-    "current_report": "research/2026-12/updates-1136-1155/README.md",
+    "current_report": "research/2026-12/updates-1156-1175/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -617,7 +617,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1155,
+    "as_of_checkpoint": 1175,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -637,7 +637,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression."
+      "latest_standalone_scoped_component": "DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded."
     },
     "hosted_monterey": {
       "status": "HOLD",

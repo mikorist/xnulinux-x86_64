@@ -1,16 +1,16 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP156, 2026-12-02. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP176, 2026-12-02. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 <a id="research-update-dp117-to-dp136"></a>
 
-## Research update: DP137 to DP156
+## Research update: DP157 to DP176
 
-DP137-DP156: A real Intel PM bracket rejection led to a bounded retry experiment, with the original fail-closed behavior and clock contract retained. The exact DP152 image passed ordinary Intel GRUB and CP627 controls and Milan private regression. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1136-1155/README.md).
+DP157-DP176: private CPU discovery, native early nanotime and original pre-SMP CPU/platform startup advanced on Milan to NX capability return. Exact changed-image Intel GRUB and CP627 controls passed where recorded. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1156-1175/README.md).
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
-| Clock calibration, private first store and Intel regression (DP137-DP156) | Scoped standalone observations and Intel regression; see [chronology](../research/2026-12/updates-1136-1155/README.md) | Full AMD admission, physical/hosted execution and source clearance remain HOLD |
+| Private discovery, native clock and NX (DP157-DP176) | Scoped standalone observations and Intel controls; [chronology](../research/2026-12/updates-1156-1175/README.md) | Full AMD admission, physical/hosted execution and source clearance remain HOLD |
 | Strict executable link | Confirmed | Clean public reproduction |
 | Legacy clock | Standalone confirmed | Hardware and hosted timers |
 | UEFI | Firmware probe only | XNU handoff and execution |
