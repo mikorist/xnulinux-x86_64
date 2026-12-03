@@ -9,9 +9,11 @@ The sequence below reflects project priorities rather than release dates. Start 
 
 <a id="current-research-boundary-dp196"></a>
 
-## Current research boundary (DP216)
+<a id="current-research-boundary-dp216"></a>
 
-Observe the main-to-fragment transition within region 3 on Milan, then verify iterator exhaustion and the original pmap_startup return. Preserve AMD admission and all original protection gates.
+## Current research boundary (DP236)
+
+Review the original vm_fault_init continuation and throttle/compressor dependencies, then observe its bounded return or an earlier blocker. Preserve original VM ownership, protection and entropy contracts; ordinary AMD admission and physical/hosted qualification remain HOLD.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
@@ -21,11 +23,13 @@ The shared kernel core and four execution-mode objective do not imply four quali
 
 <a id="research-update-dp177-to-dp196"></a>
 
-## Research update: DP197 to DP216
+<a id="research-update-dp197-to-dp216"></a>
 
-DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1196-1215/README.md).
+## Research update: DP217 to DP236
 
-## Functional priorities after DP216
+DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bootstrap returns, a rejected zone entropy contract followed by a reviewed correction and exact-image Intel PID 1 controls, then original zone, VM object/map, KMEM and pmap_init returns. DP236 reconciles 1,536 pages as 1,068 PV pages, five page-table pages and 463 local free pages. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1216-1235/README.md). [Previous cycle: DP197-DP216](../research/2026-12/updates-1196-1215/README.md).
+
+## Functional priorities after DP236
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 

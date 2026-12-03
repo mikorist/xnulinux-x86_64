@@ -23,22 +23,24 @@ These are intended capabilities, not a shipping platform. QEMU/KVM are developme
 
 Sources: [full executable reproduction and machine-layer research](../research/2026-11/hosted/amd-machine-layer.md), [native AMD KVM qualification](../research/2026-11/hosted/native-amd-kvm.md), [qualification matrix](qualification-matrix.md).
 
-## Current research snapshot through DP216 (December 2, 2026)
+## Current research snapshot through DP236 (December 3, 2026)
 
 - CP602 independently reproduces the same 1,114-input unstripped executable on Intel and Ryzen; six strict Broadwell TCG UP runs pass the owned Darwin PID 1 fixture and Mach/BSD returns.
 - AMD Milan TCG UP startup now passes MCA, VM/bootstrap, UP CPU/FPU initialization, memory-type initialization and machine_init. Earlier observations reached the RTC/lock-timeout boundary; CP622 records an explicit unqualified AMD admission rejection. DP020 establishes scoped direct clock return on both development hosts; actual AMD timer delivery and userspace are not established.
 - CP525 records a native Linux Ryzen SMCA inventory, not physical XNU SMCA handling.
 - CP607-610 classify 402 unique dependencies, verify all 44 generated dependencies and trace 27 candidate-local headers to the direct predecessor. Full provenance and clean public source regeneration remain open.
 
-See [AMD startup](../research/2026-11/hosted/amd-startup-498-555.md), [machine lifecycle](../research/2026-11/hosted/amd-machine-lifecycle-556-598.md) and [CP599-612 commpage research](../research/2026-11/hosted/commpage-reproduction-599-612.md). The last closed regular review remains CP497. CP616-617 reproduced the kernel with three newly compiled and 1,111 retained objects; CP621-625 describe the historical completion-evidence gap. CP626/627 establish ordinary Intel-model owned PID 1 console completion on both hosts without debugger. CP628 compares Monterey/Tahoe public source; CP629 validates the Monterey descriptor offline. CP639 reproduces the exact retained link with 28 regenerated and 1,086 retained objects. CP640 compares Tahoe utility dependencies, not build compatibility. CP641 inventories retained GPU/device components and establishes the approved post-kernel direction without runtime qualification. Current documentation reaches DP216, not full integration or source clearance. CP700 reproduces the exact CP602 executable with 95 regenerated and 1,019 retained inputs. CP745-747 establish scoped dual-host compiler and Blocks compile/link regressions; CP754 reaches 249 staged SDK headers. CP755 reproduces an instrumented object from one shared preprocessed input and passes 229 native checks per host; independent preprocessing and final binaries still differ. [CP643-755 research update](../research/2026-11/updates-643-755/README.md). See [current state](../PROJECT-STATE.json).
+See [AMD startup](../research/2026-11/hosted/amd-startup-498-555.md), [machine lifecycle](../research/2026-11/hosted/amd-machine-lifecycle-556-598.md) and [CP599-612 commpage research](../research/2026-11/hosted/commpage-reproduction-599-612.md). The last closed regular review remains CP497. CP616-617 reproduced the kernel with three newly compiled and 1,111 retained objects; CP621-625 describe the historical completion-evidence gap. CP626/627 establish ordinary Intel-model owned PID 1 console completion on both hosts without debugger. CP628 compares Monterey/Tahoe public source; CP629 validates the Monterey descriptor offline. CP639 reproduces the exact retained link with 28 regenerated and 1,086 retained objects. CP640 compares Tahoe utility dependencies, not build compatibility. CP641 inventories retained GPU/device components and establishes the approved post-kernel direction without runtime qualification. Current documentation reaches DP236, not full integration or source clearance. CP700 reproduces the exact CP602 executable with 95 regenerated and 1,019 retained inputs. CP745-747 establish scoped dual-host compiler and Blocks compile/link regressions; CP754 reaches 249 staged SDK headers. CP755 reproduces an instrumented object from one shared preprocessed input and passes 229 native checks per host; independent preprocessing and final binaries still differ. [CP643-755 research update](../research/2026-11/updates-643-755/README.md). See [current state](../PROJECT-STATE.json).
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
-## Research update: DP197 to DP216
+<a id="research-update-dp197-to-dp216"></a>
 
-DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1196-1215/README.md).
+## Research update: DP217 to DP236
+
+DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bootstrap returns, a rejected zone entropy contract followed by a reviewed correction and exact-image Intel PID 1 controls, then original zone, VM object/map, KMEM and pmap_init returns. DP236 reconciles 1,536 pages as 1,068 PV pages, five page-table pages and 463 local free pages. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1216-1235/README.md). [Previous cycle: DP197-DP216](../research/2026-12/updates-1196-1215/README.md).
 
 ## Engineering discipline
 

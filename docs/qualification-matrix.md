@@ -1,17 +1,20 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP216, 2026-12-02. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP236, 2026-12-03. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
-## Research update: DP197 to DP216
+<a id="research-update-dp197-to-dp216"></a>
 
-DP197-DP216: original VM bookkeeping, PMAP_STEAL, bucket and lock allocation, tag initialization, and page-array allocation advanced on Milan TCG UP. DP215 observed 115,031 original frame releases through the region transition; DP216 passed exact-image Intel GRUB and CP627 controls and modeled the remaining fragment. The original +153 count discrepancy is explained; AMD iterator exhaustion remains unobserved. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1196-1215/README.md).
+## Research update: DP217 to DP236
+
+DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bootstrap returns, a rejected zone entropy contract followed by a reviewed correction and exact-image Intel PID 1 controls, then original zone, VM object/map, KMEM and pmap_init returns. DP236 reconciles 1,536 pages as 1,068 PV pages, five page-table pages and 463 local free pages. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1216-1235/README.md). [Previous cycle: DP197-DP216](../research/2026-12/updates-1196-1215/README.md).
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
+| Native VM bootstrap and pmap_init return (DP217-DP236) | Scoped Milan TCG UP; exact DP225 Intel-model controls; [chronology](../research/2026-12/updates-1216-1235/README.md) | Full AMD admission, timer delivery, physical/hosted execution and source clearance HOLD |
 | Native VM allocation and frame release (DP197-DP216) | Scoped standalone observations and Intel controls; [chronology](../research/2026-12/updates-1196-1215/README.md) | Full AMD admission, physical/hosted execution and source clearance remain HOLD |
 | Strict executable link | Confirmed | Clean public reproduction |
 | Legacy clock | Standalone confirmed | Hardware and hosted timers |

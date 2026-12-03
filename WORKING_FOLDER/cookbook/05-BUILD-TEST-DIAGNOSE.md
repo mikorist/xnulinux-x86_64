@@ -41,6 +41,10 @@ If a result is unexpected, ask the agent to identify the earliest established di
 
 Use adaptive depth: a known routine build needs less context than an unfamiliar kernel initialization failure. Read additional source when needed, not by loading every historical file. Do not reduce required checks.
 
+### Exercise: reconcile allocator counters
+
+In [DP236](../../research/2026-12/updates-1216-1235/README.md), the requested PV extent accounted for 1,068 pages, not the entire increase in wired pages. The first equality assumption failed. Original page-table objects and the local free list explained the difference. At the matched return, 1,068 + 5 + 463 = 1,536 pages. As an exercise, construct a synthetic accounting checker that rejects a single unexplained page, an incorrect owner count and a false local-list count. Test negative controls independently before applying a checker to an authorized isolated observation. This arithmetic is not a kernel replay and is not a general allocator invariant.
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
