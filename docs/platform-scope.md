@@ -25,7 +25,9 @@ Sources: [full executable reproduction and machine-layer research](../research/2
 
 <a id="current-research-snapshot-through-dp236-december-3-2026"></a>
 
-## Current research snapshot through DP256 (December 3, 2026)
+<a id="current-research-snapshot-through-dp256-december-3-2026"></a>
+
+## Current research snapshot through DP276 (December 3, 2026)
 
 - CP602 independently reproduces the same 1,114-input unstripped executable on Intel and Ryzen; six strict Broadwell TCG UP runs pass the owned Darwin PID 1 fixture and Mach/BSD returns.
 - AMD Milan TCG UP startup now passes MCA, VM/bootstrap, UP CPU/FPU initialization, memory-type initialization and machine_init. Earlier observations reached the RTC/lock-timeout boundary; CP622 records an explicit unqualified AMD admission rejection. DP020 establishes scoped direct clock return on both development hosts; actual AMD timer delivery and userspace are not established.
@@ -39,6 +41,10 @@ See [AMD startup](../research/2026-11/hosted/amd-startup-498-555.md), [machine l
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP257 to DP276
+
+DP257-DP276: original OSLOG, MACH_IPC and mapping reserve initialization returned on Milan TCG UP. Native diagnostic CPU display, LAPIC, topology, VMM, FPU/XSAVE, clock configuration, MTRR and PAT boundaries were observed, with actual legacy-context rejections retained. DP276 records native and legacy PAT readback and original return, reaching lowmem entry; exact-image Intel owned PID 1 controls passed and ordinary AMD still rejects. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1256-1275/README.md). [Previous cycle: DP237-DP256](../research/2026-12/updates-1236-1255/README.md).
 
 ## Research update: DP237 to DP256
 

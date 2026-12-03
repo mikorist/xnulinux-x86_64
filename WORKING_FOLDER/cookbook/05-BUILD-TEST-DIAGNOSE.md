@@ -49,6 +49,10 @@ In [DP236](../../research/2026-12/updates-1216-1235/README.md), the requested PV
 
 In [DP253](../../research/2026-12/updates-1236-1255/README.md), a free path stored an encoded VM map entry into a local magazine even with normal caching disabled. A local cached element remains allocated in the backing bitmap. Use a synthetic 48-byte cache and two 80-byte magazines to model the observed push, pointer swap and pop. Predict each changed byte and reject an unexplained byte, wrong owner, duplicate element or incorrect bitmap bit. Preserve negative observations. Do not generalize this model to a global depot or unsupported slow path. This is a synthetic exercise, not a kernel replay.
 
+### Exercise: distinguish discovery from activation
+
+A capability bit describes what a processor can do, not what the running kernel has initialized. DP271 observed OSXSAVE clear before the original FPU activation; DP272 observed actual XCR0 and a changed XSAVE size. DP276 compared two same-boot snapshots and found just one changed PAT byte. For a synthetic exercise, compare two byte arrays and allow only an explicitly declared change. Reject an extra changed byte and a missing expected change; keep the pre/post snapshots. Do not treat this exercise as an MSR test or effective mapping qualification. [DP257-DP276 chronology](../../research/2026-12/updates-1256-1275/README.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

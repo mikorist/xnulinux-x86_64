@@ -1,12 +1,16 @@
 # November 2026 research index
 
-Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,234-record inventory (DP256 / CP1255) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1236-1255/README.md).
+Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,254-record inventory (DP276 / CP1275) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1256-1275/README.md).
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP257 to DP276
+
+DP257-DP276: original OSLOG, MACH_IPC and mapping reserve initialization returned on Milan TCG UP. Native diagnostic CPU display, LAPIC, topology, VMM, FPU/XSAVE, clock configuration, MTRR and PAT boundaries were observed, with actual legacy-context rejections retained. DP276 records native and legacy PAT readback and original return, reaching lowmem entry; exact-image Intel owned PID 1 controls passed and ordinary AMD still rejects. All five P0 HOLDs remain open. [Chronology](../2026-12/updates-1256-1275/README.md). [Previous cycle: DP237-DP256](../2026-12/updates-1236-1255/README.md).
 
 ## Research update: DP237 to DP256
 

@@ -76,9 +76,9 @@ The remaining work moves from generated interfaces to handwritten code, callback
 | 0046 | 67 | [External Firehose and historical profiling providers](0046-firehose-and-historical-pgo.md) |
 | 0047 | 68 | [First strict Intel XNU executable link](0047-first-strict-executable.md) |
 
-Current coverage (DP256 / CP1255): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,234 records through CP1255. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
+Current coverage (DP276 / CP1275): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,254 records through CP1275. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
 
-Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP237-DP256](../2026-12/updates-1236-1255/README.md).
+Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP257-DP276](../2026-12/updates-1256-1275/README.md).
 
 The original experiment records and evidence remain in the research archive. These historical accounts do not constitute a complete public reproduction bundle. Historical commands, results and hashes require independent review. No new runtime tests were performed for this series.
 
@@ -95,6 +95,10 @@ The numbered chapters above are the book. The dated summaries below point to lat
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP257 to DP276
+
+DP257-DP276: original OSLOG, MACH_IPC and mapping reserve initialization returned on Milan TCG UP. Native diagnostic CPU display, LAPIC, topology, VMM, FPU/XSAVE, clock configuration, MTRR and PAT boundaries were observed, with actual legacy-context rejections retained. DP276 records native and legacy PAT readback and original return, reaching lowmem entry; exact-image Intel owned PID 1 controls passed and ordinary AMD still rejects. All five P0 HOLDs remain open. [Chronology](../2026-12/updates-1256-1275/README.md). [Previous cycle: DP237-DP256](../2026-12/updates-1236-1255/README.md).
 
 ## Research update: DP237 to DP256
 

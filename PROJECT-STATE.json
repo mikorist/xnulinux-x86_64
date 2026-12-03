@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1255,
-  "documentation_through": 1255,
+  "research_checkpoint": 1275,
+  "documentation_through": 1275,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 740,
-    "completed_windows": 37,
+    "completed_window_records": 760,
+    "completed_windows": 38,
     "partial_records": 18,
     "partial_window": [
-      1238,
-      1257
+      1258,
+      1277
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 758
+    "verified_primary_evidence_hashes": 778
   },
   "monograph": {
     "public_chapters": 47,
-    "indexed_source_records": 1234,
-    "current_journal_records": 1234,
-    "journal_through_checkpoint": 1255,
+    "indexed_source_records": 1254,
+    "current_journal_records": 1254,
+    "journal_through_checkpoint": 1275,
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
@@ -38,7 +38,8 @@
       "1155": 1134,
       "1215": 1194,
       "1235": 1214,
-      "1255": 1234
+      "1255": 1234,
+      "1275": 1254
     }
   },
   "candidate": {
@@ -516,11 +517,21 @@
       "physical_standalone": "HOLD",
       "native_hosted": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp257_dp276": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "scope": "DP257-DP276: original OSLOG, MACH_IPC and mapping reserve initialization returned on Milan TCG UP. Native diagnostic CPU display, LAPIC, topology, VMM, FPU/XSAVE, clock configuration, MTRR and PAT boundaries were observed, with actual legacy-context rejections retained. DP276 records native and legacy PAT readback and original return, reaching lowmem entry; exact-image Intel owned PID 1 controls passed and ordinary AMD still rejects. All five P0 HOLDs remain open.",
+      "chronology": "research/2026-12/updates-1256-1275/README.md",
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
-  "next": "Review the four original OSLOG callbacks and their allocation, mapping, queue and firehose contracts. Preserve credential, code-signing configuration, lock, counter, cache, typed allocator and protection evidence; ordinary AMD admission and physical/hosted qualification remain HOLD.",
+  "next": "Review the original lowmem continuation on the admitted DP276 image. Observe a bounded matched return or first actual blocker; preserve PAT readback, original protections and fail-closed ordinary AMD admission. Effective memory types, actual SMP, timer delivery, physical and hosted qualification remain separate.",
   "references": {
-    "current_report": "research/2026-12/updates-1236-1255/README.md",
+    "current_report": "research/2026-12/updates-1256-1275/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -670,7 +681,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1255,
+    "as_of_checkpoint": 1275,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -680,7 +691,7 @@
     },
     "functional_monterey": {
       "status": "HOLD",
-      "intel_control": "CP627 scoped TCG UP",
+      "intel_control": "DP276 exact-image Broadwell-v2 TCG UP CP627 and GRUB owned PID 1; not full launchd",
       "remaining": [
         "native-entry timestamp provenance and clock epoch",
         "independent AMD TSC stability evidence",
@@ -690,7 +701,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open."
+      "latest_standalone_scoped_component": "DP257-DP276: original OSLOG, MACH_IPC and mapping reserve initialization returned on Milan TCG UP. Native diagnostic CPU display, LAPIC, topology, VMM, FPU/XSAVE, clock configuration, MTRR and PAT boundaries were observed, with actual legacy-context rejections retained. DP276 records native and legacy PAT readback and original return, reaching lowmem entry; exact-image Intel owned PID 1 controls passed and ordinary AMD still rejects. All five P0 HOLDs remain open."
     },
     "hosted_monterey": {
       "status": "HOLD",
