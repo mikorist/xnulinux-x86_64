@@ -1,12 +1,16 @@
 # November 2026 research index
 
-Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,214-record inventory (DP236 / CP1235) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1216-1235/README.md).
+Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,234-record inventory (DP256 / CP1255) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1236-1255/README.md).
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP237 to DP256
+
+DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open. [Chronology](../2026-12/updates-1236-1255/README.md). [Previous cycle: DP217-DP236](../2026-12/updates-1216-1235/README.md).
 
 ## Research update: DP217 to DP236
 

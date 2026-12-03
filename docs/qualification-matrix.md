@@ -1,6 +1,6 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP236, 2026-12-03. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP256, 2026-12-03. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 <a id="research-update-dp117-to-dp136"></a>
 
@@ -8,12 +8,17 @@ Snapshot: research documentation through DP236, 2026-12-03. Last closed regular 
 
 <a id="research-update-dp197-to-dp216"></a>
 
+## Research update: DP237 to DP256
+
+DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1236-1255/README.md). [Previous cycle: DP217-DP236](../research/2026-12/updates-1216-1235/README.md).
+
 ## Research update: DP217 to DP236
 
 DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bootstrap returns, a rejected zone entropy contract followed by a reviewed correction and exact-image Intel PID 1 controls, then original zone, VM object/map, KMEM and pmap_init returns. DP236 reconciles 1,536 pages as 1,068 PV pages, five page-table pages and 463 local free pages. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1216-1235/README.md). [Previous cycle: DP197-DP216](../research/2026-12/updates-1196-1215/README.md).
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
+| Original ZALLOC through CODESIGNING (DP237-DP256) | Scoped Milan TCG UP; [chronology](../research/2026-12/updates-1236-1255/README.md) | OSLOG, ordinary AMD admission, physical/hosted qualification and source clearance HOLD |
 | Native VM bootstrap and pmap_init return (DP217-DP236) | Scoped Milan TCG UP; exact DP225 Intel-model controls; [chronology](../research/2026-12/updates-1216-1235/README.md) | Full AMD admission, timer delivery, physical/hosted execution and source clearance HOLD |
 | Native VM allocation and frame release (DP197-DP216) | Scoped standalone observations and Intel controls; [chronology](../research/2026-12/updates-1196-1215/README.md) | Full AMD admission, physical/hosted execution and source clearance remain HOLD |
 | Strict executable link | Confirmed | Clean public reproduction |

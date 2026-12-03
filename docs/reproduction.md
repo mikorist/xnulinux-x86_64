@@ -8,6 +8,10 @@ Independent Intel/Ryzen reproduction and native AMD KVM component qualification 
 
 <a id="research-update-dp197-to-dp216"></a>
 
+## Research update: DP237 to DP256
+
+DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1236-1255/README.md). [Previous cycle: DP217-DP236](../research/2026-12/updates-1216-1235/README.md).
+
 ## Research update: DP217 to DP236
 
 DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bootstrap returns, a rejected zone entropy contract followed by a reviewed correction and exact-image Intel PID 1 controls, then original zone, VM object/map, KMEM and pmap_init returns. DP236 reconciles 1,536 pages as 1,068 PV pages, five page-table pages and 463 local free pages. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1216-1235/README.md). [Previous cycle: DP197-DP216](../research/2026-12/updates-1196-1215/README.md).
@@ -37,7 +41,9 @@ The exact CP602 relink with three regenerated and 1,111 retained inputs is not a
 
 CP627 ordinary Intel-model owned PID 1 completion passes on both hosts with identical kernel, root, loader and initrd. CP629 validates their identity via the Monterey descriptor. HFS was transferred, not independently regenerated on Ryzen. Clean-source and complete public replay remain HOLD. Tahoe uses separate future source/build/runtime qualification. See [CP627](../research/2026-11/checkpoint-627.md) and [CP629](../research/2026-11/checkpoint-629.md).
 
-## Retained-input boundary through DP236
+<a id="retained-input-boundary-through-dp236"></a>
+
+## Retained-input boundary through DP256
 
 CP639 establishes exact dual-host relink with 28 regenerated and 1,086 retained inputs, not full clean-source reproduction. CP637 shows reproducibility within each GCC environment but different cross-environment binaries for the public C test; CP638 reproduces a self-contained private source package. Distribution still requires attribution, common pinned binary reproduction and separate approval. See [CP639](../research/2026-11/checkpoint-639.md) and [distribution plan](maintainers/distribution-plan.md).
 

@@ -52,7 +52,7 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP236 | December 3, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1216-1235/README.md)**
+**DP256 | December 3, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1236-1255/README.md)**
 
 The machine gets the last word. A successful compile is not a boot. A boot is not a desktop. See the research update below for the latest evidence, and the [project philosophy](docs/project-philosophy.md#project-continuity) for why we keep the record.
 
@@ -127,6 +127,10 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 [Read the archived research update](research/2026-12/updates-1176-1195/README.md).
 
 <a id="research-update-dp197-to-dp216"></a>
+
+### Research update: DP237 to DP256
+
+DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1236-1255/README.md). [Previous cycle: DP217-DP236](research/2026-12/updates-1216-1235/README.md).
 
 ### Research update: DP217 to DP236
 
@@ -233,9 +237,9 @@ CPU-specific behavior is selected by detected capabilities and vendor-aware adap
 
 ## Detailed engineering status
 
-**Current published research snapshot: December 3, 2026, DP236. Last closed regular integration review: CP497.**
+**Current published research snapshot: December 3, 2026, DP256. Last closed regular integration review: CP497.**
 
-The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. 36 complete 20-checkpoint evidence windows, with 18 subsequent checkpoints; 738 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
+The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. 37 complete 20-checkpoint evidence windows, with 18 subsequent checkpoints; 758 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
 
 CP936-955: accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (97.94%); 23 remain retained. Of the 1,091 regenerated inputs, 1,087 have independent source-stage evidence. All 17 raw IIG implementation inputs match; ten final IIG objects were independently reproduced. Complete retained-input links match CP602 on both hosts. No new boot or runtime qualification. AMD clock return and timer delivery, clean-source build, native hosted execution, source licensing and release remain HOLD. [CP936-955 research update](research/2026-11/updates-936-955/README.md).
 
@@ -333,7 +337,7 @@ The [engineering history through CP612](research/2026-11/history/engineering-his
 
 - [Project navigation and responsibilities](docs/project-navigation.md)
 - [Developer documentation](docs/README.md)
-- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,214 indexed journal records through DP236; [coverage](research/monograph/README.md))
+- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,234 indexed journal records through DP256; [coverage](research/monograph/README.md))
 - [Architecture decisions](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 - [Changelog](CHANGELOG.md) and [AI-assisted development](AI-METHODOLOGY.md)

@@ -45,6 +45,10 @@ Use adaptive depth: a known routine build needs less context than an unfamiliar 
 
 In [DP236](../../research/2026-12/updates-1216-1235/README.md), the requested PV extent accounted for 1,068 pages, not the entire increase in wired pages. The first equality assumption failed. Original page-table objects and the local free list explained the difference. At the matched return, 1,068 + 5 + 463 = 1,536 pages. As an exercise, construct a synthetic accounting checker that rejects a single unexplained page, an incorrect owner count and a false local-list count. Test negative controls independently before applying a checker to an authorized isolated observation. This arithmetic is not a kernel replay and is not a general allocator invariant.
 
+### Exercise: model a legal cache transition
+
+In [DP253](../../research/2026-12/updates-1236-1255/README.md), a free path stored an encoded VM map entry into a local magazine even with normal caching disabled. A local cached element remains allocated in the backing bitmap. Use a synthetic 48-byte cache and two 80-byte magazines to model the observed push, pointer swap and pop. Predict each changed byte and reject an unexplained byte, wrong owner, duplicate element or incorrect bitmap bit. Preserve negative observations. Do not generalize this model to a global depot or unsupported slow path. This is a synthetic exercise, not a kernel replay.
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

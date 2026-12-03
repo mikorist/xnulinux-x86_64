@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1235,
-  "documentation_through": 1235,
+  "research_checkpoint": 1255,
+  "documentation_through": 1255,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 720,
-    "completed_windows": 36,
+    "completed_window_records": 740,
+    "completed_windows": 37,
     "partial_records": 18,
     "partial_window": [
-      1218,
-      1237
+      1238,
+      1257
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 738
+    "verified_primary_evidence_hashes": 758
   },
   "monograph": {
     "public_chapters": 47,
-    "indexed_source_records": 1214,
-    "current_journal_records": 1214,
-    "journal_through_checkpoint": 1235,
+    "indexed_source_records": 1234,
+    "current_journal_records": 1234,
+    "journal_through_checkpoint": 1255,
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
@@ -37,7 +37,8 @@
       "1135": 1114,
       "1155": 1134,
       "1215": 1194,
-      "1235": 1214
+      "1235": 1214,
+      "1255": 1234
     }
   },
   "candidate": {
@@ -505,11 +506,21 @@
       "physical_standalone": "HOLD",
       "native_hosted": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "research_dp237_dp256": {
+      "status": "PASS_SCOPED_WITH_HOLD",
+      "scope": "DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open.",
+      "chronology": "research/2026-12/updates-1236-1255/README.md",
+      "amd_admission": "HOLD",
+      "amd_timer_delivery": "HOLD",
+      "physical_standalone": "HOLD",
+      "native_hosted": "HOLD",
+      "source_license_clearance": "HOLD"
     }
   },
-  "next": "Review the original vm_fault_init continuation and throttle/compressor dependencies, then observe its bounded return or an earlier blocker. Preserve original VM ownership, protection and entropy contracts; ordinary AMD admission and physical/hosted qualification remain HOLD.",
+  "next": "Review the four original OSLOG callbacks and their allocation, mapping, queue and firehose contracts. Preserve credential, code-signing configuration, lock, counter, cache, typed allocator and protection evidence; ordinary AMD admission and physical/hosted qualification remain HOLD.",
   "references": {
-    "current_report": "research/2026-12/updates-1216-1235/README.md",
+    "current_report": "research/2026-12/updates-1236-1255/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -659,7 +670,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1235,
+    "as_of_checkpoint": 1255,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -679,7 +690,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bootstrap returns, a rejected zone entropy contract followed by a reviewed correction and exact-image Intel PID 1 controls, then original zone, VM object/map, KMEM and pmap_init returns. DP236 reconciles 1,536 pages as 1,068 PV pages, five page-table pages and 463 local free pages. All five P0 HOLDs remain open."
+      "latest_standalone_scoped_component": "DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open."
     },
     "hosted_monterey": {
       "status": "HOLD",

@@ -27,15 +27,19 @@ GPU acceleration is deferred until the shared x86_64 runtime reaches the require
 
 ## Current research: Intel reference and parallel AMD development
 
-The [individual monograph](../research/monograph/README.md) has 47 public historical accounts through CP68; the source journal inventory contains 1,214 records through CP1235. These are separate from technical acceptance and the chronological reports.
+The [individual monograph](../research/monograph/README.md) has 47 public historical accounts through CP68; the source journal inventory contains 1,234 records through CP1255. These are separate from technical acceptance and the chronological reports.
 
-The current research snapshot is DP236; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP217 to DP236 chronological research](../research/2026-12/updates-1216-1235/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
+The current research snapshot is DP256; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP237 to DP256 chronological research](../research/2026-12/updates-1236-1255/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP237 to DP256
+
+DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM bootstrap, PERCPU, LOCKS and CODESIGNING initialization on Milan TCG UP. A legal VM map entry free and magazine reuse exposed a wrong observer invariant, not a demonstrated kernel defect. DP256 verifies credential ownership, allocated bitmap state and sampled RO/NX page permissions, reaching OSLOG dispatch. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1236-1255/README.md). [Previous cycle: DP217-DP236](../research/2026-12/updates-1216-1235/README.md).
 
 ## Research update: DP217 to DP236
 

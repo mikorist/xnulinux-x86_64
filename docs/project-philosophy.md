@@ -36,6 +36,10 @@ The intended product runs on the same physical Intel or AMD CPU as its Linux hos
 
 Open-source provenance is equally important. Restore verified attribution, replace inadequately licensed components, implement required capabilities independently when no suitable alternative exists, or remove unnecessary code after review. Unresolved rights remain a release blocker. See the [source remediation policy](../LICENSES/README.md#source-remediation-policy).
 
+## Further reading
+
+[Mikorist, XNULINUX: Two Kernels and an Ordinary PC](https://medium.com/@mikorist/xnulinux-two-kernels-and-an-ordinary-pc-03edbc095af9), December 3, 2026. An authored overview of motivation, architecture, software freedom and AI-assisted engineering, not independent technical qualification.
+
 ## Project continuity
 
 The maintainer's intention is to publish everything that can legally be redistributed: source code, patches, build recipes, research notes, test results, failed experiments and the reasoning behind engineering decisions. The work should not depend on one person, a particular machine, an AI agent or undocumented knowledge on a private disk. Someone else should be able to continue from the documented state instead of rediscovering it. This is a commitment to continuity, not a claim that every research artifact is already cleared for redistribution.
