@@ -15,9 +15,9 @@ The sequence below reflects project priorities rather than release dates. Start 
 
 <a id="current-research-boundary-dp256"></a>
 
-## Current research boundary (DP276)
+## Current research boundary (DP296)
 
-Review the original lowmem continuation on the admitted DP276 image. Observe a bounded matched return or first actual blocker; preserve PAT readback, original protections and fail-closed ordinary AMD admission. Effective memory types, actual SMP, timer delivery, physical and hosted qualification remain separate.
+Resolve native CPU metadata refresh and clock ownership on the DP296 candidate under the original synchronization contract. Keep admission and normal interrupt ordering intact. Effective memory types, actual SMP, timer delivery, physical and hosted qualification remain separate.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
@@ -28,6 +28,10 @@ The shared kernel core and four execution-mode objective do not imply four quali
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP277 to DP296
+
+DP277-DP296: the native Milan TCG UP path returned from lowmem and machine initialization, measured the LAPIC clock, completed original clock initialization, then reached the first bootstrap thread and THREAD_CALL. KDP exposed a public CPU admission dependency. A naturally expired LAPIC timer was pending with IF clear; no handler delivery occurred. DP296 integrates clean construction of unpublished CPU metadata with exact-image native, legacy and Intel controls. Public CPU refresh, ordinary AMD admission and timer delivery remain open, as do all five P0 HOLDs. [Chronology](../research/2026-12/updates-1276-1295/README.md). [Previous cycle: DP257-DP276](../research/2026-12/updates-1256-1275/README.md).
 
 ## Research update: DP257 to DP276
 
@@ -45,7 +49,7 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 
 <a id="functional-priorities-after-dp256"></a>
 
-## Functional priorities after DP276
+## Functional priorities after DP296
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 

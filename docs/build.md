@@ -9,6 +9,10 @@
 
 <a id="research-update-dp197-to-dp216"></a>
 
+## Research update: DP277 to DP296
+
+DP277-DP296: the native Milan TCG UP path returned from lowmem and machine initialization, measured the LAPIC clock, completed original clock initialization, then reached the first bootstrap thread and THREAD_CALL. KDP exposed a public CPU admission dependency. A naturally expired LAPIC timer was pending with IF clear; no handler delivery occurred. DP296 integrates clean construction of unpublished CPU metadata with exact-image native, legacy and Intel controls. Public CPU refresh, ordinary AMD admission and timer delivery remain open, as do all five P0 HOLDs. [Chronology](../research/2026-12/updates-1276-1295/README.md). [Previous cycle: DP257-DP276](../research/2026-12/updates-1256-1275/README.md).
+
 ## Research update: DP257 to DP276
 
 DP257-DP276: original OSLOG, MACH_IPC and mapping reserve initialization returned on Milan TCG UP. Native diagnostic CPU display, LAPIC, topology, VMM, FPU/XSAVE, clock configuration, MTRR and PAT boundaries were observed, with actual legacy-context rejections retained. DP276 records native and legacy PAT readback and original return, reaching lowmem entry; exact-image Intel owned PID 1 controls passed and ordinary AMD still rejects. All five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1256-1275/README.md). [Previous cycle: DP237-DP256](../research/2026-12/updates-1236-1255/README.md).
@@ -61,7 +65,7 @@ The [Monterey descriptor](../targets/monterey/target.json) records the retained 
 
 <a id="retained-input-boundary-through-dp256"></a>
 
-## Retained-input boundary through DP276
+## Retained-input boundary through DP296
 
 CP639 independently regenerates 28 of the 1,114 link inputs across both hosts, with the remaining 1,086 retained; the exact CP602 executable is reproduced. CP640 compares 25 utility units and 186 directly pinned source dependencies against Tahoe; only three units have all directly pinned dependencies identical, and all 25 also depend on generated/exported/toolchain inputs. Neither result establishes a full clean-source build or Tahoe compilation. See [CP639](../research/2026-11/checkpoint-639.md) and [CP640](../research/2026-11/checkpoint-640.md).
 

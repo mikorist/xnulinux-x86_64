@@ -52,7 +52,7 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP276 | December 3, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1256-1275/README.md)**
+**DP296 | December 4, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1276-1295/README.md)**
 
 The machine gets the last word. A successful compile is not a boot. A boot is not a desktop. See the research update below for the latest evidence, and the [project philosophy](docs/project-philosophy.md#project-continuity) for why we keep the record.
 
@@ -127,6 +127,10 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 [Read the archived research update](research/2026-12/updates-1176-1195/README.md).
 
 <a id="research-update-dp197-to-dp216"></a>
+
+### Research update: DP277 to DP296
+
+DP277-DP296: the native Milan TCG UP path returned from lowmem and machine initialization, measured the LAPIC clock, completed original clock initialization, then reached the first bootstrap thread and THREAD_CALL. KDP exposed a public CPU admission dependency. A naturally expired LAPIC timer was pending with IF clear; no handler delivery occurred. DP296 integrates clean construction of unpublished CPU metadata with exact-image native, legacy and Intel controls. Public CPU refresh, ordinary AMD admission and timer delivery remain open, as do all five P0 HOLDs. [Chronology](research/2026-12/updates-1276-1295/README.md). [Previous cycle: DP257-DP276](research/2026-12/updates-1256-1275/README.md).
 
 ### Research update: DP257 to DP276
 
@@ -241,7 +245,7 @@ CPU-specific behavior is selected by detected capabilities and vendor-aware adap
 
 ## Detailed engineering status
 
-**Current published research snapshot: December 3, 2026, DP276. Last closed regular integration review: CP497.**
+**Current published research snapshot: December 4, 2026, DP296. Last closed regular integration review: CP497.**
 
 The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. 37 complete 20-checkpoint evidence windows, with 18 subsequent checkpoints; 758 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
 
@@ -341,7 +345,7 @@ The [engineering history through CP612](research/2026-11/history/engineering-his
 
 - [Project navigation and responsibilities](docs/project-navigation.md)
 - [Developer documentation](docs/README.md)
-- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,254 indexed journal records through DP276; [coverage](research/monograph/README.md))
+- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,274 indexed journal records through DP296; [coverage](research/monograph/README.md))
 - [Architecture decisions](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 - [Changelog](CHANGELOG.md) and [AI-assisted development](AI-METHODOLOGY.md)

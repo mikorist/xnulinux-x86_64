@@ -53,6 +53,10 @@ In [DP253](../../research/2026-12/updates-1236-1255/README.md), a free path stor
 
 A capability bit describes what a processor can do, not what the running kernel has initialized. DP271 observed OSXSAVE clear before the original FPU activation; DP272 observed actual XCR0 and a changed XSAVE size. DP276 compared two same-boot snapshots and found just one changed PAT byte. For a synthetic exercise, compare two byte arrays and allow only an explicitly declared change. Reject an extra changed byte and a missing expected change; keep the pre/post snapshots. Do not treat this exercise as an MSR test or effective mapping qualification. [DP257-DP276 chronology](../../research/2026-12/updates-1256-1275/README.md).
 
+### Exercise: separate ownership from delivery
+
+An expired timer is not a delivered interrupt. DP293 observed a countdown from 1,000 to zero, a pending vector in IRR, an empty ISR, and IF clear. DP295 then tested clean CPU-record construction using two private destinations with different initial contents. Keep the original admission rejection and normal interrupt order. As a synthetic exercise, distinguish a pending request from handler entry and return, and distinguish an embedded pointer from a copy of its address. Reject an invalid pointer owner or a delivery claim without a handler observation. These exercises do not qualify hardware or public CPU refresh. [DP277-DP296 chronology](../../research/2026-12/updates-1276-1295/README.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

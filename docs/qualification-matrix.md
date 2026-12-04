@@ -1,12 +1,16 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP276, 2026-12-03. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP296, 2026-12-04. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP277 to DP296
+
+DP277-DP296: the native Milan TCG UP path returned from lowmem and machine initialization, measured the LAPIC clock, completed original clock initialization, then reached the first bootstrap thread and THREAD_CALL. KDP exposed a public CPU admission dependency. A naturally expired LAPIC timer was pending with IF clear; no handler delivery occurred. DP296 integrates clean construction of unpublished CPU metadata with exact-image native, legacy and Intel controls. Public CPU refresh, ordinary AMD admission and timer delivery remain open, as do all five P0 HOLDs. [Chronology](../research/2026-12/updates-1276-1295/README.md). [Previous cycle: DP257-DP276](../research/2026-12/updates-1256-1275/README.md).
 
 ## Research update: DP257 to DP276
 
@@ -22,6 +26,7 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
+| Original lowmem through THREAD_CALL and CPU construction (DP277-DP296) | Scoped Milan TCG UP; pending LAPIC IRQ, no delivery; native/legacy and Intel exact-image controls | Public CPU refresh, ordinary AMD admission, actual timer delivery, physical/hosted and source clearance HOLD |
 | Original OSLOG through PAT (DP257-DP276) | Scoped Milan TCG UP; native/legacy PAT return; exact-image Intel owned PID 1 controls | Effective memory, actual SMP, AMD timer/admission, physical/hosted and source clearance HOLD |
 | Original ZALLOC through CODESIGNING (DP237-DP256) | Scoped Milan TCG UP; [chronology](../research/2026-12/updates-1236-1255/README.md) | OSLOG, ordinary AMD admission, physical/hosted qualification and source clearance HOLD |
 | Native VM bootstrap and pmap_init return (DP217-DP236) | Scoped Milan TCG UP; exact DP225 Intel-model controls; [chronology](../research/2026-12/updates-1216-1235/README.md) | Full AMD admission, timer delivery, physical/hosted execution and source clearance HOLD |

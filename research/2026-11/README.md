@@ -1,12 +1,16 @@
 # November 2026 research index
 
-Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,254-record inventory (DP276 / CP1275) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1256-1275/README.md).
+Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,274-record inventory (DP296 / CP1295) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1276-1295/README.md).
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP277 to DP296
+
+DP277-DP296: the native Milan TCG UP path returned from lowmem and machine initialization, measured the LAPIC clock, completed original clock initialization, then reached the first bootstrap thread and THREAD_CALL. KDP exposed a public CPU admission dependency. A naturally expired LAPIC timer was pending with IF clear; no handler delivery occurred. DP296 integrates clean construction of unpublished CPU metadata with exact-image native, legacy and Intel controls. Public CPU refresh, ordinary AMD admission and timer delivery remain open, as do all five P0 HOLDs. [Chronology](../2026-12/updates-1276-1295/README.md). [Previous cycle: DP257-DP276](../2026-12/updates-1256-1275/README.md).
 
 ## Research update: DP257 to DP276
 
