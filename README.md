@@ -52,7 +52,7 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP336 | December 4, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1316-1335/README.md)**
+**DP356 | December 4, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/updates-1336-1355/README.md)**
 
 The machine gets the last word. A successful compile is not a boot. A boot is not a desktop. See the research update below for the latest evidence, and the [project philosophy](docs/project-philosophy.md#project-continuity) for why we keep the record.
 
@@ -75,13 +75,13 @@ The machine gets the last word. A successful compile is not a boot. A boot is no
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open.
+**B: Functional Monterey.** DP337-DP356: actual Intel FPU refresh and immutable AMD FPU generations established scoped ownership behavior. DP343 separates vendor microcode routing. DP349 removes fixed ACPI fixture addresses; DP350 adds a scoped native RDSEED fallback and DP351 observes timer return across explicit Ryzen i440fx 10.x models, with absent RDSEED failing closed. DP353 constructs canonical CPU/VMM backing before interrupts; DP354 retains Intel and AMD controls and DP355 independently observes canonical construction and timer return on Ryzen. Public pointers stay null and original AMD admission remains closed. DP356 screens 86 installed explicit host/model combinations: 78 complete at least once across 95 attempts, with ten width-only TSC rejections isolated. Older CPU and clock preview failures remain separate. DP311 remains the active scoped candidate; DP353 is an experimental reference, not a promoted kernel. No physical, SMP, hosted, public AMD refresh or applied mitigation qualification; all five P0 HOLDs remain open.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP056 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, fixed Mach-O entry with actual snapshots and bounded typed elapsed callbacks, including Broadwell and Milan guest controls. Native Darwin startup and native syscall dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 
 The public ARM64 FKI v0 header is a reference, not a qualified x86 ABI. Compare hosted execution models using compatibility, failure containment, maintainability, host ownership and existing evidence before choosing one; the historical shadow-CR3 proposal is a hypothesis. A versioned semantic host-service contract and version/vendor adapters are intended, not an implemented production interface.
 
-**Next:** Review the original vm_fault_init continuation and throttle/compressor dependencies, then observe its bounded return or an earlier blocker. Preserve original VM ownership, protection and entropy contracts; ordinary AMD admission and physical/hosted qualification remain HOLD.
+**Next:** Reuse the existing bounded DP151 width-only retry in native Milan PM/TSC calibration without changing acceptance predicates. Preserve rejected samples and test actual retry and negative behavior; distinguish older CPU and clock preview failures. Public CPU/VMM lifecycle remains open.
 
 ![DP008 deadline delivery percentiles](research/2026-11/updates-996-1015/benchmarks/dp008-deadline-percentiles.svg)
 
@@ -128,9 +128,9 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 <a id="research-update-dp197-to-dp216"></a>
 
-### Research update: DP317 to DP336
+<a id="research-update-dp317-to-dp336"></a>
 
-DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1316-1335/README.md). [Previous cycle: DP297-DP316](research/2026-12/updates-1296-1315/README.md).
+[Archived research update: DP317-DP336](research/2026-12/updates-1316-1335/README.md).
 
 ### Research update: DP297 to DP316
 
@@ -151,6 +151,10 @@ DP237-DP256: the unchanged DP225 diagnostic kernel completed original ZALLOC, VM
 ### Research update: DP217 to DP236
 
 DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bootstrap returns, a rejected zone entropy contract followed by a reviewed correction and exact-image Intel PID 1 controls, then original zone, VM object/map, KMEM and pmap_init returns. DP236 reconciles 1,536 pages as 1,068 PV pages, five page-table pages and 463 local free pages. All five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1216-1235/README.md). [Previous cycle: DP197-DP216](research/2026-12/updates-1196-1215/README.md).
+
+### Research update: DP337 to DP356
+
+DP337-DP356: actual Intel FPU refresh and immutable AMD FPU generations established scoped ownership behavior. DP343 separates vendor microcode routing. DP349 removes fixed ACPI fixture addresses; DP350 adds a scoped native RDSEED fallback and DP351 observes timer return across explicit Ryzen i440fx 10.x models, with absent RDSEED failing closed. DP353 constructs canonical CPU/VMM backing before interrupts; DP354 retains Intel and AMD controls and DP355 independently observes canonical construction and timer return on Ryzen. Public pointers stay null and original AMD admission remains closed. DP356 screens 86 installed explicit host/model combinations: 78 complete at least once across 95 attempts, with ten width-only TSC rejections isolated. Older CPU and clock preview failures remain separate. DP311 remains the active scoped candidate; DP353 is an experimental reference, not a promoted kernel. No physical, SMP, hosted, public AMD refresh or applied mitigation qualification; all five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1336-1355/README.md). [Previous cycle: DP317-DP336](research/2026-12/updates-1316-1335/README.md).
 
 **Reading the results:** PASS means the stated test passed, not that the entire platform works. HOLD means qualification is incomplete. Planned means an intended feature, not a supported one.
 
@@ -255,9 +259,9 @@ CPU-specific behavior is selected by detected capabilities and vendor-aware adap
 
 ## Detailed engineering status
 
-**Current published research snapshot: December 4, 2026, DP336. Last closed regular integration review: CP497.**
+**Current published research snapshot: December 4, 2026, DP356. Last closed regular integration review: CP497.**
 
-The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. 41 complete 20-checkpoint evidence windows, with 18 subsequent checkpoints; 838 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
+The [project state manifest](PROJECT-STATE.json) is the compact status snapshot for this publication. 42 complete 20-checkpoint evidence windows, with 18 subsequent checkpoints; 858 primary evidence hashes verified. Technical closure remains CP497. Historical chapters and full individual evidence clearance are tracked separately.
 
 CP936-955: accepted regenerated inputs increased from 1,071 to 1,091 of 1,114 (97.94%); 23 remain retained. Of the 1,091 regenerated inputs, 1,087 have independent source-stage evidence. All 17 raw IIG implementation inputs match; ten final IIG objects were independently reproduced. Complete retained-input links match CP602 on both hosts. No new boot or runtime qualification. AMD clock return and timer delivery, clean-source build, native hosted execution, source licensing and release remain HOLD. [CP936-955 research update](research/2026-11/updates-936-955/README.md).
 
@@ -267,7 +271,7 @@ CP976-995: historical reproduction increased to 1,099/1,114 inputs (98.65%); 1,0
 
 CP996 to DP016: independently verified HFS ancestry and license notice inventory; Linux-owned FKI deadline tests and ABBA tail measurements; corrected i386 timer caller, separate strict link and DP013 ordinary Intel-model PID 1 regression. Milan admission rejection remains expected. DP016 fresh VMM diagnostic objects linked offline; native AMD clock return, timer delivery, hosted scheduler and physical qualification remain HOLD. No new historical object admission or distribution clearance. [Chronology](research/2026-11/updates-996-1015/README.md). [Latency charts and data](research/2026-11/updates-996-1015/benchmarks/README.md).
 
-**Next:** Prioritize actionable existing HOLD prerequisites, including independent kernel source regeneration, genuine Monterey SDK declarations, common native build environment and AMD/hosted qualification; review the oldest open technical window. Continue Tahoe preparation and Golden Gate feasibility research without changing implementation gates. Stage A release remains HOLD. The current [roadmap](docs/roadmap.md) and [state manifest](PROJECT-STATE.json) track the exact gates.
+**Next:** See the current status above and the [roadmap](docs/roadmap.md) for the remaining qualification and source/license gates.
 
 [Detailed engineering evidence and checkpoint history](ENGINEERING-HISTORY.md) preserves the earlier research milestones and verification limits.
 
@@ -355,7 +359,7 @@ The [engineering history through CP612](research/2026-11/history/engineering-his
 
 - [Project navigation and responsibilities](docs/project-navigation.md)
 - [Developer documentation](docs/README.md)
-- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,314 indexed journal records through DP336; [coverage](research/monograph/README.md))
+- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts; 1,334 indexed journal records through DP356; [coverage](research/monograph/README.md))
 - [Architecture decisions](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 - [Changelog](CHANGELOG.md) and [AI-assisted development](AI-METHODOLOGY.md)

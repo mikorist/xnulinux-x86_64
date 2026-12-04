@@ -76,9 +76,9 @@ The remaining work moves from generated interfaces to handwritten code, callback
 | 0046 | 67 | [External Firehose and historical profiling providers](0046-firehose-and-historical-pgo.md) |
 | 0047 | 68 | [First strict Intel XNU executable link](0047-first-strict-executable.md) |
 
-Current coverage (DP336 / CP1335): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,314 records through CP1335. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
+Current coverage (DP356 / CP1355): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,334 records through CP1355. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
 
-Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP317-DP336](../2026-12/updates-1316-1335/README.md).
+Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP337-DP356](../2026-12/updates-1336-1355/README.md).
 
 The original experiment records and evidence remain in the research archive. These historical accounts do not constitute a complete public reproduction bundle. Historical commands, results and hashes require independent review. No new runtime tests were performed for this series.
 
@@ -95,6 +95,10 @@ The numbered chapters above are the book. The dated summaries below point to lat
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP337 to DP356
+
+DP337-DP356: actual Intel FPU refresh and immutable AMD FPU generations established scoped ownership behavior. DP343 separates vendor microcode routing. DP349 removes fixed ACPI fixture addresses; DP350 adds a scoped native RDSEED fallback and DP351 observes timer return across explicit Ryzen i440fx 10.x models, with absent RDSEED failing closed. DP353 constructs canonical CPU/VMM backing before interrupts; DP354 retains Intel and AMD controls and DP355 independently observes canonical construction and timer return on Ryzen. Public pointers stay null and original AMD admission remains closed. DP356 screens 86 installed explicit host/model combinations: 78 complete at least once across 95 attempts, with ten width-only TSC rejections isolated. Older CPU and clock preview failures remain separate. DP311 remains the active scoped candidate; DP353 is an experimental reference, not a promoted kernel. No physical, SMP, hosted, public AMD refresh or applied mitigation qualification; all five P0 HOLDs remain open. [Chronology](../2026-12/updates-1336-1355/README.md). [Previous cycle: DP317-DP336](../2026-12/updates-1316-1335/README.md).
 
 ## Research update: DP317 to DP336
 

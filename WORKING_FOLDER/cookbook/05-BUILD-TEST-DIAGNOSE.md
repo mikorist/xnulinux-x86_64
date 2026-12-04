@@ -65,6 +65,10 @@ One CPU does not imply one thread. DP310 established actual timer callback retur
 
 A CPU record can contain a pointer into itself. DP321 found direct backing readers in the linked kernel. DP329 staged a private record with XSAVE rebased; DP333 gave the private bundle a single atomic owner, release READY and nonwaiting acquire reader. Test a second claim before and after READY, compare normalized bytes, and distinguish an actual later read from concurrent stress. DP336 distinguishes lazy construction from explicit refresh, but neither private readiness nor a classifier result admits the public record or proves AMD mitigation. [DP317-DP336 chronology](../../research/2026-12/updates-1316-1335/README.md).
 
+### Exercise: a rejected clock measurement
+
+A timer rejection is not a diagnosis. DP356 retained raw PM/TSC samples and independently reconstructed every predicate. Ten rejections exceeded only the combined bracket-width limit; other checked predicates passed. Serial retests recovered eight of nine previously rejected model combinations, without establishing a scheduler cause. Preserve the rejected samples, distinguish earlier CPU and clock preview failures, and test a bounded retry against the original validator rather than weakening it. [DP337-DP356 chronology](../../research/2026-12/updates-1336-1355/README.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
