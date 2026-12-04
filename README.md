@@ -178,6 +178,8 @@ The goal is a shared Intel/AMD platform with Linux-hosted XNU and version-matche
 
 Linux retains hardware ownership in hosted mode; standalone XNU owns its platform resources. XNU should adapt to standard PC hardware rather than require Mac hardware emulation. One shared kernel core per version. Four target execution modes, each requiring independent qualification: Intel standalone, AMD standalone, Intel hosted and AMD hosted. No custom bootloader required is the design objective, not a qualified capability. [Design principles](docs/project-philosophy.md).
 
+Getting a test program to PID 1 is a milestone, not the definition of a working kernel. We study the actual processor documentation, preserve hardware protections, and test Intel and AMD independently. The goal is a kernel someone can eventually trust on a real PC, not a screenshot that makes a good headline. [Why we do the work this way](docs/project-philosophy.md#a-boot-marker-is-not-a-kernel-port).
+
 ## What we want to build
 
 For each qualified version target, one hosted XNU kernel and its shared, version-matched Darwin runtime support three intended modes:

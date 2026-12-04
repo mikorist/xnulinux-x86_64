@@ -36,6 +36,18 @@ The intended product runs on the same physical Intel or AMD CPU as its Linux hos
 
 Open-source provenance is equally important. Restore verified attribution, replace inadequately licensed components, implement required capabilities independently when no suitable alternative exists, or remove unnecessary code after review. Unresolved rights remain a release blocker. See the [source remediation policy](../LICENSES/README.md#source-remediation-policy).
 
+## A boot marker is not a kernel port
+
+If all we wanted was a screen saying that PID 1 had started, we could have stopped a long time ago. We already have a scoped Intel-model result. That does not tell us whether the AMD machine layer is correct, whether the kernel will survive a machine check, or whether it can keep time and handle interrupts reliably.
+
+To work on AMD support, we put the processor manuals into a local technical library where our AI agents can actually consult them. The AMD64 Architecture Programmer's Manual, Volume 2 (publication 24593, revision 3.44), is 845 PDF pages. Volume 3 (24594, revision 3.37) is another 712. There are separate CPUID specifications and processor programming references for specific CPU models. An AI agent is not automatically equipped with those exact documents. We obtain the relevant references, check their revisions, read the applicable sections and compare them with the source and the machine's behavior. A plausible answer from a language model is not a processor specification.
+
+We are working on CPU initialization, memory types, interrupt delivery, clocks, machine checks, power management and security mitigations. These are not cosmetic details. A wrong assumption here can hang a machine, corrupt data or put hardware and its protections at risk. A processor is not something to experiment on by guessing register values. We do not want somebody to find out on their own PC whether we got it wrong.
+
+That is why a successful compile, a test under QEMU and a test on physical hardware are different results. We retain failed experiments as well as successful ones. We do not remove a protection to get a boot marker, advertise CPU features we have not established, or call an unqualified machine supported. The present research is not a promise of safe production use.
+
+The objective is not to get XNU to print something. It is to make XNU work correctly on the PC it is running on. If that takes reading another manual, we read another manual.
+
 ## Further reading
 
 [Mikorist, XNULINUX: Two Kernels and an Ordinary PC](https://medium.com/@mikorist/xnulinux-two-kernels-and-an-ordinary-pc-03edbc095af9), December 3, 2026. An authored overview of motivation, architecture, software freedom and AI-assisted engineering, not independent technical qualification.
