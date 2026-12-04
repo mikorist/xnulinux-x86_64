@@ -57,6 +57,10 @@ A capability bit describes what a processor can do, not what the running kernel 
 
 An expired timer is not a delivered interrupt. DP293 observed a countdown from 1,000 to zero, a pending vector in IRR, an empty ISR, and IF clear. DP295 then tested clean CPU-record construction using two private destinations with different initial contents. Keep the original admission rejection and normal interrupt order. As a synthetic exercise, distinguish a pending request from handler entry and return, and distinguish an embedded pointer from a copy of its address. Reject an invalid pointer owner or a delivery claim without a handler observation. These exercises do not qualify hardware or public CPU refresh. [DP277-DP296 chronology](../../research/2026-12/updates-1276-1295/README.md).
 
+### Exercise: a single CPU can still have two owners
+
+One CPU does not imply one thread. DP310 established actual timer callback return, EOI and resumption at the interrupted RIP. DP315 then showed two threads interleaving CPU discovery against one backing record. In a synthetic exercise, track thread identity, destination and publication separately; reject a second construction while the first is incomplete. Normalize only known embedded pointers when comparing records. Keep the original admission rejection. DP316 is a private pre-interrupt reference, not a qualified public record. [DP297-DP316 chronology](../../research/2026-12/updates-1296-1315/README.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

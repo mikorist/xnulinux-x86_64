@@ -8,6 +8,10 @@ Independent Intel/Ryzen reproduction and native AMD KVM component qualification 
 
 <a id="research-update-dp197-to-dp216"></a>
 
+## Research update: DP297 to DP316
+
+DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1296-1315/README.md). [Previous cycle: DP277-DP296](../research/2026-12/updates-1276-1295/README.md).
+
 ## Research update: DP277 to DP296
 
 DP277-DP296: the native Milan TCG UP path returned from lowmem and machine initialization, measured the LAPIC clock, completed original clock initialization, then reached the first bootstrap thread and THREAD_CALL. KDP exposed a public CPU admission dependency. A naturally expired LAPIC timer was pending with IF clear; no handler delivery occurred. DP296 integrates clean construction of unpublished CPU metadata with exact-image native, legacy and Intel controls. Public CPU refresh, ordinary AMD admission and timer delivery remain open, as do all five P0 HOLDs. [Chronology](../research/2026-12/updates-1276-1295/README.md). [Previous cycle: DP257-DP276](../research/2026-12/updates-1256-1275/README.md).
@@ -53,7 +57,7 @@ CP627 ordinary Intel-model owned PID 1 completion passes on both hosts with iden
 
 <a id="retained-input-boundary-through-dp256"></a>
 
-## Retained-input boundary through DP296
+## Retained-input boundary through DP316
 
 CP639 establishes exact dual-host relink with 28 regenerated and 1,086 retained inputs, not full clean-source reproduction. CP637 shows reproducibility within each GCC environment but different cross-environment binaries for the public C test; CP638 reproduces a self-contained private source package. Distribution still requires attribution, common pinned binary reproduction and separate approval. See [CP639](../research/2026-11/checkpoint-639.md) and [distribution plan](maintainers/distribution-plan.md).
 

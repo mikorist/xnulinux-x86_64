@@ -27,15 +27,19 @@ GPU acceleration is deferred until the shared x86_64 runtime reaches the require
 
 ## Current research: Intel reference and parallel AMD development
 
-The [individual monograph](../research/monograph/README.md) has 47 public historical accounts through CP68; the source journal inventory contains 1,274 records through CP1295. These are separate from technical acceptance and the chronological reports.
+The [individual monograph](../research/monograph/README.md) has 47 public historical accounts through CP68; the source journal inventory contains 1,294 records through CP1315. These are separate from technical acceptance and the chronological reports.
 
-The current research snapshot is DP296; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP277 to DP296 chronological research](../research/2026-12/updates-1276-1295/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
+The current research snapshot is DP316; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP297 to DP316 chronological research](../research/2026-12/updates-1296-1315/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP297 to DP316
+
+DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1296-1315/README.md). [Previous cycle: DP277-DP296](../research/2026-12/updates-1276-1295/README.md).
 
 ## Research update: DP277 to DP296
 

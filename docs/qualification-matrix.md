@@ -1,12 +1,16 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP296, 2026-12-04. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP316, 2026-12-04. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP297 to DP316
+
+DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1296-1315/README.md). [Previous cycle: DP277-DP296](../research/2026-12/updates-1276-1295/README.md).
 
 ## Research update: DP277 to DP296
 
@@ -26,6 +30,7 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
+| Original startup through natural timer return (DP297-DP316) | Scoped single Milan TCG UP timer cycle on one host; DP311 exact-image controls; Intel commpage return; DP316 private record reference only | Both-host timer HOLD, public CPU/VMM admission, epoch, physical/hosted and source clearance remain open |
 | Original lowmem through THREAD_CALL and CPU construction (DP277-DP296) | Scoped Milan TCG UP; pending LAPIC IRQ, no delivery; native/legacy and Intel exact-image controls | Public CPU refresh, ordinary AMD admission, actual timer delivery, physical/hosted and source clearance HOLD |
 | Original OSLOG through PAT (DP257-DP276) | Scoped Milan TCG UP; native/legacy PAT return; exact-image Intel owned PID 1 controls | Effective memory, actual SMP, AMD timer/admission, physical/hosted and source clearance HOLD |
 | Original ZALLOC through CODESIGNING (DP237-DP256) | Scoped Milan TCG UP; [chronology](../research/2026-12/updates-1236-1255/README.md) | OSLOG, ordinary AMD admission, physical/hosted qualification and source clearance HOLD |
@@ -183,7 +188,7 @@ CP976-995: historical reproduction increased to 1,099/1,114 inputs (98.65%); 1,0
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** CP627 remains the historical dual-host Intel-model owned PID 1 control. DP108 and DP115 establish scoped standard GNU GRUB Intel-model owned signed PID 1 completion, with DP115 preserving the CP627 legacy control on the same DP113 diagnostic kernel. DP020 retains scoped Milan legacy clock return; DP113 measures TSC on Milan standard GRUB before the original rejection. AMD timer delivery and ordinary admission remain HOLD.
+**B: Functional Monterey.** DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP056 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, fixed Mach-O entry with actual snapshots and bounded typed elapsed callbacks, including Broadwell and Milan guest controls. Native Darwin startup and native syscall dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 

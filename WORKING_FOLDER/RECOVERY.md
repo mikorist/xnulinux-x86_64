@@ -4,6 +4,8 @@
 
 If the original development disk disappears, start with Git, not with a new AI prompt about how to build XNU. The repository contains the public record, the method, source pins, reviewed code and a growing reconstruction inventory. It must never pretend to contain artifacts that are still missing.
 
+The purpose of this guide is to help another developer continue the work, not to promise a complete laboratory restore from Git. The DP296 inventory remains a historical reference. The main candidate source and applicable build information will be published when cleared under existing technical and license requirements. Contributors establish their own environments. Clean-source and distribution requirements are unchanged.
+
 ## Establish the last known state
 
 On a new Linux machine, clone the repository into an unused directory. Record the actual commit and check that the worktree is clean. Read the repository-root PROJECT-STATE.json, this folder's AGENTS.md, DEVELOPMENT.md, EVIDENCE.md, the qualification matrix and the current report. The public checkpoint is a recovery baseline, not a live copy of a private journal. Do not assume any later private work survived. Keep a new local journal and explicitly mark historical observations as inherited, not newly reproduced.
@@ -32,7 +34,7 @@ The checker reads local JSON and hashes the inventory when an object directory i
 | Private patches, generated headers and retained objects | Not a complete public export; recover from an authorized backup or reconstruct from licensed sources |
 | Local MCP server and authentication | Reprovision your own authorized service; implementation and credentials are not included |
 
-The inventory is for DP296 / CP1295, the reviewed public boundary. It includes object basenames, order, byte lengths and SHA256 identities, not the binaries. The recorded command vectors preserve flags and argument order but map laboratory paths to a proposed local recovery layout. They are reference data, not a ready-to-run build script. Path normalization changes command bytes and can change debug information or binary hashes; the original recipe hashes identify the historical versions. The public repository does not yet supply all source modifications, generated dependencies, linker metadata, the retained fifteen historical inputs or the exact owned root fixture. Source-license clearance remains open. A clean clone can recover the method and continue eligible research, but cannot yet reproduce the exact DP296 kernel by itself.
+The inventory is for DP296 / CP1295, a historical reviewed public boundary. It includes object basenames, order, byte lengths and SHA256 identities, not the binaries. The recorded command vectors preserve flags and argument order but map laboratory paths to a proposed local recovery layout. They are reference data, not a ready-to-run build script. Path normalization changes command bytes and can change debug information or binary hashes; the original recipe hashes identify the historical versions. The public repository does not yet supply all source modifications, generated dependencies, linker metadata, the retained fifteen historical inputs or the exact owned root fixture. Source-license clearance remains open. A clean clone can recover the method and continue eligible research, but cannot yet reproduce the exact DP296 kernel by itself.
 
 ## Reconstruct in dependency order
 
@@ -48,4 +50,4 @@ To check recovered objects, stage them in a flat directory using the unique base
 
 Retain a reviewed source and patch set, pinned upstream revisions, generated dependency recipes, ordered input and output hashes, raw positive and negative observations that cannot be reproduced, the current journal and HOLD criteria, and backup/restore receipts. Use an encrypted independent backup for nonpublic material. Test restoration into a new directory; verify dependency closure and hashes before declaring recovery or removing any artifact. Credentials and private configuration belong in a separately managed secret store, never Git. Preserve license notices and don't assume that public access grants redistribution rights.
 
-At each normal reviewed publication, update the recovery snapshot and document missing dependencies. Keep the public Git tree and the website handbook aligned. The maintainer controls publication. No new administrative checkpoint is needed for a documentation update.
+At normal reviewed publications, keep the guidance and evidence references accurate; retain historical inventories with their original scope. Keep the public Git tree and the website handbook aligned. The maintainer controls publication. No new administrative checkpoint is needed for a documentation update.

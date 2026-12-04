@@ -17,7 +17,7 @@ Physical Intel component evidence is recorded through checkpoint 317; CP460 adds
 | Other Intel generations | Physical hosts | Not qualified by these records |
 | AMD Ryzen 7 5700X (Zen 3) | WSL2 development host | Operational compute environment; no native AMD hosted qualification |
 | QEMU EPYC-Rome-v1 / EPYC-Genoa-v1 | AMD model / decoder fixtures | Cache and topology investigation; not complete XNU runtime or physical CPU qualification |
-| QEMU EPYC-Milan-v1 | Isolated TCG UP guest | CP593/602: machine_init and RTC observation; CP622: explicit unqualified admission rejection; full AMD boot HOLD |
+| QEMU EPYC-Milan-v1 | Isolated TCG UP guest | CP593/602: machine_init and RTC observation; DP310/311: one complete natural LAPIC timer cycle on one development host; DP312/315: original public CPU admission rejection after interrupt enable; full AMD boot and both-host timer qualification HOLD |
 | AMD Ryzen 7 5700X | Nested KVM under WSL2 | Both selected Linux guests: 94/94 functional marker groups; strict SRSO HOLD, not bare-metal qualification |
 | AMD Ryzen 7 5700X | Native Linux KVM | CP426 strict 94/94 on both selected guests, SRSO Safe RET; guest TSA and CPU feature dependency HOLD; not full XNU boot |
 | AMD Ryzen 7 5700X | Native Linux inventory | CP525: 16 logical CPUs, 448 sysfs bank attributes (114 readable, 334 ENODEV); not hardware bank count or XNU SMCA handling |

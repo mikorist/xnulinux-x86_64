@@ -15,9 +15,9 @@ The sequence below reflects project priorities rather than release dates. Start 
 
 <a id="current-research-boundary-dp256"></a>
 
-## Current research boundary (DP296)
+## Current research boundary (DP316)
 
-Resolve native CPU metadata refresh and clock ownership on the DP296 candidate under the original synchronization contract. Keep admission and normal interrupt ordering intact. Effective memory types, actual SMP, timer delivery, physical and hosted qualification remain separate.
+Validate actual downstream CPU metadata consumers, vendor-specific mitigations, synchronized refresh, VMM and clock contracts using the DP316 private reference. Preserve original admission and interrupt ordering. DP311 is the active scoped candidate; the both-host timer HOLD remains open.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
@@ -28,6 +28,10 @@ The shared kernel core and four execution-mode objective do not imply four quali
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP297 to DP316
+
+DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1296-1315/README.md). [Previous cycle: DP277-DP296](../research/2026-12/updates-1276-1295/README.md).
 
 ## Research update: DP277 to DP296
 
@@ -49,11 +53,11 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 
 <a id="functional-priorities-after-dp256"></a>
 
-## Functional priorities after DP296
+## Functional priorities after DP316
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** CP627 remains the historical dual-host Intel-model owned PID 1 control. DP108 and DP115 establish scoped standard GNU GRUB Intel-model owned signed PID 1 completion, with DP115 preserving the CP627 legacy control on the same DP113 diagnostic kernel. DP020 retains scoped Milan legacy clock return; DP113 measures TSC on Milan standard GRUB before the original rejection. AMD timer delivery and ordinary admission remain HOLD.
+**B: Functional Monterey.** DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP056 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, fixed Mach-O entry with actual snapshots and bounded typed elapsed callbacks, including Broadwell and Milan guest controls. Native Darwin startup and native syscall dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 
@@ -123,7 +127,7 @@ Prepare a reproducible, legally eligible removable-media live diagnostic candida
 
 Earlier Milan TCG UP observations establish machine_init return and the RTC/lock-timeout observation boundary; CP622 separately records the explicit unqualified admission rejection. CP602 is the current retained standalone candidate, with six strict Broadwell reference passes. Prior early discovery, normal MCA and UP/FPU lifecycle milestones are historical completed scoped tests rather than the immediate next tasks.
 
-Next: establish legitimate AMD timer delivery and CPU admission after DP020 scoped clock return; progress toward full AMD standalone PID 1, retain Intel regression, and qualify SMP and physical execution separately. Hosted integration progresses independently when its prerequisites are eligible. Continue source provenance and public reproducibility independently. See [current report](../research/2026-11/updates-1096-1115/README.md) and [earlier retained-link report](../research/2026-11/hosted/commpage-reproduction-599-612.md). CP613-620 establish additional offline and build reproducibility evidence, not a new boot. See [chronological outcomes](../research/2026-11/checkpoint-613-620.md). The regular technical review remains open from CP498; chronological documentation through DP116 does not close it.
+Next: Validate actual downstream CPU metadata consumers, vendor-specific mitigations, synchronized refresh, VMM and clock contracts using the DP316 private reference. Preserve original admission and interrupt ordering. DP311 is the active scoped candidate; the both-host timer HOLD remains open. See [current state](../PROJECT-STATE.json).
 
 Historical CP621: an independent completion-evidence gap was identified: four ordinary smoke launches time out without a validated completion marker. The subsequent CP626/627 Intel-model control resolves that scoped evidence gap; AMD qualification remains separate. No new AMD clock return or boot is qualified. [CP621 report](../research/2026-11/checkpoint-621.md).
 
