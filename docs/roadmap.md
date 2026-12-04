@@ -15,9 +15,11 @@ The sequence below reflects project priorities rather than release dates. Start 
 
 <a id="current-research-boundary-dp256"></a>
 
-## Current research boundary (DP316)
+<a id="current-research-boundary-dp316"></a>
 
-Validate actual downstream CPU metadata consumers, vendor-specific mitigations, synchronized refresh, VMM and clock contracts using the DP316 private reference. Preserve original admission and interrupt ordering. DP311 is the active scoped candidate; the both-host timer HOLD remains open.
+## Current research boundary (DP336)
+
+Qualify the changed DP336 image and resolve actual vendor-specific mitigation, synchronized refresh and canonical publication. DP311 remains active; retain original admission, physical/hosted and both-host timer gates.
 
 The shared kernel core and four execution-mode objective do not imply four qualified products.
 
@@ -28,6 +30,10 @@ The shared kernel core and four execution-mode objective do not imply four quali
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP317 to DP336
+
+DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1316-1335/README.md). [Previous cycle: DP297-DP316](../research/2026-12/updates-1296-1315/README.md).
 
 ## Research update: DP297 to DP316
 
@@ -53,11 +59,13 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 
 <a id="functional-priorities-after-dp256"></a>
 
-## Functional priorities after DP316
+<a id="functional-priorities-after-dp316"></a>
+
+## Functional priorities after DP336
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open.
+**B: Functional Monterey.** DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP056 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, fixed Mach-O entry with actual snapshots and bounded typed elapsed callbacks, including Broadwell and Milan guest controls. Native Darwin startup and native syscall dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 
@@ -127,7 +135,7 @@ Prepare a reproducible, legally eligible removable-media live diagnostic candida
 
 Earlier Milan TCG UP observations establish machine_init return and the RTC/lock-timeout observation boundary; CP622 separately records the explicit unqualified admission rejection. CP602 is the current retained standalone candidate, with six strict Broadwell reference passes. Prior early discovery, normal MCA and UP/FPU lifecycle milestones are historical completed scoped tests rather than the immediate next tasks.
 
-Next: Validate actual downstream CPU metadata consumers, vendor-specific mitigations, synchronized refresh, VMM and clock contracts using the DP316 private reference. Preserve original admission and interrupt ordering. DP311 is the active scoped candidate; the both-host timer HOLD remains open. See [current state](../PROJECT-STATE.json).
+Next: Qualify the changed DP336 image and resolve actual vendor-specific mitigation, synchronized refresh and canonical publication. DP311 remains active; retain original admission, physical/hosted and both-host timer gates. See [current state](../PROJECT-STATE.json).
 
 Historical CP621: an independent completion-evidence gap was identified: four ordinary smoke launches time out without a validated completion marker. The subsequent CP626/627 Intel-model control resolves that scoped evidence gap; AMD qualification remains separate. No new AMD clock return or boot is qualified. [CP621 report](../research/2026-11/checkpoint-621.md).
 

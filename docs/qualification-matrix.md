@@ -1,12 +1,16 @@
 # Qualification matrix
 
-Snapshot: research documentation through DP316, 2026-12-04. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
+Snapshot: research documentation through DP336, 2026-12-04. Last closed regular integration review: CP497. Historical component results retain their original scope. Results apply to the stated scope only. Parallel Intel/Ryzen development is active.
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP317 to DP336
+
+DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open. [Chronology](../research/2026-12/updates-1316-1335/README.md). [Previous cycle: DP297-DP316](../research/2026-12/updates-1296-1315/README.md).
 
 ## Research update: DP297 to DP316
 
@@ -30,6 +34,7 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 
 | Area | Recorded status | Remaining qualification |
 | --- | --- | --- |
+| Private metadata ownership and scoped consumers (DP317-DP336) | DP325 private reference; DP328 one natural timer return on one host; DP335 exact DP334 controls; DP336 experimental | Public admission, synchronized refresh, actual AMD mitigation, both-host timer, physical/hosted and source clearance open |
 | Original startup through natural timer return (DP297-DP316) | Scoped single Milan TCG UP timer cycle on one host; DP311 exact-image controls; Intel commpage return; DP316 private record reference only | Both-host timer HOLD, public CPU/VMM admission, epoch, physical/hosted and source clearance remain open |
 | Original lowmem through THREAD_CALL and CPU construction (DP277-DP296) | Scoped Milan TCG UP; pending LAPIC IRQ, no delivery; native/legacy and Intel exact-image controls | Public CPU refresh, ordinary AMD admission, actual timer delivery, physical/hosted and source clearance HOLD |
 | Original OSLOG through PAT (DP257-DP276) | Scoped Milan TCG UP; native/legacy PAT return; exact-image Intel owned PID 1 controls | Effective memory, actual SMP, AMD timer/admission, physical/hosted and source clearance HOLD |
@@ -188,7 +193,7 @@ CP976-995: historical reproduction increased to 1,099/1,114 inputs (98.65%); 1,0
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open.
+**B: Functional Monterey.** DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP056 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, fixed Mach-O entry with actual snapshots and bounded typed elapsed callbacks, including Broadwell and Milan guest controls. Native Darwin startup and native syscall dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 

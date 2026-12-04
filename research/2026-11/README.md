@@ -1,12 +1,16 @@
 # November 2026 research index
 
-Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,294-record inventory (DP316 / CP1315) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1296-1315/README.md).
+Reports cover the recorded November 2026 research; their scope and limits are stated in each report. The [monograph](../monograph/README.md) preserves original journal order. The current 1,314-record inventory (DP336 / CP1335) and 47 public individual accounts through CP68 are separate from the [current chronological cycle](../2026-12/updates-1316-1335/README.md).
 
 <a id="research-update-dp117-to-dp136"></a>
 
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP317 to DP336
+
+DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open. [Chronology](../2026-12/updates-1316-1335/README.md). [Previous cycle: DP297-DP316](../2026-12/updates-1296-1315/README.md).
 
 ## Research update: DP297 to DP316
 

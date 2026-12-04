@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1315,
-  "documentation_through": 1315,
+  "research_checkpoint": 1335,
+  "documentation_through": 1335,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
     517
   ],
   "review_backlog": {
-    "completed_window_records": 800,
-    "completed_windows": 40,
+    "completed_window_records": 820,
+    "completed_windows": 41,
     "partial_records": 18,
     "partial_window": [
-      1298,
-      1317
+      1318,
+      1337
     ],
     "technical_closure": false,
-    "verified_primary_evidence_hashes": 818
+    "verified_primary_evidence_hashes": 838
   },
   "monograph": {
     "public_chapters": 47,
-    "indexed_source_records": 1294,
-    "current_journal_records": 1294,
-    "journal_through_checkpoint": 1315,
+    "indexed_source_records": 1314,
+    "current_journal_records": 1314,
+    "journal_through_checkpoint": 1335,
     "through_checkpoint": 68,
     "next_record": "R0048",
     "next_checkpoint": 69,
@@ -41,7 +41,8 @@
       "1255": 1234,
       "1275": 1254,
       "1295": 1274,
-      "1315": 1294
+      "1315": 1294,
+      "1335": 1314
     }
   },
   "candidate": {
@@ -531,9 +532,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Validate actual downstream CPU metadata consumers, vendor-specific mitigations, synchronized refresh, VMM and clock contracts using the DP316 private reference. Preserve original admission and interrupt ordering. DP311 is the active scoped candidate; the both-host timer HOLD remains open.",
+  "next": "Qualify the changed DP336 image and resolve actual vendor-specific mitigation, synchronized refresh and canonical publication. DP311 remains active; retain original admission, physical/hosted and both-host timer gates.",
   "references": {
-    "current_report": "research/2026-12/updates-1296-1315/README.md",
+    "current_report": "research/2026-12/updates-1316-1335/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -683,7 +684,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1315,
+    "as_of_checkpoint": 1335,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -693,7 +694,7 @@
     },
     "functional_monterey": {
       "status": "HOLD",
-      "intel_control": "DP311 exact-image Broadwell-v2 TCG UP CP627 and GRUB owned PID 1; DP312 commpage data/text return; not full launchd",
+      "intel_control": "DP335 exact DP334 Broadwell-v2 TCG UP CP627 and GRUB owned PID 1; not full launchd",
       "remaining": [
         "native-entry timestamp provenance and clock epoch",
         "independent AMD TSC stability evidence",
@@ -703,7 +704,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP297-DP316: native Milan TCG UP reached SYSCTL, project PRNG/crypto/pthread, IOKit and EARLY_BOOT. DP310 observed one complete natural LAPIC timer cycle, EOI and resumed bootstrap with interrupts enabled on one development host; DP311 adopted that exact image with scoped controls. Same-image Intel commpage returned; AMD reached the original public CPU admission rejection. DP315 observed two threads interleaving construction of the same unpublished CPU record. DP316 validated a separate private post-FPU record before original interrupt enable. DP311 remains the active scoped candidate. Public AMD CPU/VMM admission, historical clock epoch, repeated and both-host timer qualification, physical/hosted execution and all five P0 HOLDs remain open."
+      "latest_standalone_scoped_component": "DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open."
     },
     "hosted_monterey": {
       "status": "HOLD",

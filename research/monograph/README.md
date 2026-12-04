@@ -76,9 +76,9 @@ The remaining work moves from generated interfaces to handwritten code, callback
 | 0046 | 67 | [External Firehose and historical profiling providers](0046-firehose-and-historical-pgo.md) |
 | 0047 | 68 | [First strict Intel XNU executable link](0047-first-strict-executable.md) |
 
-Current coverage (DP316 / CP1315): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,294 records through CP1315. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
+Current coverage (DP336 / CP1335): 47 public individual historical accounts through R0047 (CP68), verified against their original journal records. The indexed source journal contains 1,314 records through CP1335. The next public individual chapter is R0048 (CP69). These counts are not equivalent to independently reproduced experiments or completed individual publication-ledger records (currently zero). The [engineering history](../2026-11/history/engineering-history-through-612.md) and thematic reports cover later milestones without pretending to be individual-record monograph coverage.
 
-Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP297-DP316](../2026-12/updates-1296-1315/README.md).
+Historical inventory snapshots remain valid for their stated boundaries: 659 records at CP680, 734 at CP755, 874 at CP895 and 975 at CP996. Journal order is original appearance order, not a renumbered sequence. Chronological cycle reports are separate from individually authored chapters; the current published chronology is [DP317-DP336](../2026-12/updates-1316-1335/README.md).
 
 The original experiment records and evidence remain in the research archive. These historical accounts do not constitute a complete public reproduction bundle. Historical commands, results and hashes require independent review. No new runtime tests were performed for this series.
 
@@ -95,6 +95,10 @@ The numbered chapters above are the book. The dated summaries below point to lat
 <a id="research-update-dp177-to-dp196"></a>
 
 <a id="research-update-dp197-to-dp216"></a>
+
+## Research update: DP317 to DP336
+
+DP317-DP336: validated private CPU/VMM metadata, established direct canonical-reader and pointer-lifetime constraints, and separated absent historical loader epoch from live clock conversion. DP325 retained scoped controls and DP328 observed one natural timer cycle on one host. DP330 rejects the unqualified native AMD construction before canonical writes. DP333 implements a one-owner immutable private bundle; DP334 and DP336 separate selected workaround consumers and lazy versus explicit refresh entry. DP335 verified exact DP334 Intel GRUB/CP627 and AMD legacy/ordinary controls. DP336 is experimental; no public AMD record, actual AMD mitigation or post-publication refresh qualification. DP311 remains active; DP325 private reference; all five P0 HOLDs remain open. [Chronology](../2026-12/updates-1316-1335/README.md). [Previous cycle: DP297-DP316](../2026-12/updates-1296-1315/README.md).
 
 ## Research update: DP297 to DP316
 
