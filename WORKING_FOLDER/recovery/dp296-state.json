@@ -1,0 +1,36 @@
+{
+  "checkpoint": 1295,
+  "historical_independent_source_stage": 1095,
+  "historical_regenerated": 1099,
+  "historical_retained": 15,
+  "iso_sha256": "09db95407058f42338599bb8117e85071354419c00662578eedaa80c2a5128e2",
+  "kernel_sha256": "06654752f981f35c522890cad6fc56d100702bb80d746f5d598955dafd88b7c0",
+  "link_inputs": 1114,
+  "next": "Resolve native CPU metadata refresh and clock ownership with original synchronization; retain admission and boot ordering.",
+  "not_included": [
+    "private candidate source and local headers pending distribution review",
+    "generated SDK/MIG/configuration and inherited headers",
+    "exact retained objects and link metadata contents",
+    "GRUB module build and owned root fixture contents",
+    "private MCP server implementation and deployment",
+    "raw historical evidence and unexported work"
+  ],
+  "open_holds": [
+    "KERNEL-CLEAN",
+    "AMD-ADMISSION",
+    "HOSTED-MONTEREY",
+    "SOURCE-LICENSE",
+    "TECH-REVIEW-BACKLOG"
+  ],
+  "primary_evidence_sha256": "99178a952c6ee66fa330745a03a2f639646341e2bd58e73f3992b601ab1a9930",
+  "public_id": "DP296",
+  "schema": 1,
+  "source": {
+    "commit": "27b03b360a988dfd3dfdf34262bb0042026747cc",
+    "tag": "xnu-8020.140.41"
+  },
+  "toolchain": {
+    "linker": "ld64-711",
+    "llvm_commit": "58c46bae21181fb4240cf964461bea738d96d50e"
+  }
+}

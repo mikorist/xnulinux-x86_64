@@ -42,3 +42,5 @@ Check the returned commit, state, tool capabilities and missing prerequisites ag
 After initialization, copy [../prompts/02-DEVELOP.md](../prompts/02-DEVELOP.md) and specify the task. Use [02-WORK-SESSION.md](02-WORK-SESSION.md) for a complete development session, including review and handoff.
 
 If the available public evidence cannot support the requested test, record the missing dependency and select another eligible task. The private lab is not an assumed dependency.
+
+If you are recovering after losing an existing lab, follow [RECOVERY.md](../RECOVERY.md) before initializing new work.

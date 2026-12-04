@@ -23,3 +23,7 @@ Do not bypass authorization, sandbox boundaries, host protections, licensing or 
 ## End of session
 
 Record what changed, what was actually observed, what remains unverified, exact references to evidence, and the next safe action. Reconcile any running process and uncertain mutation. Keep technical evidence separate from tool availability or administrative incidents.
+
+For a lost workspace, start with [RECOVERY.md](RECOVERY.md). Follow [OPERATIONS.md](OPERATIONS.md) for ownership, session and backup/restore discipline and [MCP-ENGINEERING.md](MCP-ENGINEERING.md) for measured client usage.
+
+The folder is the portable operating and development minimum. Apply [LICENSING.md](LICENSING.md) to every proposed addition; preserve the existing grants and withhold unresolved material.

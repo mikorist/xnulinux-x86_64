@@ -14,7 +14,7 @@ docs/images/ holds screenshots of macOS running on xnulinux; the macOS interface
 Mbed TLS (Apache-2.0 OR GPL-2.0-or-later), which the corecrypto kext (kexts/free/corecrypto/) is built with, is fetched
 at build time at a pinned release (kexts/free/corecrypto/mbedtls.rev) and used under Apache-2.0; none of it is kept here.
 
-Files without a comment syntax (JSON manifests, property lists, patches) are under the license of the directory they are in.
+Files without a comment syntax (JSON manifests, property lists, patches) are under the license of the directory they are in. This directory default applies to project-authored material with an established grant; it does not override file-specific or upstream terms. WORKING_FOLDER may contain multiple licenses as reviewed components are added; see WORKING_FOLDER/LICENSING.md. No new license is granted for referenced or imported material by this notice.
 
 Copyright (c) 2026 Heyang Zhou and contributors.
 

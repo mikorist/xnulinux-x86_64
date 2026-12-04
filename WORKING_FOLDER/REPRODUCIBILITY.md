@@ -11,3 +11,5 @@ Inspect the public README, CONTRIBUTING.md, LICENSE-COMPLIANCE.md and referenced
 Prepare isolated candidates and finite test plans. Record the exact commands, inputs, environment, expected results, exit status and evidence hashes. Avoid unapproved physical module loads or host policy changes. Do not treat emulator, nested virtualization, and physical hardware as interchangeable.
 
 When an artifact or original recipe is absent from the public revision, identify the precise missing dependency and whether it can be reconstructed from public sources. Report what can actually be reproduced; do not promise that every historical experiment can run from the repository alone until a clean-clone test establishes that fact.
+
+The [recovery inventory](RECOVERY.md) now carries the exact ordered DP296 input identities and normalized command vectors. This does not remove the clean-source and license HOLDs.

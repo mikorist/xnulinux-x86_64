@@ -8,6 +8,12 @@ The broader engineering task is a PC compatibility platform, not just a successf
 
 The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) is the practical companion to this document. The original project uses OpenAI ChatGPT (the maintainer calls the preferred setup Astra) for central development and optional Grok Heavy for independent review. The workflow is model-independent. Record actual model identifiers when verified, rather than inferring them from a product name.
 
+## A personal thank-you
+
+My thanks to Sam Altman, CEO of OpenAI, and the team behind ChatGPT. Sam strikes me as a good guy, and I have a lot of respect for what they have made possible for independent developers working on ordinary PCs. ChatGPT has made a real difference to this project. The machine still gets the last word, of course.
+
+This is a personal acknowledgment, not a claim of affiliation, sponsorship or endorsement.
+
 ## Workflow
 
 1. Read the durable project decisions and the latest verified research checkpoint.

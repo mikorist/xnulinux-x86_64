@@ -40,3 +40,11 @@ The first exercise uses public project state and evidence. Recipe 05 also includ
 Always use the repository's [published project state](../PROJECT-STATE.json) and [AI methodology](../AI-METHODOLOGY.md) at your checked-out revision. No specific paid AI subscription or original private laboratory is required to understand the method. Some historical build inputs or exact server recipes may not yet be publicly reproducible; check availability before claiming that they are. A missing dependency is a finding, not a reason to invent one.
 
 This guide teaches the workflow. It is not a claim that XNULINUX has completed all kernel, physical hardware, hosted or desktop qualification.
+
+## The portable operational and development minimum
+
+WORKING_FOLDER is not merely an educational supplement. It is the compact, transferable operating and development baseline of XNULINUX. Read [Licensing and provenance](LICENSING.md) before adding material.
+
+## Recovery and actual lab operation
+
+Read [RECOVERY.md](RECOVERY.md) for the public reconstruction baseline, ordered object identities and normalized recipes. [OPERATIONS.md](OPERATIONS.md) covers the full session and ownership lifecycle; [MCP-ENGINEERING.md](MCP-ENGINEERING.md) explains the observed server/client contract and measured refinements. These are shared reference chapters, not new qualification gates.

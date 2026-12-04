@@ -32,6 +32,8 @@ Eligible B and C work has functional priority according to actual dependencies. 
 
 Use exact source pins, relevant original specifications and documented recipes. Prefer the smallest justified change, not the shortest patch that happens to yield a green result. Keep independent tasks in separate worktrees and assign exclusive output locations. Verify resource headroom and process ownership before launching work.
 
-Prefer bounded sessions and coherent tasks over arbitrary quotas. An example from the original workflow is a 180-second new-work cutoff, a 240-second target, a 300-second ceiling, and at most three significant checkpoints per interactive session. These are the original agent-session conventions, not physical hardware limits or a requirement for every contributor's AI product. Longer authorized local work uses a reviewed finite plan, reserved resources, terminal evidence and separate admission.
+Prefer bounded sessions and coherent tasks over arbitrary quotas. An example from the original workflow is a 175-second new-work cutoff, a 235-second target, a 295-second ceiling, and at most three significant checkpoints per interactive session. These are the original agent-session conventions, not physical hardware limits or a requirement for every contributor's AI product. Longer authorized local work uses a reviewed finite plan, reserved resources, terminal evidence and separate admission.
 
 Retain original and failed experiments, reproducible input identities and the exact scope of each result. No speculative rerun merely for bookkeeping. A verified result in one environment is not automatically applicable to another. A tool outage is not a kernel defect.
+
+See [OPERATIONS.md](OPERATIONS.md) for the complete session and resource contract.

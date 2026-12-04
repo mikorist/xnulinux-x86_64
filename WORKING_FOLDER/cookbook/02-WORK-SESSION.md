@@ -29,3 +29,5 @@ Review the actual diff and scoped evidence. Use templates/RESULT.md for the resu
 For a difficult or disputed result, copy prompts/03-REVIEW.md into an independent review session and supply only the necessary approved evidence. The reviewer does not modify the development workspace.
 
 The maintainer evaluates the evidence and admits changes. Do not automatically push or publish. In a new chat, use prompts/04-RESUME.md and the recorded handoff, not an old conversation as authoritative state.
+
+The original session limits, central journal ownership, backup verification and reconciliation are documented in [OPERATIONS.md](../OPERATIONS.md).

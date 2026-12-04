@@ -44,3 +44,5 @@ The original workspace tools support grouped read-only operations. If your provi
 ## Common failures
 
 No tools: check selection, connection state and permissions. Wrong checkout: stop before editing. Stale tool catalog: use the documented refresh workflow and repeat a harmless test. Output too large: use smaller ranges within the permitted capabilities. Permission or scope denial: stop the affected operation; do not switch tools to bypass it. A connector failure is not a kernel failure.
+
+For the actual v2 tool contract, measured transport experiments and bounded-call technique, read [MCP-ENGINEERING.md](../MCP-ENGINEERING.md).
