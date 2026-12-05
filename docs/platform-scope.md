@@ -33,7 +33,7 @@ Sources: [full executable reproduction and machine-layer research](../research/2
 
 <a id="current-research-snapshot-through-dp316-december-4-2026"></a>
 
-## Current research snapshot through DP356 (December 4, 2026)
+## Historical research snapshot through DP356 (December 4, 2026)
 
 - CP602 independently reproduces the same 1,114-input unstripped executable on Intel and Ryzen; six strict Broadwell TCG UP runs pass the owned Darwin PID 1 fixture and Mach/BSD returns.
 - AMD Milan TCG UP canonical backing and natural timer return observed on both hosts (DP353/355); public pointers remain null and ordinary AMD admission stays closed. DP356 records mixed explicit machine-model results.

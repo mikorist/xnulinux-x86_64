@@ -33,7 +33,7 @@ GPU acceleration is deferred until the shared x86_64 runtime reaches the require
 
 The [individual monograph](../research/monograph/README.md) has 47 public historical accounts through CP68; the source journal inventory contains 1,334 records through CP1355. These are separate from technical acceptance and the chronological reports.
 
-The current research snapshot is DP356; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP337 to DP356 chronological research](../research/2026-12/updates-1336-1355/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
+The current research snapshot is open DP361; the last closed regular review is CP497. See the [project state manifest](../PROJECT-STATE.json) and [DP337 to DP356 chronological research](../research/2026-12/updates-1336-1355/README.md). See [project navigation](project-navigation.md) and [chronological outcomes CP613-620](../research/2026-11/checkpoint-613-620.md). See the [qualification matrix](qualification-matrix.md), [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [research journal](../research/README.md). The [Mach-O validator regression](../tests/hosted/monterey/mach-header-validator/README.md) is independently runnable in userspace.
 
 <a id="research-update-dp117-to-dp136"></a>
 

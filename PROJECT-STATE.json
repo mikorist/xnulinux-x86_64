@@ -725,7 +725,19 @@
     "intel_model_pid1": "PASS_SCOPED_TCG_UP_VGA_CPL3",
     "amd_model_pid1": "PASS_SCOPED_TCG_UP_VGA_CPL3",
     "runtime_imports": 47,
-    "report": "research/2026-12/dp361-interim/README.md"
+    "report": "research/2026-12/dp361-interim/README.md",
+    "screenshots": [
+      {
+        "file": "research/2026-12/dp361-interim/intel-pid1.png",
+        "sha256": "880177e1abb136dceab08e4cfe489e4aab2de679370acc9b9c0d6fc75f385f9c",
+        "caption": "Intel Broadwell, diya: owned PID 1 under QEMU TCG"
+      },
+      {
+        "file": "research/2026-12/dp361-interim/amd-pid1.png",
+        "sha256": "b4e4e9f9e67f84c1e66bd2870683a638e384072bdc9282fe80eb14742e57710f",
+        "caption": "AMD EPYC Milan, Ryzen: owned PID 1 under QEMU TCG"
+      }
+    ]
   },
   "desktop_progress": {
     "baseline": "DP361",
