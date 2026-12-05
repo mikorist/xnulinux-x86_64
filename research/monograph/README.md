@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 11-20](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md).
+[DP361 development report, results 21-30](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -176,6 +176,12 @@ DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broad
 ## DP361: memory ownership and the way back
 
 The 308 MiB allocation and cooperative Linux CPU-context tests passed within their diagnostic scopes; the large-CMA long-term pin did not return. Native XNU entry remains unresolved. The dated report preserves the distinction between an inactive table walk and a real address-space transition. [Results 11-20](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md).
+
+This is a reviewed research update, not a newly expanded numbered monograph chapter.
+
+## DP361: the address is not the kernel
+
+The non-CMA diagnostic resolves the scoped pin problem without weakening Linux restrictions. Active RO/NX mappings and offline relocation expose a native address assumption that is not a relocation. The separate XNU address service links into a full candidate and reaches native VM initialization, but PID 1 and hosted entry remain open. The external execmem modpost rejection and IBT compile correction define the next boundary. [Results 21-30](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
 
 This is a reviewed research update, not a newly expanded numbered monograph chapter.
 

@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Investigate pinned Liquorix GUP/CMA long-term pin noncompletion and supported stable ownership alternatives. Continue actual x86 hosted machine-layer entry/return design; no raw privileged state takeover. Qualify Intel and AMD separately.",
+  "next": "Review controlled built-in FKI development, executable-memory ownership and entry/return contract; preserve Linux protections and qualify actual Intel and AMD hosted execution. DP361 unchanged.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -710,7 +710,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361 results 11-20: actual small-allocator VMA/pin lifetime, generation and diagnostic lease tests; 308 MiB CMA layout, inert owned page-table walk, cooperative Linux XMM/YMM/x87 context tests. Large CMA long-term pin timed out at GUP call boundary; native hosted entry remains open.",
+      "latest_scoped_component": "DP361 results 21-30: actual non-CMA memory, independent leases, partial GUP unwind, RO/NX image mapping; offline relocation exposes native address gap; XNU address-service candidate linked and partially native-executed. External execmem module admission fails; IBT object compile passes. Hosted execution open.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -777,9 +777,9 @@
       }
     ],
     "report_date": "2026-12-05",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-05-xnu-fusion-memory-context"
+    "report_id": "2026-12-05-xnu-fusion-address-entry"
   },
   "product": {
     "name": "XNU Fusion",

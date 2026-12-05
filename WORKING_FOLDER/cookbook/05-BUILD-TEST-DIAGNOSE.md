@@ -83,6 +83,10 @@ A timer rejection is not a diagnosis. DP356 retained raw PM/TSC samples and inde
 
 DP361 result 20 combines a previously tested CMA provider and a previously tested small-allocator VMA/pin path. The first run timed out. Add bounded markers before and after allocation, VMA access and the long-term pin call; preserve the original timeout, exact guest identity, exit receipt and instrumented run separately. Check the observed call boundary before attributing the cause. Do not infer clean teardown from a forced stop or remove Linux pin restrictions to make a test pass. [Results 11-20](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md).
 
+### Exercise: an address is not a reservation
+
+Compare the actual Linux-managed mapping with the Mach-O link address; check every page, its permissions and backing identity. Keep offline fixups separate from executable mappings. Inspect the exact instruction bytes for fixed address literals that are not relocation sites. A failed modpost is evidence of an unavailable interface, not permission to bypass it. [Results 21-30](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
