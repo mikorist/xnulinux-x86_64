@@ -93,11 +93,11 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 **25% of the desktop milestone index: 2 of 8 scoped milestones complete.** [How we count progress](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). This is not a completion or time estimate.
 
-DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Full report and both screenshots](research/2026-12/dp361-interim/README.md).
+DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Full report and boot evidence](research/2026-12/dp361-interim/README.md).
 
 ![Intel PID 1](research/2026-12/dp361-interim/intel-pid1.png)
 
-![AMD PID 1](research/2026-12/dp361-interim/amd-pid1.png)
+The console looks the same on both CPU models. [Intel and AMD boot configurations and original captures](research/2026-12/dp361-interim/README.md#one-kernel-two-machines).
 
 ### Earlier research: DP017 to DP356
 

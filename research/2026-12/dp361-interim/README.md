@@ -15,7 +15,7 @@ Both runs have one vCPU and 512 MiB RAM. Both register captures show CPL=3. The 
 
 ![Intel Broadwell PID 1](intel-pid1.png)
 
-![AMD Milan PID 1](amd-pid1.png)
+The two console captures are visually similar and do not identify the CPU vendor. We show one representative original capture above, from the Intel run. The recorded QEMU configurations distinguish the two tests: `-machine pc,accel=tcg -cpu Broadwell-v2` on diya and `-machine pc-i440fx-7.1,accel=tcg -cpu EPYC-Milan-v1` on Ryzen. Both used `-smp 1 -m 512`. The [original AMD capture](amd-pid1.png) remains available for verification. [Screenshot hashes](SHA256SUMS).
 
 Kernel SHA-256 on both hosts: `574ec2e4bd50dff273b408a2646c7efc2b47b813e441eda64a6ac323dc8071de`. Separate ISO identities: Intel `0cea76786800338dbf2509aa44d2b650645ae86e2a7dd8862ea71e038b9d490d`; AMD `69171eb7d3d90457575508a59f4ce0e42dc8d4562100418500bd91b3ad3d5905`. Retained root/modules and installed tools; clean public source reconstruction remains HOLD.
 
