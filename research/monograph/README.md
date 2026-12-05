@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 21-30](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
+[DP361 development report, results 31-40](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -182,6 +182,12 @@ This is a reviewed research update, not a newly expanded numbered monograph chap
 ## DP361: the address is not the kernel
 
 The non-CMA diagnostic resolves the scoped pin problem without weakening Linux restrictions. Active RO/NX mappings and offline relocation expose a native address assumption that is not a relocation. The separate XNU address service links into a full candidate and reaches native VM initialization, but PID 1 and hosted entry remain open. The external execmem modpost rejection and IBT compile correction define the next boundary. [Results 21-30](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
+
+This is a reviewed research update, not a newly expanded numbered monograph chapter.
+
+## DP361: Linux owns the machine
+
+The dedicated Linux image boots to its own PID 1 on both TCG CPU models. The lease, synchronous callback and drain experiments use the original control kernel; the new provider objects compile together but XNU has not entered them. A missing TSC guarantee is now an observed predicate, and a logical nanosecond clock is a separate candidate, not a native TSC substitute. The fixed execmem probe is a compile result. [Results 31-40](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
 
 This is a reviewed research update, not a newly expanded numbered monograph chapter.
 

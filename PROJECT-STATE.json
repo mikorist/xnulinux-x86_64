@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Review controlled built-in FKI development, executable-memory ownership and entry/return contract; preserve Linux protections and qualify actual Intel and AMD hosted execution. DP361 unchanged.",
+  "next": "Review fixed built-in execmem probe and prepare owner-run incremental image diagnostic; retain independent XNU clock-domain work and qualify actual hosted service runtime. DP361 unchanged.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -710,7 +710,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361 results 21-30: actual non-CMA memory, independent leases, partial GUP unwind, RO/NX image mapping; offline relocation exposes native address gap; XNU address-service candidate linked and partially native-executed. External execmem module admission fails; IBT object compile passes. Hosted execution open.",
+      "latest_scoped_component": "DP361 results 31-40: dedicated Linux-only dual TCG PID1; FKI lease, synchronous callback and execution drain diagnostics on Intel and AMD reference guests; strict TSC rejection isolated, logical clock tested separately. Nine-object partial link, fixed execmem probe compile-only. No hosted XNU entry.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -777,9 +777,9 @@
       }
     ],
     "report_date": "2026-12-05",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-05-xnu-fusion-address-entry"
+    "report_id": "2026-12-05-xnu-fusion-linux-owns-machine"
   },
   "product": {
     "name": "XNU Fusion",

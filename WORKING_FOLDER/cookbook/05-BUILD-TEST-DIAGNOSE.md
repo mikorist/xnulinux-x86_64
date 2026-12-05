@@ -87,6 +87,10 @@ DP361 result 20 combines a previously tested CMA provider and a previously teste
 
 Compare the actual Linux-managed mapping with the Mach-O link address; check every page, its permissions and backing identity. Keep offline fixups separate from executable mappings. Inspect the exact instruction bytes for fixed address literals that are not relocation sites. A failed modpost is evidence of an unavailable interface, not permission to bypass it. [Results 21-30](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
 
+### Exercise: one clock domain at a time
+
+Record TSC presence, constant/nonstop flags, calibrated frequency and Linux instability independently. Compare ordered cross-CPU samples from the logical counter without changing CPU flags. Check the XNU consumers before changing units. Keep component compile, partial link, Linux-only boot and foreign execution as separate results. [Results 31-40](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

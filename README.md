@@ -107,7 +107,7 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 ### DP361: The road to a desktop
 
-**Latest development report (December 5, 2026):** [XNU Fusion: the address is not the kernel, results 21-30](research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
+**Latest development report (December 5, 2026):** [XNU Fusion: Linux owns the machine, results 31-40](research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
 
 **25% of the desktop milestone index: 2 of 8 scoped milestones complete.** [How we count progress](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). This is not a completion or time estimate.
 
