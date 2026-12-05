@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 1-10](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-fki-v5.md).
+[DP361 development report, results 11-20](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -172,6 +172,12 @@ This is a reviewed chronological cycle synopsis, not a new individually expanded
 ## Research update: DP097 to DP116
 
 DP097-DP116: standard GNU GRUB reached actual owned signed Darwin PID 1 on Broadwell-v2 TCG UP (DP108); DP115 reproduced PID 1 write completion at 96.717 s and the original CP627 control at 92.08 s using the DP113 diagnostic kernel. Natural LAPIC interrupt returns were observed in the Intel-model path. Two Milan TCG UP boots yielded 42 accepted ACPI PM-reference TSC samples (medians 2,711,984,541 and 2,711,988,601 Hz; 1.497 ppm between boots), with the original AMD rejection and unpublished clock globals retained. InitialTSC is absent; invariant TSC is not advertised. Native BSP entry timestamp and boot-epoch semantics remain separate research issues. No ordinary AMD boot, physical standalone, native hosted, clean-source or distribution qualification. All five P0 HOLDs remain open. [Chronology](../2026-11/updates-1096-1115/README.md).
+
+## DP361: memory ownership and the way back
+
+The 308 MiB allocation and cooperative Linux CPU-context tests passed within their diagnostic scopes; the large-CMA long-term pin did not return. Native XNU entry remains unresolved. The dated report preserves the distinction between an inactive table walk and a real address-space transition. [Results 11-20](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md).
+
+This is a reviewed research update, not a newly expanded numbered monograph chapter.
 
 [Back to research journal](../README.md)
 

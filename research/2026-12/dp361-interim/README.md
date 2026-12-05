@@ -62,3 +62,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 [Previous reviewed chronology](../updates-1336-1355/README.md).
 
 - [December 5, 2026: XNU Fusion and FKI v5, results 1-10](reports/2026-12-05-xnu-fusion-fki-v5.md).
+
+- [December 5, 2026: XNU Fusion memory, ownership and CPU context, results 11-20](reports/2026-12-05-xnu-fusion-memory-context.md).

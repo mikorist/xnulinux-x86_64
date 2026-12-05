@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 1-10](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-fki-v5.md).
+[DP361 development report, results 11-20](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-memory-context.md).
 
 ## Current desktop baseline
 
