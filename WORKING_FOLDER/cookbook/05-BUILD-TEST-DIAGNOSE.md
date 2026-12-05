@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 
+## DP361 interim update (December 5, 2026)
+
+DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../../research/2026-12/dp361-interim/README.md).
+
 # Recipe 05: Build, test and diagnose a kernel change
 
 This recipe is a method for using the actual public build/test recipes, not a substitute for missing toolchain pins or a universal XNU build command.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_checkpoint": 1355,
-  "documentation_through": 1355,
+  "research_checkpoint": 1359,
+  "documentation_through": 1359,
   "last_closed_regular_review": 497,
   "active_review_window": [
     498,
@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Reuse the existing bounded DP151 width-only retry in native Milan PM/TSC calibration without changing acceptance predicates. Preserve rejected samples and test actual retry and negative behavior; distinguish older CPU and clock preview failures. Public CPU/VMM lifecycle remains open.",
+  "next": "Incremental original Mach userspace execution on unchanged DP361, then synchronization, runtime and desktop.",
   "references": {
-    "current_report": "research/2026-12/updates-1336-1355/README.md",
+    "current_report": "research/2026-12/dp361-interim/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -685,7 +685,7 @@
     }
   },
   "development_tracks": {
-    "as_of_checkpoint": 1355,
+    "as_of_checkpoint": 1359,
     "historical_reproduction": {
       "regenerated": 1099,
       "independent_source_stage": 1095,
@@ -705,7 +705,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP337-DP356: actual Intel FPU refresh and immutable AMD FPU generations established scoped ownership behavior. DP343 separates vendor microcode routing. DP349 removes fixed ACPI fixture addresses; DP350 adds a scoped native RDSEED fallback and DP351 observes timer return across explicit Ryzen i440fx 10.x models, with absent RDSEED failing closed. DP353 constructs canonical CPU/VMM backing before interrupts; DP354 retains Intel and AMD controls and DP355 independently observes canonical construction and timer return on Ryzen. Public pointers stay null and original AMD admission remains closed. DP356 screens 86 installed explicit host/model combinations: 78 complete at least once across 95 attempts, with ten width-only TSC rejections isolated. Older CPU and clock preview failures remain separate. DP311 remains the active scoped candidate; DP353 is an experimental reference, not a promoted kernel. No physical, SMP, hosted, public AMD refresh or applied mitigation qualification; all five P0 HOLDs remain open."
+      "latest_standalone_scoped_component": "DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification."
     },
     "hosted_monterey": {
       "status": "HOLD",
@@ -714,5 +714,17 @@
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Reference only"
     }
+  },
+  "interim_research": {
+    "public_id": "DP361",
+    "status": "OPEN_SCOPED_OBSERVATION",
+    "last_closed_checkpoint": 1359,
+    "last_reviewed_chronological_boundary": 1355,
+    "kernel_sha256": "574ec2e4bd50dff273b408a2646c7efc2b47b813e441eda64a6ac323dc8071de",
+    "link_inputs": 1114,
+    "intel_model_pid1": "PASS_SCOPED_TCG_UP_VGA_CPL3",
+    "amd_model_pid1": "PASS_SCOPED_TCG_UP_VGA_CPL3",
+    "runtime_imports": 47,
+    "report": "research/2026-12/dp361-interim/README.md"
   }
 }
