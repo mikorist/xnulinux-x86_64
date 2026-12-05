@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Integrate reviewed common service lifetime and producer ownership; retain strict clock and foreign entry holds, separate GPU memory protocol and independent qualification. DP361 unchanged.",
+  "next": "Establish legitimate separate Mach-O text ownership, actual ORC/mitigation and executable-memory contract; preserve strict clock admission, independent physical qualification and all HOLDs. DP361 unchanged.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-code-and-ownership.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -710,7 +710,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361 results 41-50: owner-built dedicated Linux FKI image passes opt-in one-page permissions and Linux PID1 on Intel/AMD TCG. Three Mach-O helpers match ELF/ORC offline; channel, hostcall, CSD, worker and net/idle staged diagnostics pass reference guests. Strict clock and real XNU entry remain HOLD.",
+      "latest_scoped_component": "DP361 results 51-60: original Monterey Mach-O-derived native ELF carrier executes through private FKI M1 diagnostic on dedicated Linux image 4, dual TCG; reference carrier actual NMI/ORC. Separate Mach-O M1 ranges map as kernel data, no entry. Production FKI clock admission remains closed.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -777,9 +777,9 @@
       }
     ],
     "report_date": "2026-12-05",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-code-and-ownership.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-05-xnu-fusion-stop-before-free"
+    "report_id": "2026-12-05-xnu-fusion-code-and-ownership"
   },
   "product": {
     "name": "XNU Fusion",

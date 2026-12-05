@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 41-50](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md).
+[DP361 development report, results 51-60](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-code-and-ownership.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -194,6 +194,12 @@ This is a reviewed research update, not a newly expanded numbered monograph chap
 ## DP361: Stop before you free
 
 The dedicated Linux image now tests one private executable allocation without calling it. Offline Mach-O and ELF text agree for three functions; runtime unwind ownership is still missing. On the control kernel, service cancellation, actual execution drain, file references and asynchronous callbacks establish small pieces of the shutdown contract. The network test also found that an unrelated IPv6 frame can confuse absolute packet counts. [Results 41-50](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md).
+
+This is a reviewed research update, not a new numbered chapter.
+
+## DP361: Code and ownership
+
+A useful distinction emerged once the first original Monterey routines ran through the Linux adapter. The ELF carrier has a real Linux text owner. A separate Mach-O allocation does not acquire that owner by containing identical bytes. A real NMI inside the carrier tested the native unwind path. Later, the dedicated Linux image admitted a private M1 call while refusing production FKI clock admission; the separate Mach-O test mapped bytes but executed none of them. [Results 51-60](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-code-and-ownership.md).
 
 This is a reviewed research update, not a new numbered chapter.
 
