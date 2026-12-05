@@ -37,7 +37,7 @@ Performance is a design requirement: minimize avoidable boot work, start indepen
 
 The Linux kernel for the dedicated package will be selected for this workload, not by distribution preference. Compare maintained candidates on the same Intel and AMD hardware with the same FKI and Darwin workload. Evaluate driver and firmware coverage, FKI API compatibility, memory reservation, scheduler and preemption behavior, interrupt latency, power management, security maintenance and boot-to-desktop time. Keep the current development kernel targets until evidence justifies a change. A tuned production configuration is a future measured result, not a version choice made today.
 
-Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified.
+The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified.
 
 ![Development sequence](docs/assets/parallel-boot.svg)
 
@@ -87,7 +87,7 @@ The machine gets the last word. A successful compile is not a boot. A boot is no
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
-**B: Functional Monterey.** DP361 is our kernel baseline; its direct GRUB boot is a VM diagnostic for the hosted product. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification.
+**B: Functional Monterey.** DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification.
 
 **C: Linux-hosted Monterey.** Primary architecture objective: bounded hosted kernel execution and dependable lifecycle/recovery, then a controlled project-owned Darwin program in that hosted context. DP027-DP056 establish isolated Linux guest FKI resource lifetime, private IPC/thread/stack ownership, fixed Mach-O entry with actual snapshots and bounded typed elapsed callbacks, including Broadwell and Milan guest controls. Native Darwin startup and native syscall dispatch remain HOLD. No execution architecture has been selected; A need not finish before eligible B/C work.
 
@@ -105,7 +105,7 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 **25% of the desktop milestone index: 2 of 8 scoped milestones complete.** [How we count progress](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). This is not a completion or time estimate.
 
-DP361 is our kernel baseline; its direct GRUB boot is a VM diagnostic for the hosted product. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Full report and boot evidence](research/2026-12/dp361-interim/README.md).
+DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Full report and boot evidence](research/2026-12/dp361-interim/README.md).
 
 ![Intel PID 1](research/2026-12/dp361-interim/intel-pid1.png)
 
@@ -210,7 +210,7 @@ The goal is a shared Intel/AMD platform with Linux-hosted XNU and version-matche
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 
-Linux retains hardware ownership in the product. One shared XNU core per version, independent Intel and AMD qualification, and a standard GRUB dual-kernel package after the hosted work. Direct GRUB/XNU remains a VM diagnostic. [Design principles](docs/project-philosophy.md).
+Linux retains hardware ownership in the product. One shared XNU core per version, independent Intel and AMD qualification, and a standard GRUB dual-kernel package after the hosted work. XNU-only QEMU tests remain diagnostic evidence. [Design principles](docs/project-philosophy.md).
 
 Getting a test program to PID 1 is a milestone, not the definition of a working kernel. We study the actual processor documentation, preserve hardware protections, and test Intel and AMD independently. The goal is a kernel someone can eventually trust on a real PC, not a screenshot that makes a good headline. [Why we do the work this way](docs/project-philosophy.md#a-boot-marker-is-not-a-kernel-port).
 
@@ -328,7 +328,7 @@ Monterey is the active baseline; Tahoe preparation is gated, and Golden Gate is 
 
 - [x] Standalone Intel-model XNU build and owned test-program completion, including ordinary boot without debugger.
 - [x] First declarative Monterey target descriptor, offline identity validation.
-- [ ] Complete AMD-model standalone admission and userspace qualification.
+- [ ] Maintain eligible Intel/AMD QEMU diagnostic regressions without making a separate physical XNU product.
 - [ ] Clean-source regeneration and versioned build orchestration.
 - [ ] Tahoe preparation, then implementation after the approved Monterey hosted gate.
 - [x] Bounded physical execution of selected XNU source components and FKI services.
@@ -338,7 +338,7 @@ Monterey is the active baseline; Tahoe preparation is gated, and Golden Gate is 
 - [ ] Native hosted task, scheduler, Mach IPC, BSD and userspace startup.
 - [ ] Open headless Darwin runtime and compatible application execution.
 - [ ] Optional graphical desktop and seamless application-window integration.
-- [ ] Reproducible source release, installation and hardware compatibility documentation.
+- [ ] Dedicated GNU GRUB package with Linux, FKI and XNU after both hosted targets work; reproducible release and hardware compatibility documentation.
 - [ ] Active XNU 12377 / Tahoe preparation and gated implementation.
 - [ ] Golden Gate 27 research: source availability, x86_64 kernel and userspace feasibility.
 - [ ] Continue parallel AMD-model regressions and qualify native AMD execution on Linux PCs.

@@ -1,10 +1,10 @@
 # Frequently asked questions
 
-> **Current product direction (December 5, 2026):** Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
+> **Current product direction (December 5, 2026):** The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
 
 ## DP361 interim update (December 5, 2026)
 
-DP361 is our kernel baseline; its direct GRUB boot is a VM diagnostic for the hosted product. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../research/2026-12/dp361-interim/README.md).
+DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../research/2026-12/dp361-interim/README.md).
 
 New to XNU? Start with the [guide for macOS, Hackintosh and Linux users](getting-started.md). No kernel-development vocabulary test is required.
 
@@ -48,7 +48,7 @@ Yes. The [AI kernel engineering cookbook](../WORKING_FOLDER/README.md) includes 
 
 ## Is this a Hackintosh?
 
-No. The goal is to adapt XNU to standard PC hardware through Linux, rather than make a PC pretend to be a Mac. The primary product design hosts XNU within Linux rather than replacing Linux with a conventional macOS installation. Direct XNU boot in QEMU through standard GNU GRUB is a separate active research path; neither physical standalone boot nor the complete hosted environment is qualified. See [project philosophy](project-philosophy.md).
+No. The goal is to adapt XNU to standard PC hardware through Linux, rather than make a PC pretend to be a Mac. The primary product design hosts XNU within Linux rather than replacing Linux with a conventional macOS installation. The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified. See [project philosophy](project-philosophy.md).
 
 ## Is this still just an x86_64 port?
 
@@ -68,7 +68,7 @@ No. XNU is Apple's kernel; Linux is the intended host. Darwin is not all of macO
 
 ## Does it need QEMU?
 
-QEMU is used for standalone development and regression tests. The intended hosted product does not require a conventional macOS virtual machine. That final execution model must still be demonstrated independently.
+QEMU is used for isolated XNU diagnostics and regression tests. The intended hosted product does not require a conventional macOS virtual machine. That final execution model must still be demonstrated independently.
 
 ## Can I run macOS applications today?
 

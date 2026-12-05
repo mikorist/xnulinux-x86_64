@@ -9,7 +9,7 @@ Standalone tests isolate XNU initialization and provider compatibility. They do 
 
 ## Decision
 
-Keep standalone reference tests and hosted FKI tests distinct. QEMU remains an isolated test environment, not a mandatory production dependency. Pursue hosted integration in parallel rather than waiting for a complete standalone desktop.
+Keep standalone reference tests and hosted FKI tests distinct. QEMU remains an isolated test environment, not a mandatory production dependency. Hosted integration is the product priority; retain isolated XNU tests for diagnostics and regressions. The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified.
 
 ## Consequences
 

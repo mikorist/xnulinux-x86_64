@@ -10,11 +10,11 @@ Use a common versioned FKI interface and Linux backend where applicable. Keep ta
 
 ## Engineering doctrine
 
-One kernel. Four execution modes. No custom bootloader required. This is the architectural objective, not a qualification claim.
+One shared XNU core. Two cooperating kernels, Linux and XNU. Independent Intel and AMD hosted qualification. No custom bootloader required. The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified.
 
-Preserve original XNU semantics and interfaces wherever possible. Use standard hardware discovery, measured platform parameters and documented interfaces. Do not fabricate identity, frequency or firmware inputs to satisfy assumptions. Do not make XNULINUX-specific bootloader extensions mandatory. Standard GNU GRUB standalone physical research and Linux/FKI hosted work are parallel priorities; preserve Linux ownership in hosted mode. A common compiled core payload is desirable, not a byte-identical-image gate. Qualify all four Intel/AMD standalone/hosted modes separately.
+Preserve original XNU semantics and interfaces wherever possible. Use standard hardware discovery, measured platform parameters and documented interfaces. Do not fabricate identity, frequency or firmware inputs to satisfy assumptions. Do not make XNULINUX-specific bootloader extensions mandatory. The Linux/FKI hosted product is the priority; retain XNU-only VM diagnostics, and preserve Linux ownership. A common compiled core payload is desirable, not a byte-identical-image gate. Qualify Intel and AMD hosted independently; do not promote VM-only results to physical qualification.
 
-Prefer a coherent distribution with necessary qualified runtime components rather than four divergent products. No arbitrary product-size quota. Measure performance and footprint rather than promising them. Driver work prioritizes a functional reference desktop and existing legally and technically suitable mechanisms; universal driver compatibility is future research.
+Prefer a coherent distribution with necessary qualified runtime components rather than divergent products. No arbitrary product-size quota. Measure performance and footprint rather than promising them. Driver work prioritizes a functional reference desktop and existing legally and technically suitable mechanisms; universal driver compatibility is future research.
 
 Documentation is a reconstruction recipe, not simply a narrative. Preserve provenance and applicable free-software licensing, original notices, exact build inputs, negative controls and scoped results. See EVIDENCE.md and PUBLICATION.md.
 
@@ -22,11 +22,11 @@ Documentation is a reconstruction recipe, not simply a narrative. Preserve prove
 
 A: historical reproduction and clean-source construction of the kernel.
 
-B: functional Monterey on Intel and AMD, including actual clock and timer behavior and ordinary admission.
+B: functional Monterey VM diagnostics on Intel and AMD, including actual clock and timer behavior and ordinary admission; not a separate physical product.
 
 C: Linux-hosted Monterey and FKI integration.
 
-Eligible B and C work has functional priority according to actual dependencies. Neither waits for the other or for historical byte identity to be complete. Eligible A, licensing, source remediation and independent review remain active. Do not reinterpret historical object reproduction percentages as product completion.
+C is the product priority. Eligible B diagnostics and independent provider work proceed according to actual dependencies without waiting for historical byte identity. Eligible A, licensing, source remediation and independent review remain active. Do not reinterpret historical object reproduction percentages as product completion.
 
 ## Working rules
 

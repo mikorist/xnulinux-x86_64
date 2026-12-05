@@ -1,5 +1,7 @@
 # Research update: DP097 to DP116
 
+> **Scope update (December 5, 2026):** The objectives below describe the plan at the time of this report. The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified.
+
 November 30 to December 1, 2026. CP1096-1115 chronological evidence snapshot.
 
 **Research, not a release.** All standalone runtime results in this cycle concern isolated x86_64 TCG guests. The Intel owned signed fixture is not Apple launchd. AMD measurement does not establish ordinary boot, invariant TSC or physical hardware qualification. Hosted Linux retains hardware ownership.

@@ -2,7 +2,7 @@
 
 ## Current desktop baseline
 
-DP361 is the baseline for the first standalone desktop. Two of eight scoped functional milestones are complete (25%): the integrated dual-host build and Intel/AMD QEMU PID 1. The next milestone is actual original Mach userspace and IPC execution on the unchanged kernel. This index does not measure time, effort, release readiness or complete OS functionality. Hosted and physical qualification remain separate. [Current evidence and reporting method](../../research/2026-12/dp361-interim/README.md).
+DP361 is the baseline for the hosted desktop. Two of eight scoped functional milestones are complete (25%): the integrated dual-host build and Intel/AMD QEMU PID 1. Current integration targets native hosted XNU entry and FKI memory/CPU ownership; independent userspace diagnostics retain their own scope. This index does not measure time, effort, release readiness or complete OS functionality. Hosted and physical qualification remain separate. [Current evidence and reporting method](../../research/2026-12/dp361-interim/README.md).
 
 The research journal is a chronological record, not the entire public repository. Keep canonical reports linked to their source checkpoints and actual evidence.
 

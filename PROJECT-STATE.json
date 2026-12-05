@@ -533,7 +533,7 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Native hosted XNU entry and FKI memory/CPU integration following AFK-surf; complete Intel and AMD hosted first, then the dedicated dual-kernel GRUB package. Direct GRUB/XNU remains VM diagnostics only.",
+  "next": "Native hosted XNU entry and FKI memory/CPU integration following AFK-surf; complete Intel and AMD hosted first, then the dedicated dual-kernel GRUB package. XNU-only QEMU tests remain diagnostic evidence.",
   "references": {
     "current_report": "research/2026-12/dp361-interim/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
@@ -705,7 +705,7 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification."
+      "latest_standalone_scoped_component": "DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification."
     },
     "hosted_monterey": {
       "status": "HOLD",
@@ -772,7 +772,7 @@
         "status": "PENDING"
       },
       {
-        "name": "Functional standalone PC desktop",
+        "name": "Functional Linux-hosted PC desktop",
         "status": "PENDING"
       }
     ],

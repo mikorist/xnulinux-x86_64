@@ -5,7 +5,7 @@ Thank you for contributing to XNU for the PC, the x86_64 project derived from [x
 This is experimental kernel research. Contributions are welcome in the form of source changes, reproducible tests, technical documentation, dependency audits and reports of failed approaches. A build that fails for a well-understood reason can be a valuable contribution.
 
 > [!IMPORTANT]
-> Standalone XNU experiments and Linux-hosted XNU are separate qualification paths. State which path you tested. Do not load unqualified experimental kernel modules on a production host.
+> XNU-only VM diagnostics and Linux-hosted XNU are distinct evidence classes, not separate product paths. State which path you tested. Do not load unqualified experimental kernel modules on a production host.
 
 ## Start here
 

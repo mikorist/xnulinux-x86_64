@@ -2,7 +2,7 @@
 
 ## DP361 interim update (December 5, 2026)
 
-DP361 is our kernel baseline; its direct GRUB boot is a VM diagnostic for the hosted product. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../research/2026-12/dp361-interim/README.md).
+DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../research/2026-12/dp361-interim/README.md).
 
 ## Product plan: hosted first, dedicated GRUB boot next
 
@@ -16,7 +16,7 @@ Performance is a design requirement: minimize avoidable boot work, start indepen
 
 The Linux kernel for the dedicated package will be selected for this workload, not by distribution preference. Compare maintained candidates on the same Intel and AMD hardware with the same FKI and Darwin workload. Evaluate driver and firmware coverage, FKI API compatibility, memory reservation, scheduler and preemption behavior, interrupt latency, power management, security maintenance and boot-to-desktop time. Keep the current development kernel targets until evidence justifies a change. A tuned production configuration is a future measured result, not a version choice made today.
 
-Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified.
+The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified.
 
 The sequence below reflects project priorities rather than release dates. Start with the [DP361 desktop roadmap](../research/2026-12/dp361-interim/README.md) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
 
@@ -98,7 +98,7 @@ The intended product runs on the same physical Intel or AMD CPU as its Linux hos
 
 | Stage | Acceptance criterion |
 | --- | --- |
-| Standalone reference | Root mount, file lookup/read, user-mode execution and traps |
+| XNU-only VM regression (diagnostic, not a product gate) | Root mount, file lookup/read, user-mode execution and traps |
 | Shared Intel/AMD hosted integration | Verified FKI and world switch; memory, interrupts, SMP and lifecycle tests |
 | Hosted Darwin | Root filesystem, userspace and executable programs on the hosted path |
 | Headless | Repeatable CLI and service execution |
@@ -117,7 +117,7 @@ Through checkpoint 377, private typed task/thread resources and IPC metadata lif
 
 Through checkpoint 397, source provenance and reference reconstruction have advanced, with both canonical and minimal private runtime replays passing. Native IPC startup dependencies remain the next integration gate. See the [provenance and reproduction report](../research/2026-11/hosted/hosted-provenance-reproduction.md).
 
-Hosted integration may proceed in parallel with standalone reference tests. GPU acceleration is not a prerequisite for the first kernel, headless runtime or basic desktop. Independent post-kernel source and host-only tests may proceed without changing the Monterey/Tahoe implementation gates. See the [approved platform reuse and adaptation backlog](post-kernel-platform.md).
+Hosted integration is the active product priority. Eligible VM reference tests isolate regressions; they are not a prerequisite for a separate desktop product. GPU acceleration is not a prerequisite for the first kernel, headless runtime or basic desktop. Independent post-kernel source and host-only tests may proceed without changing the Monterey/Tahoe implementation gates. See the [approved platform reuse and adaptation backlog](post-kernel-platform.md).
 
 
 ## Subsequent x86_64 source target
@@ -140,9 +140,9 @@ CP477 extends early AMD discovery with independently tested clock, performance, 
 
 CP460 closes the native SRSO gate for the tested Ryzen Linux KVM component configuration. Guest TSA and CPU feature dependency are separate open items, as is Hyper-V SRSO exposure. Continue AMD machine-layer development; see [native AMD KVM qualification](../research/2026-11/hosted/native-amd-kvm.md).
 
-## Parallel boot research
+## Why the QEMU diagnostic path is retained
 
-Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified. See the [current product plan](#product-plan-hosted-first-dedicated-grub-boot-next).
+The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified. See the [current product plan](#product-plan-hosted-first-dedicated-grub-boot-next).
 
 ## Historical context for the current boundary
 

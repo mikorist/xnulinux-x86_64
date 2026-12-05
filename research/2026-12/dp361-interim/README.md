@@ -2,7 +2,7 @@
 
 December 5, 2026. Interim report following DP356 (CP1355), covering CP1356-1359 and open DP361. No new release or technical review closure.
 
-DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification.
+DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification.
 
 ## One kernel, two machines
 
@@ -49,11 +49,11 @@ Primary receipt SHA-256 values from the journal:
 | LibSystem and dyld | In Progress |
 | Original launchd | Pending |
 | Darwin applications | Pending |
-| Functional standalone PC desktop | Pending |
+| Functional Linux-hosted PC desktop | Pending |
 
 ## From here to the desktop
 
-First run small original Mach trap, commpage and absolute-time components in separate test executables on the unchanged kernel. Then actual synchronization and IPC, a version-matched LibSystem and dyld, original launchd, applications, display and input. Report each meaningful result with the exact kernel identity, executable/test scope, host and result, evidence and remaining blockers. Dates distinguish progress reports within DP361; a new kernel number is not required. All existing HOLDs remain, including ordinary AMD admission, SMP, physical/hosted qualification and source/license clearance. No installable release.
+The current product priority is native hosted XNU entry and FKI memory/CPU integration on Intel and AMD, following AFK-surf. Preserve the existing VM-only test path to exercise original Mach traps, commpage, time, synchronization and IPC independently where eligible. Integrate version-matched LibSystem and dyld, original launchd, applications, display and input in the hosted environment. Only after both hosted targets work will the dedicated GNU GRUB package start Linux and XNU through FKI. Linux retains the drivers and hardware; this minimizes unnecessary kernel changes and keeps component license boundaries explicit. Report each meaningful result with the exact kernel identity, executable/test scope, host and result, evidence and remaining blockers. Dates distinguish progress reports within DP361; a new kernel number is not required. All existing HOLDs remain, including ordinary AMD admission, SMP, physical/hosted qualification and source/license clearance. No installable release.
 
 ## Dated reports within DP361
 

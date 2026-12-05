@@ -1,6 +1,6 @@
 # Welcome to XNULINUX
 
-> **Current product direction (December 5, 2026):** Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
+> **Current product direction (December 5, 2026):** The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 

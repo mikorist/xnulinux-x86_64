@@ -1,5 +1,7 @@
 # Research update: DP077 to DP096
 
+> **Scope update (December 5, 2026):** The objectives below describe the plan at the time of this report. The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified.
+
 November 30, 2026. CP1076-1095, chronological evidence snapshot.
 
 **Research, not a release.** This documentation cycle covers independent Monterey SDK provider builds and direct GRUB standalone diagnostic research. No physical boot, complete AMD boot, production hosted XNU, full Darwin runtime or distribution qualification is claimed. CP627 remains the distinct historical owned PID 1 control.

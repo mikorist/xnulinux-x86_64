@@ -16,7 +16,7 @@
 
 The handbook proposes operational conventions for maintainer review. It does not enable GitHub settings, create releases or alter existing branch protection.
 
-See [distribution plan](distribution-plan.md) for staged tree migration, research binary packages, standalone and hosted release gates, and visual evidence.
+See [distribution plan](distribution-plan.md) for staged tree migration, research binary packages, VM research-kit and hosted product release gates, and visual evidence.
 
 ---
 
