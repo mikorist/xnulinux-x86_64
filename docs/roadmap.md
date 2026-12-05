@@ -2,7 +2,21 @@
 
 ## DP361 interim update (December 5, 2026)
 
-DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../research/2026-12/dp361-interim/README.md).
+DP361 is our kernel baseline; its direct GRUB boot is a VM diagnostic for the hosted product. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../research/2026-12/dp361-interim/README.md).
+
+## Product plan: hosted first, dedicated GRUB boot next
+
+1. AFK-surf on Intel x86_64: functional hosted XNU, a version-matched Darwin userspace and a complete compatible desktop.
+2. The same architecture on AMD x86_64: a shared XNU core and FKI, with processor-specific adapters only where necessary. AMD work can proceed in parallel.
+3. A dedicated GNU GRUB boot package with both kernels: once the hosted infrastructure works on Intel and AMD, package Linux, FKI and XNU as one independently installable system.
+
+The third phase uses the results of the first two. It is not a new port, a new desktop or another product. Standard GNU GRUB starts Linux; Linux initializes and owns the hardware and drivers, then FKI starts the separate XNU payload when its dependencies are ready. The user enters Darwin. A minimal Linux initramfs and necessary host services are sufficient in principle; the actual requirements must be established by testing. No custom bootloader or mandatory conventional VM is intended.
+
+Performance is a design requirement: minimize avoidable boot work, start independent services concurrently where safe, and measure time from GRUB to a usable Darwin desktop on physical Intel and AMD machines. Measure FKI overhead, scheduling and interrupt latency and jitter, storage, networking, graphics, memory footprint and stability. Reuse Linux drivers and avoid unnecessary copies and context switches. Optimize from measurements without weakening isolation, recovery, driver correctness or security. No native boot time, speedup or performance parity is claimed yet.
+
+The Linux kernel for the dedicated package will be selected for this workload, not by distribution preference. Compare maintained candidates on the same Intel and AMD hardware with the same FKI and Darwin workload. Evaluate driver and firmware coverage, FKI API compatibility, memory reservation, scheduler and preemption behavior, interrupt latency, power management, security maintenance and boot-to-desktop time. Keep the current development kernel targets until evidence justifies a change. A tuned production configuration is a future measured result, not a version choice made today.
+
+Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified.
 
 The sequence below reflects project priorities rather than release dates. Start with the [DP361 desktop roadmap](../research/2026-12/dp361-interim/README.md) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
 
@@ -25,7 +39,7 @@ The sequence below reflects project priorities rather than release dates. Start 
 
 Reuse the existing bounded DP151 width-only retry in native Milan PM/TSC calibration without changing acceptance predicates. Preserve rejected samples and test actual retry and negative behavior; distinguish older CPU and clock preview failures. Public CPU/VMM lifecycle remains open.
 
-The shared kernel core and four execution-mode objective do not imply four qualified products.
+The earlier four-cell test matrix is historical qualification evidence, not four planned products.
 
 **Parallel priorities:** prioritize qualified hosted and AMD functional prerequisites, preserve CP627 Intel-model ordinary boot, continue independently eligible source regeneration; continue active Tahoe preparation; complete Stage A package review and common pinned native build; review outstanding technical windows in order. The approved post-kernel plan adds independent source/host-only preparation, not a requirement to finish graphics before kernel qualification.
 
@@ -128,16 +142,7 @@ CP460 closes the native SRSO gate for the tested Ryzen Linux KVM component confi
 
 ## Parallel boot research
 
-The project actively pursues two separate boot paths alongside existing Intel/AMD development and source reproduction. Linux-hosted FKI remains the primary product architecture. Direct standalone XNU boot is a parallel engineering priority, not a prerequisite for hosted work or a replacement for it.
-
-![Parallel boot paths](assets/parallel-boot.svg)
-
-| Path | Next research objective |
-| --- | --- |
-| Linux-hosted | GRUB selects Linux on physical Intel or AMD hardware, then the qualified FKI/XNU runtime; investigate Desktop, Headless and Diagnostic profiles |
-| Standalone | Review GNU GRUB XNU loader compatibility with the Monterey candidate, validate a project-owned diagnostic fixture in isolation, then independently qualify physical Intel and AMD boot |
-
-Prepare a reproducible, legally eligible removable-media live diagnostic candidate as early as readiness permits. Record firmware mode, hardware, source pins, artifact hashes, recovery procedure and actual results. Physical testing requires a reviewed, reversible procedure; preserve installed systems. No mandatory OpenCore, proprietary bootloader or conventional VM is the target, not an established capability. Physical standalone GRUB boot, full hosted boot and distribution clearance remain unqualified. See [architecture](architecture.md#boot-paths).
+Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified. See the [current product plan](#product-plan-hosted-first-dedicated-grub-boot-next).
 
 ## Historical context for the current boundary
 

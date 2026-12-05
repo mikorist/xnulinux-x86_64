@@ -533,7 +533,7 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Incremental original Mach userspace execution on unchanged DP361, then synchronization, runtime and desktop.",
+  "next": "Native hosted XNU entry and FKI memory/CPU integration following AFK-surf; complete Intel and AMD hosted first, then the dedicated dual-kernel GRUB package. Direct GRUB/XNU remains VM diagnostics only.",
   "references": {
     "current_report": "research/2026-12/dp361-interim/README.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",

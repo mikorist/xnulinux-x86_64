@@ -1,5 +1,7 @@
 # Testing and evidence
 
+> **Current product direction (December 5, 2026):** Direct GRUB-to-XNU boot remains a QEMU/VM diagnostic and regression path, not a separate physical product or part of the product architecture diagram. Existing evidence, kernel adaptations and independently scoped tests are retained. The dual-kernel boot package is technically Linux-hosted even though it starts at GRUB. Full hosted execution, desktop and distribution remain unqualified. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
+
 The platform is developed through independent build reproduction, cross-vendor CPU-model probes, negative controls, and separately qualified native hardware execution. A working kernel on one model is insufficient to establish PC-platform compatibility. See [platform scope and evidence](platform-scope.md).
 
 ## Evidence classes
