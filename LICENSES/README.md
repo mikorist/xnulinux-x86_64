@@ -23,6 +23,7 @@ Maintain the GPL Linux-side and APSL XNU-side licensing and provenance boundarie
 ## License texts and further reading
 
 - [GPL-2.0-only](GPL-2.0-only.txt)
+- [Linux-syscall-note](Linux-syscall-note.txt) (only where the upstream file explicitly carries the exception)
 - [GPL-2.0-or-later](GPL-2.0-or-later.txt)
 - [APSL-2.0](APSL-2.0.txt)
 - [BSD-2-Clause-Patent](BSD-2-Clause-Patent.txt)

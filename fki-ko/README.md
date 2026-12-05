@@ -1,0 +1,11 @@
+# FKI: upstream v5 source reference and x86_64 integration
+
+The FKI source tree and both active FKI headers are synchronized with [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux/tree/c7ae8f629b716f77177ab46d6576bf422a993640/fki-ko), exact commit `c7ae8f629b716f77177ab46d6576bf422a993640`. The upstream source and its test sources retain their original file licenses and content. See GPL-2.0-only and Linux-syscall-note in `LICENSES/`.
+
+This is the current upstream module implementation, not a qualified x86_64 module. Its ARM64 backend and tests are retained as references, not a prescription to use private Linux symbol lookups or executable writable mappings on x86_64. The previous v0 module and Linux header are retained in `legacy-v0/`, with their original content. Historical x86 diagnostic providers and their ABI remain separate. The hosted XNU consumer ABI and native CPU/memory integration are not upgraded by changing this header.
+
+## Intended production integration
+
+Develop and qualify FKI v5 and XNU on Intel and AMD Linux hosts first. Preserve the module workflow for development. For the dedicated GRUB product, integrate the qualified GPL FKI provider directly into the selected Linux kernel (`CONFIG_FKI=y`, proposed in-tree integration), with early owned-memory reservation and launch only after dependencies are ready. Linux owns hardware, drivers, scheduler and protected host resources. XNU remains a separately loaded APSL payload through a reviewed semantic interface, not statically linked into Linux. Preserve license and security boundaries; distribution rights require separate review.
+
+Upstream `linux/drivers/fki/` is still an ARM64 v0 subset, not the v5 built-in implementation. Its exact source is retained under `reference-in-tree-v0/` for research; it is not an active x86 build target. A real v5 built-in port requires native x86 context/entry, clock, memory, lifecycle, Kconfig/Kbuild and regression qualification. No built-in image or working native XNU entry is claimed. Compare module and built-in boot/runtime performance on physical Intel and AMD before selecting the production Linux kernel. No automatic upstream merge: review applicable bug fixes against the pinned sources and maintain the x86 adapters separately.
