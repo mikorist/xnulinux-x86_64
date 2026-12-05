@@ -1,11 +1,5 @@
 # XNULINUX x86_64
 
-## XNU Fusion (December 5, 2026)
-
-XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
-
-[DP361 development report, results 21-30](research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
-
 <p align="center">
   <img src="docs/assets/xnulinux-logo.svg" alt="XNULINUX mascot" width="160">
 </p>
@@ -32,6 +26,10 @@ If you want the story behind the engineering decisions, start with the [research
 > **Research project, not an installable release.** Ordinary standalone execution of an owned Darwin PID 1 test program has been demonstrated under Intel-model emulation on both development hosts. Complete AMD boot, physical Linux-hosted XNU, Apple launchd and macOS application execution are not yet qualified.
 
 ## XNU Fusion: hosted first, dedicated GRUB boot next
+
+**XNU Fusion. Two kernels. One system.**
+
+XNU Fusion is the planned integrated product of XNULINUX. The reviewed FKI v5 provider is intended for built-in production integration after qualification; XNU remains a separate payload. No installable release or complete hosted desktop is qualified.
 
 1. AFK-surf on Intel x86_64: functional hosted XNU, a version-matched Darwin userspace and a complete compatible desktop.
 2. The same architecture on AMD x86_64: a shared XNU core and FKI, with processor-specific adapters only where necessary. AMD work can proceed in parallel.
@@ -108,6 +106,8 @@ The public FKI source reference is synchronized with AFK-surf v5; it is not a qu
 See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roadmap.md) and [research chronology](research/README.md). The current public research snapshot is distinct from the last closed regular integration review (CP497).
 
 ### DP361: The road to a desktop
+
+**Latest development report (December 5, 2026):** [XNU Fusion: the address is not the kernel, results 21-30](research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-address-entry.md).
 
 **25% of the desktop milestone index: 2 of 8 scoped milestones complete.** [How we count progress](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). This is not a completion or time estimate.
 
