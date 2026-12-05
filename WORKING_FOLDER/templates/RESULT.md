@@ -12,6 +12,7 @@ Commands and exit status:
 Observed results:
 Positive and negative controls:
 Evidence paths and SHA-256 identities:
+Temporary diagnostics (exact paths, introducing result, purpose, hooks, source identity, default/build inclusion, dependencies, removal condition and reviewed reversal):
 Status and scope:
 What remains unverified:
 Next eligible action:

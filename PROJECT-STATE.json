@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Review fixed built-in execmem probe and prepare owner-run incremental image diagnostic; retain independent XNU clock-domain work and qualify actual hosted service runtime. DP361 unchanged.",
+  "next": "Integrate reviewed common service lifetime and producer ownership; retain strict clock and foreign entry holds, separate GPU memory protocol and independent qualification. DP361 unchanged.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -710,7 +710,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361 results 31-40: dedicated Linux-only dual TCG PID1; FKI lease, synchronous callback and execution drain diagnostics on Intel and AMD reference guests; strict TSC rejection isolated, logical clock tested separately. Nine-object partial link, fixed execmem probe compile-only. No hosted XNU entry.",
+      "latest_scoped_component": "DP361 results 41-50: owner-built dedicated Linux FKI image passes opt-in one-page permissions and Linux PID1 on Intel/AMD TCG. Three Mach-O helpers match ELF/ORC offline; channel, hostcall, CSD, worker and net/idle staged diagnostics pass reference guests. Strict clock and real XNU entry remain HOLD.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -777,9 +777,9 @@
       }
     ],
     "report_date": "2026-12-05",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-05-xnu-fusion-linux-owns-machine"
+    "report_id": "2026-12-05-xnu-fusion-stop-before-free"
   },
   "product": {
     "name": "XNU Fusion",

@@ -7,6 +7,7 @@ Use this checklist for an actual public distribution. A documentation-only resea
 - [ ] Target branch, commit and upstream ancestry reviewed.
 - [ ] Independent architecture pins and generated header paths verified.
 - [ ] No unrelated work, unexplained stubs or hidden test bypasses.
+- [ ] Temporary diagnostics inventoried at introduction; reviewed against source, build configuration and linked artifacts, excluded from product unless explicitly required. Native tools and protections retained.
 - [ ] All intended patches and dependency manifests available.
 - [ ] Appropriate Intel and AMD tests (with explicit evidence boundaries) and shared-code ARM64 regressions recorded.
 
@@ -27,6 +28,7 @@ Use this checklist for an actual public distribution. A documentation-only resea
 - [ ] Proprietary Apple content excluded unless independently authorized for redistribution.
 - [ ] No secrets, identifying private data or raw sensitive traces.
 - [ ] Artifact checksums and corresponding source information included.
+- [ ] Complete corresponding source and required build/install recipes available for every distributed binary; authenticated manifests, separate debug assets and tested update/recovery/rollback.
 
 ## Documentation and publication
 

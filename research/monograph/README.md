@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 31-40](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
+[DP361 development report, results 41-50](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -190,6 +190,12 @@ This is a reviewed research update, not a newly expanded numbered monograph chap
 The dedicated Linux image boots to its own PID 1 on both TCG CPU models. The lease, synchronous callback and drain experiments use the original control kernel; the new provider objects compile together but XNU has not entered them. A missing TSC guarantee is now an observed predicate, and a logical nanosecond clock is a separate candidate, not a native TSC substitute. The fixed execmem probe is a compile result. [Results 31-40](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
 
 This is a reviewed research update, not a newly expanded numbered monograph chapter.
+
+## DP361: Stop before you free
+
+The dedicated Linux image now tests one private executable allocation without calling it. Offline Mach-O and ELF text agree for three functions; runtime unwind ownership is still missing. On the control kernel, service cancellation, actual execution drain, file references and asynchronous callbacks establish small pieces of the shutdown contract. The network test also found that an unrelated IPv6 frame can confuse absolute packet counts. [Results 41-50](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md).
+
+This is a reviewed research update, not a new numbered chapter.
 
 [Back to research journal](../README.md)
 

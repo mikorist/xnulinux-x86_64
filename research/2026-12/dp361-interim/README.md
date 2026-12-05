@@ -68,3 +68,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 5, 2026: XNU Fusion address ownership and entry, results 21-30](reports/2026-12-05-xnu-fusion-address-entry.md).
 
 - [December 5, 2026: XNU Fusion, Linux owns the machine, results 31-40](reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
+
+- [December 5, 2026: XNU Fusion, Stop before you free, results 41-50](reports/2026-12-05-xnu-fusion-stop-before-free.md).

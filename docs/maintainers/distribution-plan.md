@@ -4,7 +4,13 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 31-40](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
+[DP361 development report, results 41-50](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md).
+
+## Distribution model (approved December 5, 2026)
+
+Keep one coherent product, not a mirror of the development laboratory. Git holds maintained source, patches, configurations, pinned inputs and build/install recipes. Publish complete corresponding-source archives for each qualified binary release, with durable availability and the actual license obligations; upstream pins alone are not sufficient. Use exact upstream archives or shallow pinned checkouts for reconstruction. Generated binary packages and boot/install images belong in separate release assets or suitable artifact hosting. Keep debug symbols and optional diagnostics separate. Authenticate manifests, verify component compatibility and test updates, recovery and rollback. Reconstruct independently from a clean environment, recording differences rather than claiming reproducibility without evidence.
+
+Retain the Linux/FKI and XNU/Darwin component identities and legal boundaries. No unauthorized proprietary inputs, private laboratory snapshots or generated build trees in public Git. Audit temporary diagnostics and remove product inclusion without deleting original evidence or weakening protections. The actual packaging format, hosting and installed size are decisions for qualified artifacts, not arbitrary targets. This is a distribution strategy, not a release announcement.
 
 ## Current desktop baseline
 

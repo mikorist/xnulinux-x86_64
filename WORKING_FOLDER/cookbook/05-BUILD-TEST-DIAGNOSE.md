@@ -91,6 +91,10 @@ Compare the actual Linux-managed mapping with the Mach-O link address; check eve
 
 Record TSC presence, constant/nonstop flags, calibrated frequency and Linux instability independently. Compare ordered cross-CPU samples from the logical counter without changing CPU flags. Check the XNU consumers before changing units. Keep component compile, partial link, Linux-only boot and foreign execution as separate results. [Results 31-40](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-linux-owns-machine.md).
 
+### Exercise: stop admission before releasing ownership
+
+Trace the actual upstream callers first. Keep a pending request, close admission, cancel waiters, drain execution, then verify the last reference and asynchronous callback before freeing anything. Do not use a synchronous IPI as proof of asynchronous completion. In a network test identify your own packet and wait for its callback rather than assuming global counters are yours. Record the exact path, hooks, source identity and removal procedure of each temporary checker. Keep test tooling outside production source where possible. [Results 41-50](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-stop-before-free.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
