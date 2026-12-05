@@ -57,6 +57,8 @@ The current product priority is native hosted XNU entry and FKI memory/CPU integ
 
 ## Dated reports within DP361
 
-This page is the baseline and index, not a replacement for the older DP chronology. The first report records the integrated kernel and dual-host PID 1 observations above. Subsequent reports live beside this page under `reports/YYYY-MM-DD-topic.md`, with a distinct topic for each meaningful result. Each records the baseline kernel hash, the executed test or build/link scope, host/model, result, evidence, limits, and next step. Link each new report here. The public manifest points to the latest report and the same milestone index. The index is updated only when a functional milestone is demonstrated. The historical 20-checkpoint publication cycle is unchanged; significant desktop progress may be published between cycles with owner approval. No new DP number is needed just to publish a userspace result.
+This page is the baseline and index, not a replacement for the older DP chronology. The first report records the integrated kernel and dual-host PID 1 observations above. Subsequent reports live beside this page under `reports/YYYY-MM-DD-topic.md`, with a distinct topic for each meaningful result. Each records the baseline kernel hash, the executed test or build/link scope, host/model, result, evidence, limits, and next step. Link each new report here. The public manifest points to the latest report and the same milestone index. The index is updated only when a functional milestone is demonstrated. Publish every ten significant verified DP361 development results; historical twenty-checkpoint technical reviews remain separate. No new DP number is needed just to publish a userspace result.
 
 [Previous reviewed chronology](../updates-1336-1355/README.md).
+
+- [December 5, 2026: XNU Fusion and FKI v5, results 1-10](reports/2026-12-05-xnu-fusion-fki-v5.md).

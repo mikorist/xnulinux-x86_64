@@ -61,3 +61,5 @@ Before publishing documentation, parse all changed Mermaid blocks with a recorde
 ## Status ownership and reconciliation
 
 The current project state manifest is the short verified snapshot; the research reports are the evidence, and the roadmap describes future acceptance. Keep the FAQ, evidence index, scope overview, build/reproduction references, changelog and monograph coverage consistent with that snapshot. Historic next steps remain dated history. Count recorded review windows separately from closed reviews. Do not copy a historical snapshot over the live public tree or label a planning decision as a qualification result.
+
+Current DP361 policy: publish after ten significant verified development results, independently of the historical twenty-checkpoint technical review. Advance only the verified public result prefix after owner push.

@@ -2,6 +2,12 @@
 
 # XNULINUX: the kernel development cookbook
 
+## XNU Fusion (December 5, 2026)
+
+XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
+
+[DP361 development report, results 1-10](../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-fki-v5.md).
+
 **The future of AI-assisted systems engineering is not a demo. It's a working method.**
 
 XNULINUX is an open engineering project and a practical guide to developing a kernel with AI. The goal is to make the software, engineering knowledge, working method, and reasoning portable. Clone the project, connect an agent to your own machine, give it the right context, and learn to produce results that another human or agent can independently check.

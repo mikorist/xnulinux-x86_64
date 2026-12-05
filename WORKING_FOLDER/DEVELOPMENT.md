@@ -2,6 +2,12 @@
 
 # Development and integration
 
+## XNU Fusion (December 5, 2026)
+
+XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
+
+[DP361 development report, results 1-10](../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-fki-v5.md).
+
 ## Objective
 
 A genuine, open x86_64 XNU on physical Intel and AMD Linux hosts, with Linux retaining ownership of resources in hosted mode. Monterey XNU 8020.140.41 is the implementation baseline; Tahoe preparation is a separate track with its own entry conditions. Preserve the ARM64 reference. Headless, Desktop and Seamless remain product objectives, not claims of current compatibility.

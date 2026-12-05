@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Native hosted XNU entry and FKI memory/CPU integration following AFK-surf; complete Intel and AMD hosted first, then the dedicated dual-kernel GRUB package. XNU-only QEMU tests remain diagnostic evidence.",
+  "next": "Review and qualify FKI v5 memory/VMA/driver pin lifetimes, larger owned allocation, CPU and XSAVE context, then native hosted XNU entry on Intel and AMD. XNU Fusion is the planned Liquorix/FKI/XNU product; production built-in FKI follows module qualification.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/README.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-fki-v5.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -705,14 +705,14 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
-      "latest_standalone_scoped_component": "DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification."
+      "latest_standalone_scoped_component": "DP361: original Mach traps, commpage CPU identity and time executed in owned PID 1 fixtures on Intel and AMD QEMU TCG models; original IPC fixture static link only. No hosted or physical qualification."
     },
     "hosted_monterey": {
       "status": "HOLD",
-      "priority": "Active parallel architecture objective; Linux retains ownership",
-      "latest_scoped_component": "DP062 isolated Broadwell-v2 TCG SMP4 owned-child completion and exit deadline controls; no native hosted execution. DP027-DP056 historical component scope unchanged.",
+      "priority": "Primary product integration; Linux retains hardware ownership",
+      "latest_scoped_component": "DP361: actual bounded FKI memory provider in isolated Liquorix 7.3.5-2 guest: 32 alloc/free cycles, 64 references and 64 busy retire rejections, unload and poweroff. FKI v5 review, full module, large regions and native entry remain open.",
       "architecture_selection": "OPEN",
-      "public_arm_fki_v0": "Reference only"
+      "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
   },
   "interim_research": {
@@ -777,8 +777,17 @@
       }
     ],
     "report_date": "2026-12-05",
-    "report": "research/2026-12/dp361-interim/README.md",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-fki-v5.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-05-kernel-baseline"
+    "report_id": "2026-12-05-xnu-fusion-fki-v5"
+  },
+  "product": {
+    "name": "XNU Fusion",
+    "project": "XNULINUX",
+    "tagline": "Two kernels. One system.",
+    "status": "PLANNED_NOT_QUALIFIED",
+    "linux_candidate": "Liquorix",
+    "fki": "v5; review and module qualification before production built-in",
+    "description": "XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified."
   }
 }
