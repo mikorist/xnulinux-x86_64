@@ -89,6 +89,20 @@ The public ARM64 FKI v0 header is a reference, not a qualified x86 ABI. Compare 
 
 See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roadmap.md) and [research chronology](research/README.md). The current public research snapshot is distinct from the last closed regular integration review (CP497).
 
+### DP361: The road to a desktop
+
+**25% of the desktop milestone index: 2 of 8 scoped milestones complete.** [How we count progress](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). This is not a completion or time estimate.
+
+DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Full report and both screenshots](research/2026-12/dp361-interim/README.md).
+
+![Intel PID 1](research/2026-12/dp361-interim/intel-pid1.png)
+
+![AMD PID 1](research/2026-12/dp361-interim/amd-pid1.png)
+
+### Earlier research: DP017 to DP356
+
+These reports document how we reached the DP361 kernel baseline. Their original scope and failures remain in the archive. New desktop progress is recorded by date and functional result, not by inventing a kernel revision. [Browse the complete research journal](research/README.md).
+
 ### Research update: DP017 to DP036
 
 [Read the archived research update](research/2026-11/updates-1016-1035/README.md).
@@ -155,14 +169,6 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 ### Research update: DP337 to DP356
 
 DP337-DP356: actual Intel FPU refresh and immutable AMD FPU generations established scoped ownership behavior. DP343 separates vendor microcode routing. DP349 removes fixed ACPI fixture addresses; DP350 adds a scoped native RDSEED fallback and DP351 observes timer return across explicit Ryzen i440fx 10.x models, with absent RDSEED failing closed. DP353 constructs canonical CPU/VMM backing before interrupts; DP354 retains Intel and AMD controls and DP355 independently observes canonical construction and timer return on Ryzen. Public pointers stay null and original AMD admission remains closed. DP356 screens 86 installed explicit host/model combinations: 78 complete at least once across 95 attempts, with ten width-only TSC rejections isolated. Older CPU and clock preview failures remain separate. DP311 remains the active scoped candidate; DP353 is an experimental reference, not a promoted kernel. No physical, SMP, hosted, public AMD refresh or applied mitigation qualification; all five P0 HOLDs remain open. [Chronology](research/2026-12/updates-1336-1355/README.md). [Previous cycle: DP317-DP336](research/2026-12/updates-1316-1335/README.md).
-
-### DP361: The road to a desktop
-
-DP361 is our baseline for the road to a standalone desktop. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Full report and both screenshots](research/2026-12/dp361-interim/README.md).
-
-![Intel PID 1](research/2026-12/dp361-interim/intel-pid1.png)
-
-![AMD PID 1](research/2026-12/dp361-interim/amd-pid1.png)
 
 **Reading the results:** PASS means the stated test passed, not that the entire platform works. HOLD means qualification is incomplete. Planned means an intended feature, not a supported one.
 

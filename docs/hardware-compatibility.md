@@ -1,5 +1,9 @@
 # Hardware compatibility
 
+## Current desktop baseline
+
+DP361 is the baseline for the first standalone desktop. Two of eight scoped functional milestones are complete (25%): the integrated dual-host build and Intel/AMD QEMU PID 1. The next milestone is actual original Mach userspace and IPC execution on the unchanged kernel. This index does not measure time, effort, release readiness or complete OS functionality. Hosted and physical qualification remain separate. [Current evidence and reporting method](../research/2026-12/dp361-interim/README.md).
+
 > [!NOTE]
 > A development machine, target machine and emulated CPU model are three different things. This matrix is not a supported-hardware list.
 

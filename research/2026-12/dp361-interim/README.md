@@ -27,8 +27,36 @@ Kernel SHA-256 on both hosts: `574ec2e4bd50dff273b408a2646c7efc2b47b813e441eda64
 - DP360 / CP1359: original early FPU getters and refresh, XSAVE 576 to 832; both model GRUB PID 1 controls on Intel host, legacy and ordinary rejection controls retained.
 - DP361 (open): integrated dual-host build and console observations above. Original OSAtomic/PFZ, stdio/exit, unfair locks, cancellation, mutex, condition variables, semaphore wrappers, generated syscalls, Mach init and MIG reply code compile and link in a partial runtime. 47 unresolved imports remain. Task MIG source compiles, not yet linked. Allocator and pthread lifecycle/JIT contracts remain open. No execution claim for the new runtime objects.
 
+## Earlier checkpoint evidence
+
+Primary receipt SHA-256 values from the journal:
+
+- DP357: `c77487eb5b21ef8428d5979387d7c6df308981abd963e3127b3c940c1d55747a`
+- DP358: `bdf943a451cc74e1af0b012913464b8294192e9b7c3434553c24cb38ca88ec55`
+- DP359: `e1bb7dc1c1182279ab4e5759cef0e7b86123c96c86481c80d7f6267cbefc60f0`
+- DP360: `879d35e929361fe27cccf65075ae1cc7dbb9f4cb8381116b2885e470fd37a29b`
+
+## Road to a desktop: milestone index
+
+**25% (2 of 8 scoped milestones complete).** Each completed milestone contributes one eighth. This is a roadmap index, not an estimate of time, work remaining, or overall operating-system completion. No credit for compile/link alone at execution milestones. All existing qualification gates remain separate.
+
+| Milestone | State |
+| --- | --- |
+| Integrated kernel build | Complete |
+| Intel and AMD PID 1 under QEMU | Complete |
+| Mach userspace and IPC | In Progress |
+| Pthread and synchronization | In Progress |
+| LibSystem and dyld | In Progress |
+| Original launchd | Pending |
+| Darwin applications | Pending |
+| Functional standalone PC desktop | Pending |
+
 ## From here to the desktop
 
 First run small original Mach trap, commpage and absolute-time components in separate test executables on the unchanged kernel. Then actual synchronization and IPC, a version-matched LibSystem and dyld, original launchd, applications, display and input. Report each meaningful result with the exact kernel identity, executable/test scope, host and result, evidence and remaining blockers. Dates distinguish progress reports within DP361; a new kernel number is not required. All existing HOLDs remain, including ordinary AMD admission, SMP, physical/hosted qualification and source/license clearance. No installable release.
+
+## Dated reports within DP361
+
+This page is the baseline and index, not a replacement for the older DP chronology. The first report records the integrated kernel and dual-host PID 1 observations above. Subsequent reports live beside this page under `reports/YYYY-MM-DD-topic.md`, with a distinct topic for each meaningful result. Each records the baseline kernel hash, the executed test or build/link scope, host/model, result, evidence, limits, and next step. Link each new report here. The public manifest points to the latest report and the same milestone index. The index is updated only when a functional milestone is demonstrated. The historical 20-checkpoint publication cycle is unchanged; significant desktop progress may be published between cycles with owner approval. No new DP number is needed just to publish a userspace result.
 
 [Previous reviewed chronology](../updates-1336-1355/README.md).

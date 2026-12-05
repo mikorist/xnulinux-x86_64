@@ -726,5 +726,47 @@
     "amd_model_pid1": "PASS_SCOPED_TCG_UP_VGA_CPL3",
     "runtime_imports": 47,
     "report": "research/2026-12/dp361-interim/README.md"
+  },
+  "desktop_progress": {
+    "baseline": "DP361",
+    "method": "Equal-weight functional milestones; only evidenced completion counts. Not an estimate of effort, time, platform completeness or release readiness.",
+    "milestones": [
+      {
+        "name": "Integrated kernel build",
+        "status": "COMPLETE"
+      },
+      {
+        "name": "Intel and AMD PID 1 under QEMU",
+        "status": "COMPLETE"
+      },
+      {
+        "name": "Mach userspace and IPC",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "name": "Pthread and synchronization",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "name": "LibSystem and dyld",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "name": "Original launchd",
+        "status": "PENDING"
+      },
+      {
+        "name": "Darwin applications",
+        "status": "PENDING"
+      },
+      {
+        "name": "Functional standalone PC desktop",
+        "status": "PENDING"
+      }
+    ],
+    "report_date": "2026-12-05",
+    "report": "research/2026-12/dp361-interim/README.md",
+    "index": "research/2026-12/dp361-interim/README.md",
+    "report_id": "2026-12-05-kernel-baseline"
   }
 }
