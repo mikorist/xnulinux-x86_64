@@ -29,6 +29,8 @@ The seventh dedicated Linux development image exercised the logical RAM provider
 
 Image 7 SHA-256: `f3e6c2aa4a72bd3bcac6e923c0ad2779c659a1c34faf637d9257d4720c2b15b4`. Seven distinct locally runtime-tested dedicated Linux image identities are retained. The caps are test inputs, not a product RAM budget. Linux remains the owner; a logical XNU physical address is not a DMA address or permission to program a device. The strict production clock gate still returns -95. No physical or full hosted qualification follows from these tests.
 
+We're not two guys from the local computer club hacking this together for kicks. The RAM budget comes from the machine, not from a number we pulled out of a hat.
+
 The XNU-side integration adapts pointer packing to disjoint image and heap ranges, prepares zone metadata and kernel_map for owned virtual space, and prepares a software PML4 root without installing XNU's CR3 on Linux. The staged entry carries CPU and memory context through the existing execution adapter. Actual early page stealing, Linux mapping synchronization, KEXT address ownership and the VM startup path still need work. The memory lifetime binding is one-way for the initial candidate; full-instance teardown is not yet admitted.
 
 ## A whole kernel, not a pile of objects
