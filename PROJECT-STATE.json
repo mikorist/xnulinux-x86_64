@@ -704,14 +704,14 @@
         "physical qualification"
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
-      "latest_scoped_candidate": "DP020 dual-host diagnostic clock return PASS_SCOPED; DP025 separate HFS candidate ordinary Intel-model PID1 PASS.",
+      "latest_scoped_candidate": "DP361 scoped integrated kernel baseline: identical 1,114-input builds on both hosts, with owned PID 1 under Intel Broadwell-v2 and AMD EPYC-Milan-v1 QEMU TCG UP. Complete hosted, physical, original launchd and clean-source qualification remain HOLD.",
       "latest_standalone_scoped_component": "DP361: original Mach traps, commpage CPU identity and time executed in owned PID 1 fixtures on Intel and AMD QEMU TCG models; original IPC fixture static link only. No hosted or physical qualification."
     },
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
       "latest_scoped_component": "DP361 results 71-80: coherent hosted Monterey relinks with corrected compiler-generated returns, native-only code isolated, hosted logging and DF-preserving memory routines, exact-image NX loader metadata, and scoped foreign ORC and startup target analysis. The actual 2,724-record startup table sorts correctly in isolated userspace. The new kernel has not executed; RX admission, complete call/data ownership, panic recovery and live unwind remain open. Linux image 7 and the production clock HOLD are unchanged.",
-      "architecture_selection": "OPEN",
+      "architecture_selection": "AFK_SURF_LINUX_FKI_REFERENCE_SELECTED",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
   },

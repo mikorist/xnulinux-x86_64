@@ -33,7 +33,7 @@ Directory presence does not establish runtime support. Some material is retained
 3. The central integrator reviews source provenance, licensing, build and regression gates and publishes explicit reviewed changes. Documentation can be published independently of code qualification.
 4. The next agent verifies the current state and continues the first unfinished eligible task.
 
-Public main and x86_64-port normally contain the same reviewed increments. The arm64-reference branch preserves the original ARM64 implementation. Experimental candidates remain separate from the qualified baseline. Ten-checkpoint development series and twenty-checkpoint technical reviews do not delay publication of reviewed outcomes.
+Public main and x86_64-port normally contain the same reviewed increments. The arm64-reference branch preserves the original ARM64 implementation. Experimental candidates remain separate from the qualified baseline. During current DP361 development, reviewed publication follows ten distinct significant verified results. The historical twenty-checkpoint technical review remains separate and does not delay reviewed publication.
 
 The technical sequence is shared hosted machine layer, hosted Darwin userspace and open headless runtime, then display and graphics integration with separate desktop and seamless acceptance, followed by dedicated GRUB packaging on the qualified Intel and AMD hosted base. Independent host-only GPU work may proceed earlier. Reproducibility and source review apply throughout; see [post-kernel platform](post-kernel-platform.md). See the roadmap for the actual acceptance gates. VM diagnostic evidence remains separate from full hosted boot, which remains open.
 

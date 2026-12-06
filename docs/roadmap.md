@@ -14,6 +14,8 @@ DP361 results 71-80: coherent hosted Monterey relinks with corrected compiler-ge
 
 DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification. [Evidence and screenshots](../research/2026-12/dp361-interim/README.md).
 
+<a id="product-plan-hosted-first-dedicated-grub-boot-next"></a>
+
 ## XNU Fusion: hosted first, dedicated GRUB boot next
 
 1. AFK-surf on Intel x86_64: functional hosted XNU, a version-matched Darwin userspace and a complete compatible desktop.
@@ -44,6 +46,8 @@ The sequence below reflects project priorities rather than release dates. Start 
 <a id="current-research-boundary-dp256"></a>
 
 <a id="current-research-boundary-dp316"></a>
+
+<a id="current-research-boundary-dp356"></a>
 
 ## Historical research boundary (DP356)
 
@@ -92,6 +96,8 @@ DP217-DP236: original Milan TCG UP VM iterator exhaustion and pmap_startup/VM bo
 <a id="functional-priorities-after-dp256"></a>
 
 <a id="functional-priorities-after-dp316"></a>
+
+<a id="functional-priorities-after-dp356"></a>
 
 ## Historical functional priorities after DP356
 

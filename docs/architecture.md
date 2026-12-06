@@ -14,6 +14,8 @@ DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kern
 
 The project brings XNU to standard x86_64 PCs running Linux, targeting Intel and AMD x86_64 hardware. [Adapt XNU to the PC, not the PC to the Mac](project-philosophy.md). QEMU is a development and regression environment, not a required production layer.
 
+<a id="product-plan-hosted-first-dedicated-grub-boot-next"></a>
+
 ## XNU Fusion: hosted first, dedicated GRUB boot next
 
 1. AFK-surf on Intel x86_64: functional hosted XNU, a version-matched Darwin userspace and a complete compatible desktop.
@@ -122,6 +124,8 @@ The repository layout in the version-target entry plan was approved by the owner
 <a id="hosted-first-architecture-review-cp915-status-updated-through-dp316"></a>
 
 ## Hosted-first architecture review (CP915; status updated through DP356)
+
+This is the historical review. The current AFK-first direction and DP361 evidence are described at the top of this page.
 
 **A: Historical reproduction.** 1,099/1,114 regenerated inputs; 15 retained. This is CP602 byte identity, not product completion.
 
