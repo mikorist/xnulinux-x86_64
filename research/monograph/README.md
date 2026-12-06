@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 51-60](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-code-and-ownership.md).
+[DP361 development snapshot, results 61-64 and open 65](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -202,6 +202,12 @@ This is a reviewed research update, not a new numbered chapter.
 A useful distinction emerged once the first original Monterey routines ran through the Linux adapter. The ELF carrier has a real Linux text owner. A separate Mach-O allocation does not acquire that owner by containing identical bytes. A real NMI inside the carrier tested the native unwind path. Later, the dedicated Linux image admitted a private M1 call while refusing production FKI clock admission; the separate Mach-O test mapped bytes but executed none of them. [Results 51-60](../2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-code-and-ownership.md).
 
 This is a reviewed research update, not a new numbered chapter.
+
+## DP361: Toward bootstrap
+
+A working foreign function does not imply a working foreign kernel. The separate Mach-O map now has scoped execution and real NMI unwind evidence. The next image links original clock, startup and master CPU initialization; its new loader binding is still open. On x86, Linux must keep GS and the exception context. The XNU boot CPU precedes the first XNU thread, just as in Monterey. [December 6 development snapshot](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
+
+This is an editorial research update, not a new numbered chapter.
 
 [Back to research journal](../README.md)
 

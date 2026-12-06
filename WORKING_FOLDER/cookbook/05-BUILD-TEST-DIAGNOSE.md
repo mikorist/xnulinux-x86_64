@@ -99,6 +99,10 @@ Trace the actual upstream callers first. Keep a pending request, close admission
 
 Pin the original object and linked image. Compare instruction bytes, relocation targets and exact permitted transformations. Use a real native loader and its own unwind metadata for a carrier experiment; do not attribute that metadata to unrelated memory. In a separate mapping test check the actual allocation and byte ranges without calling unqualified text. Keep the negative admission case. Distinguish Linux reference calculations from actual foreign instructions. A captured NMI inside the original loop is stronger evidence than an uneventful boot. [Results 51-60](../../research/2026-12/dp361-interim/reports/2026-12-05-xnu-fusion-code-and-ownership.md).
 
+### Exercise: preserve the boot sequence
+
+Read the original machine entry and its consumers before adding a hosted adapter. Trace the boot CPU object, per-CPU data, first thread and stack ownership separately. A NULL current thread may be the correct early state. Count actual callback entries, check relocations and keep the native return and unwind checks. Do not advance the startup phase by hand or borrow the host CPU register base. [Development snapshot](../../research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

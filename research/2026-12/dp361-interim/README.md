@@ -72,3 +72,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 5, 2026: XNU Fusion, Stop before you free, results 41-50](reports/2026-12-05-xnu-fusion-stop-before-free.md).
 
 - [December 5, 2026: XNU Fusion, Code and ownership, results 51-60](reports/2026-12-05-xnu-fusion-code-and-ownership.md).
+
+- [December 6, 2026: XNU Fusion, Toward bootstrap, results 61-64 and open 65](reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
