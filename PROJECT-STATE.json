@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Complete owned master CPU mapping, exact direct provider binding and actual startup code/data/return/ORC closure; preserve Linux hardware ownership and original initialization order. Build 7 not ready. DP361 and HOLDs unchanged.",
+  "next": "Group affected C++ consumers with native assembly decisions, relink and regenerate exact-image metadata; complete foreign ORC, IBT, W^X and trusted loader ownership for a bounded real hosted root entry. Preserve native lockdown and Linux ownership. DP361 and all HOLDs unchanged.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -710,7 +710,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361 results 61-64: separate Mach-O M1 execution and actual NMI/ORC on dedicated Linux image 6, dual TCG; original startup sorting and simple-lock initialization in private userspace. Open result 65: linked early clock, restrictive CSR and original startup/CPU context source integration; new loader binding and runtime remain open. Production clock admission still refuses.",
+      "latest_scoped_component": "DP361 results 61-70: separate Mach-O M1 execution and actual NMI/ORC on both reference TCG models; image 7 logical RAM and sparse VA provider runtime checks; coherent hosted XNU link, byte-exact offline rebase, phase-aware NX preparation and bounded patched Clang regression. The new linked kernel has not executed; foreign ORC, live mapping and final lockdown remain open. Production FKI clock admission still refuses.",
       "architecture_selection": "OPEN",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -777,9 +777,9 @@
       }
     ],
     "report_date": "2026-12-06",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-06-xnu-fusion-toward-bootstrap"
+    "report_id": "2026-12-06-xnu-fusion-building-the-kernel"
   },
   "product": {
     "name": "XNU Fusion",

@@ -103,6 +103,10 @@ Pin the original object and linked image. Compare instruction bytes, relocation 
 
 Read the original machine entry and its consumers before adding a hosted adapter. Trace the boot CPU object, per-CPU data, first thread and stack ownership separately. A NULL current thread may be the correct early state. Count actual callback entries, check relocations and keep the native return and unwind checks. Do not advance the startup phase by hand or borrow the host CPU register base. [Development snapshot](../../research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
 
+### Exercise: the compiler flag is not the instruction
+
+Pin the compiler source and actual object. Compare the generated constructor's LLVM function attributes with an ordinary function; inspect the final disassembly and relocations. Trace the missing attribute to its source condition. Rebuild only the affected compiler unit in an isolated candidate, keep the original compiler, and test explicit keep and extern overrides as well as real generated consumers. Do not rewrite a one-byte return in place or disable mitigations. Separately check when the original kernel writes and seals late-const data. Report a link, offline reconstruction, actual execution and unwind test as different evidence. [Results 61-70](../../research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

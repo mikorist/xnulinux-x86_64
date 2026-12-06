@@ -113,7 +113,9 @@ See the [qualification matrix](docs/qualification-matrix.md), [roadmap](docs/roa
 
 ### DP361: The road to a desktop
 
-**Latest development snapshot (December 6, 2026):** [XNU Fusion: Toward bootstrap, results 61-64 and open 65](research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
+**Latest development snapshot (December 6, 2026):** [XNU Fusion: Building the kernel, results 61-70](research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
+
+DP361 results 61-70: separate Mach-O M1 execution and actual NMI/ORC on both reference TCG models; image 7 logical RAM and sparse VA provider runtime checks; coherent hosted XNU link, byte-exact offline rebase, phase-aware NX preparation and bounded patched Clang regression. The new linked kernel has not executed; foreign ORC, live mapping and final lockdown remain open. Production FKI clock admission still refuses.
 
 **25% of the desktop milestone index: 2 of 8 scoped milestones complete.** [How we count progress](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). This is not a completion or time estimate.
 

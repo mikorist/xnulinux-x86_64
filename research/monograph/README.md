@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development snapshot, results 61-64 and open 65](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
+[DP361 development report, results 61-70](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -208,6 +208,12 @@ This is a reviewed research update, not a new numbered chapter.
 A working foreign function does not imply a working foreign kernel. The separate Mach-O map now has scoped execution and real NMI unwind evidence. The next image links original clock, startup and master CPU initialization; its new loader binding is still open. On x86, Linux must keep GS and the exception context. The XNU boot CPU precedes the first XNU thread, just as in Monterey. [December 6 development snapshot](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
 
 This is an editorial research update, not a new numbered chapter.
+
+## DP361: Building the kernel
+
+The separate Mach-O mapping experiments led to a real Linux logical memory provider, then a coherent hosted XNU link. The byte-exact offline relocation was necessary, but it did not make the image executable. The linked DATA_CONST segment exposed the original late lockdown contract; the compiler exposed a missing return-thunk attribute in generated functions. Both cases are reminders to read the actual code and binary, not merely the flags or the names of sections. The patched compiler passes scoped real C++ regressions; the new kernel has not run. [Results 61-70](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
+
+This is a reviewed research update, not a new numbered chapter.
 
 [Back to research journal](../README.md)
 

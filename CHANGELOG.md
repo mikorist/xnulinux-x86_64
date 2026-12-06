@@ -1,5 +1,9 @@
 # Changelog
 
+## DP361 results 61-70 (December 6, 2026)
+
+DP361 results 61-70: separate Mach-O M1 execution and actual NMI/ORC on both reference TCG models; image 7 logical RAM and sparse VA provider runtime checks; coherent hosted XNU link, byte-exact offline rebase, phase-aware NX preparation and bounded patched Clang regression. The new linked kernel has not executed; foreign ORC, live mapping and final lockdown remain open. Production FKI clock admission still refuses. [Development report](research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
+
 ## DP361 editorial snapshot (December 6, 2026)
 
 Results 61-64 and open result 65: separate Mach-O execution and NMI/ORC, original startup and master CPU source integration. No new checkpoint or qualification closure. [Development snapshot](research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
