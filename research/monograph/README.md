@@ -4,7 +4,7 @@
 
 XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 61-70](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
+[DP361 development report, results 71-80](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md).
 
 ## DP361 interim update (December 5, 2026)
 
@@ -212,6 +212,12 @@ This is an editorial research update, not a new numbered chapter.
 ## DP361: Building the kernel
 
 The separate Mach-O mapping experiments led to a real Linux logical memory provider, then a coherent hosted XNU link. The byte-exact offline relocation was necessary, but it did not make the image executable. The linked DATA_CONST segment exposed the original late lockdown contract; the compiler exposed a missing return-thunk attribute in generated functions. Both cases are reminders to read the actual code and binary, not merely the flags or the names of sections. The patched compiler passes scoped real C++ regressions; the new kernel has not run. [Results 61-70](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
+
+This is a reviewed research update, not a new numbered chapter.
+
+## DP361: The bootstrap boundary
+
+DP361 results 71-80: coherent hosted Monterey relinks with corrected compiler-generated returns, native-only code isolated, hosted logging and DF-preserving memory routines, exact-image NX loader metadata, and scoped foreign ORC and startup target analysis. The actual 2,724-record startup table sorts correctly in isolated userspace. The new kernel has not executed; RX admission, complete call/data ownership, panic recovery and live unwind remain open. Linux image 7 and the production clock HOLD are unchanged. BaseSystem First is the next graphical Darwin target after hosted kernel prerequisites. We intend to boot version-matched Monterey Recovery before the full desktop. The optional XNU Fusion USB profile will use standard GNU GRUB, Liquorix Linux, FKI and our separate XNU, then a user-supplied BaseSystem image. Generic XNULINUX hosted installations retain the existing AFK-surf prepared-system-disk workflow. No proprietary Recovery image is included; user-supplied Apple software remains subject to applicable license restrictions. Recovery boot, installation, USB layout and physical operation are not yet qualified. [Results 71-80](../2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md).
 
 This is a reviewed research update, not a new numbered chapter.
 

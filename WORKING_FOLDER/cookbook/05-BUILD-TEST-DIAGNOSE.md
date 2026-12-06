@@ -107,6 +107,10 @@ Read the original machine entry and its consumers before adding a hosted adapter
 
 Pin the compiler source and actual object. Compare the generated constructor's LLVM function attributes with an ordinary function; inspect the final disassembly and relocations. Trace the missing attribute to its source condition. Rebuild only the affected compiler unit in an isolated candidate, keep the original compiler, and test explicit keep and extern overrides as well as real generated consumers. Do not rewrite a one-byte return in place or disable mitigations. Separately check when the original kernel writes and seals late-const data. Report a link, offline reconstruction, actual execution and unwind test as different evidence. [Results 61-70](../../research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md).
 
+### Exercise: an unwind row is not an entry permit
+
+Pin the exact linked image and reconstruct actual instruction intervals with external branch relocations. Verify bytes and destinations independently. Keep undefined ORC gaps, distinguish a static lookup from live registration and inspect callback arguments and ownership separately. A userspace sort test is not a startup callback test. [Results 71-80](../../research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.

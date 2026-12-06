@@ -76,3 +76,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 6, 2026: XNU Fusion, Toward bootstrap, results 61-64 and open 65](reports/2026-12-06-xnu-fusion-toward-bootstrap.md).
 
 - [December 6, 2026: XNU Fusion, Building the kernel, results 61-70](reports/2026-12-06-xnu-fusion-building-the-kernel.md).
+
+- [December 6, 2026: XNU Fusion, The bootstrap boundary, results 71-80](reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md).
