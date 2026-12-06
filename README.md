@@ -66,6 +66,12 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 [Official XNULINUX project portal](https://xnulinux.mikorist.com/)
 
+## Press
+
+- **The Register, December 3, 2026:** Liam Proven, [XNU Linux: macOS running under Arm64 Linux](https://www.theregister.com/applications/2026/12/03/xnu-linux-macos-running-under-arm64-linux/5313707). Coverage of the original ARM64 project, with a mention of XNULINUX x86_64 and a direct link to this repository.
+
+[Press & media](https://xnulinux.mikorist.com/press/)
+
 ## Current status
 
 **DP361 (open) | December 5, 2026 | [Project state](PROJECT-STATE.json) | [Latest research](research/2026-12/dp361-interim/README.md)**
