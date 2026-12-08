@@ -2,7 +2,7 @@
 
 # Independent technical review: reusable form
 
-Public English adaptation of the original Grok review procedure. Grok Heavy is the original project's preferred optional independent reviewer configuration; other suitable reviewers may be used. The maintainer transfers the question and approved evidence to the reviewer, then returns the findings to the development agent. Do not initiate a review automatically or treat it as a new gate.
+Public English adaptation of the original Grok review procedure. The project uses paid Pro-level GPT, Claude and Grok services. Grok is consulted occasionally for comparative analysis; other suitable independent reviewers may be used. The maintainer transfers the question and approved evidence to the reviewer, then returns the findings to the development agent. Do not initiate a review automatically or treat it as a new gate.
 
 Consider independent review when a technical uncertainty, contradictory evidence, repeated unsuccessful approach, or stagnation justifies it. In the original workflow, the agent considers whether a concrete review question exists roughly every two days of active development; this is advisory, not a quota. Ask earlier if warranted.
 

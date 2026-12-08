@@ -16,7 +16,7 @@ Copy [the helper assignment prompt](../prompts/06-ASSIGN-HELPER.md). The helper 
 
 ## Step 2: Ask for an independent review when warranted
 
-Use a separate read-only session when a difficult mechanism, contradictory evidence, repeated failure or significant consequence warrants another view. The original workflow uses Grok Heavy as an optional reviewer. Provide an exact question and approved evidence, not a private archive. For the full two-stage process use [the review form](../project-context/XNULINUX-GROK-FORMULAR.md); for a shorter question use [the review prompt](../prompts/03-REVIEW.md).
+Use a separate read-only session when a difficult mechanism, contradictory evidence, repeated failure or significant consequence warrants another view. The maintainer uses paid Pro-level OpenAI ChatGPT, Anthropic Claude and xAI Grok services. GPT and Claude take assigned implementation or review roles; Grok is an occasional comparative reviewer. Provide an exact question and approved evidence, not a private archive. For the full two-stage process use [the review form](../project-context/XNULINUX-GROK-FORMULAR.md); for a shorter question use [the review prompt](../prompts/03-REVIEW.md).
 
 ## Step 3: Reconcile, don't vote
 

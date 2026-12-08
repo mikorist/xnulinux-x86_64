@@ -18,6 +18,8 @@ We started with a question: what would it take to make XNU run on a PC without a
 
 The point is not to collect green check marks. It is to understand the kernel well enough to change only what needs changing, to keep the software free, and to leave evidence that somebody else can check. A successful link is not a boot, and a boot is not a desktop. We will make those distinctions even when they spoil a perfectly good headline.
 
+The maintainer uses paid Pro-level services from OpenAI (ChatGPT/GPT), Anthropic (Claude), and xAI (Grok). GPT and Claude contribute to assigned engineering and review; Grok is consulted occasionally for independent comparative analysis. The chapter records distinguish the actual participants from the general workflow.
+
 The chapters follow the original journal appearance order, including nonsequential section numbers. Later corrections are marked as such. For the current state of the project rather than this historical narrative, use the [research journal](../README.md) and [qualification matrix](../../docs/qualification-matrix.md).
 
 ## Volume I: Recovering the Intel build chain

@@ -2,7 +2,7 @@
 
 # AI-assisted engineering
 
-The original development uses ChatGPT as a central development and integration assistant, with optional independent review by Grok Heavy when the technical problem warrants a second opinion. The maintainer refers to the preferred OpenAI setup as "Astra." That label is maintainer-reported; it is not evidence of a particular underlying model version. The preparation session for this guide identifies its model as GPT-6.2. Record the actual model identifier shown by the relevant product or API when available; otherwise record it as unverified. Do not infer a model from a subscription name or a generated answer. Grok Heavy is a requested optional review configuration; its exact underlying version is not established here.
+The maintainer uses paid Pro-level services from OpenAI (ChatGPT/GPT), Anthropic (Claude), and xAI (Grok). GPT and Claude contribute to assigned engineering and review; Grok is consulted occasionally for independent comparative analysis. The maintainer controls assignments, builds, integration and publication. Use of these services does not imply sponsorship or endorsement, and the method does not require a particular paid subscription. Record the actual model identifier and role when verified. Do not infer a model from a subscription name or a generated answer.
 
 Contributors may use their own suitable agents and authorized tools. The software architecture and evidence requirements are provider-independent. Generated confidence is not evidence.
 
