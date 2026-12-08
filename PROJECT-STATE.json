@@ -533,7 +533,7 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Immediate development priority: AFK-style sustained hosted XNU execution on an existing Linux system, through original kernel startup and version-matched Darwin userspace. XNU Fusion is a separate development target on the same foundation. Neither target is complete; existing qualification gates remain open.",
+  "next": "Reproduce the verified DP361 Darwin PID 1 fixture through the normal AFK-style Hosted lifecycle, then extend that same runtime to an ordinary Monterey system disk, original launchd, shell and desktop. XNU Fusion development is paused. Existing qualification gates remain open.",
   "references": {
     "current_report": "research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
@@ -788,6 +788,6 @@
     "status": "PLANNED_NOT_QUALIFIED",
     "linux_candidate": "Liquorix",
     "fki": "v5; review and module qualification before production built-in",
-    "description": "XNULINUX is an independent experimental XNU and Darwin project for Intel and AMD PCs following AFK-surf. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package combining Liquorix Linux, FKI and the same XNU payload. Neither is a qualified operating system or installable release. The immediate development priority is AFK-style hosted Darwin functionality on x86_64. Linux retains hardware, drivers and resources in both targets. Existing qualification and distribution gates remain unchanged."
+    "description": "XNULINUX is an independent experimental XNU and Darwin project for Intel and AMD PCs following AFK-surf. XNULINUX Hosted is the active development path on an existing Linux system. XNU Fusion is a paused development path for a dedicated GNU GRUB package combining Liquorix Linux, FKI and XNU; its existing research is preserved for possible future development. Neither target is complete or installable. Linux retains hardware, drivers and resources. Existing qualification and distribution gates remain unchanged."
   }
 }

@@ -1,6 +1,6 @@
 # Project philosophy
 
-> **Project architecture:** XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
+> **Project architecture:** XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted is the active target on an existing Linux installation; XNU Fusion is a paused development path for a dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 
