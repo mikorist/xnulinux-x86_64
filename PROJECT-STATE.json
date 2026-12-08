@@ -788,6 +788,6 @@
     "status": "PLANNED_NOT_QUALIFIED",
     "linux_candidate": "Liquorix",
     "fki": "v5; review and module qualification before production built-in",
-    "description": "XNULINUX is an independent experimental XNU and Darwin project for Intel and AMD PCs following AFK-surf. XNULINUX Hosted targets an existing Linux system. XNU Fusion is a possible dedicated GNU GRUB package combining Liquorix Linux, FKI and XNU; its existing research is preserved for possible future development. Neither target is complete or installable. Linux retains hardware, drivers and resources. Existing qualification and distribution gates remain unchanged."
+    "description": "XNULINUX is an independent experimental XNU and Darwin project for Intel and AMD PCs following AFK-surf. XNULINUX Hosted targets an existing Linux system. XNU Fusion is a possible dedicated GNU GRUB package combining Liquorix Linux, FKI and XNU. Neither target is complete or installable. Linux retains hardware, drivers and resources. Existing qualification and distribution gates remain unchanged."
   }
 }
