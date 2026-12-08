@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Complete exact loader-owned root and input lifetime, direct/indirect execution closure, fault/panic resource contract, phase-aware mapping and live ORC admission. Then qualify hosted Monterey Recovery as the first graphical target; optional Fusion USB provisioning remains planned. DP361 and all HOLDs unchanged.",
+  "next": "Retain exact Build15 checked return. Complete distinct terminal owner readback where required, then advance actual early startup and clock-init consumers under Linux ownership. Monterey Recovery remains the first planned graphical target. All HOLDs remain open.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -710,7 +710,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361 results 71-80: coherent hosted Monterey relinks with corrected compiler-generated returns, native-only code isolated, hosted logging and DF-preserving memory routines, exact-image NX loader metadata, and scoped foreign ORC and startup target analysis. The actual 2,724-record startup table sorts correctly in isolated userspace. The new kernel has not executed; RX admission, complete call/data ownership, panic recovery and live unwind remain open. Linux image 7 and the production clock HOLD are unchanged.",
+      "latest_scoped_component": "DP361 extraordinary update, results 81-87: exact XNU Fusion Build15 completed a checked hosted early bootstrap and returned to Linux in an isolated Broadwell-v2 TCG guest. Both negative controls refused correctly. Original TUNABLES and LOCKS_EARLY and logical pmap are required by the successful entry contract. No scheduler or Darwin userspace ran; independent Build15 terminal readback, AMD hosted, physical operation and release qualification remain open.",
       "architecture_selection": "AFK_SURF_LINUX_FKI_REFERENCE_SELECTED",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -776,10 +776,10 @@
         "status": "PENDING"
       }
     ],
-    "report_date": "2026-12-06",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md",
+    "report_date": "2026-12-08",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-06-xnu-fusion-the-bootstrap-boundary"
+    "report_id": "2026-12-08-xnu-fusion-the-first-bootstrap-return"
   },
   "product": {
     "name": "XNU Fusion",

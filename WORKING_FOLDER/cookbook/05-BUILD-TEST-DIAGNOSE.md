@@ -111,6 +111,10 @@ Pin the compiler source and actual object. Compare the generated constructor's L
 
 Pin the exact linked image and reconstruct actual instruction intervals with external branch relocations. Verify bytes and destinations independently. Keep undefined ORC gaps, distinguish a static lookup from live registration and inspect callback arguments and ownership separately. A userspace sort test is not a startup callback test. [Results 71-80](../../research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md).
 
+### Exercise: stop analyzing what the test can observe
+
+Retain a known-good reference, distinguish a static overapproximation from a conditional execution path, preserve negative controls, and compare the actual build and runtime receipts. Keep component, scoped execution, and full qualification separate. Assign one integrator and retain independent implementation and review provenance. [Build15 report](../../research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
