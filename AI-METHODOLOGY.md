@@ -8,6 +8,27 @@ The broader engineering task is a PC compatibility platform, not just a successf
 
 The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) is the practical companion to this document. The maintainer uses paid Pro-level services from OpenAI (ChatGPT/GPT), Anthropic (Claude), and xAI (Grok). GPT and Claude contribute to assigned engineering and review; Grok is consulted occasionally for independent comparative analysis. The maintainer controls assignments, builds, integration and publication. Use of these services does not imply sponsorship or endorsement, and the method does not require a particular paid subscription. Record the actual model identifier and role when verified, rather than inferring a model from a product or subscription name.
 
+## A distributed engineering laboratory
+
+One human maintainer directs the project. Three paid AI services contribute different perspectives; the laboratory connects them to real source trees, compilers, test environments and preserved evidence. The subscriptions are a resource, not an engineering result.
+
+| Participant or resource | Role in the laboratory |
+| --- | --- |
+| Human maintainer | Architecture decisions, task assignment, permissions, spending, acceptance, owner-run Linux builds and public Git pushes. |
+| OpenAI ChatGPT/GPT | Assigned implementation, analysis, independent review, central integration, documentation and publication preparation. |
+| Anthropic Claude | Assigned implementation and independent technical review; separate work packages and attributable handoffs. |
+| xAI Grok | Occasional comparative research and an independent opinion when the maintainer asks. |
+| Local Intel and AMD systems | Separate Linux development and compute environments, native toolchains, incremental builds and isolated runtime tests. |
+| Network and remote infrastructure | Authorized remote tools, workspace-scoped MCP services, read-only analysis and cross-host coordination; restricted connections and separately controlled remote administration. |
+| Borg and remote backup storage | Retained private source, build and evidence history, with backup receipts, independent recovery checks and controlled retention. |
+| GitHub and the public web server | Reviewed public source and engineering reports, and the separately generated project portal. |
+
+These are roles, not a claim that every service participates in every result. For Build15, Claude prepared the implementation package, GPT independently reviewed and integrated it, and the maintainer built the Linux image and ran the isolated TCG test batch. The recorded runtime, not agreement between models, established the checked bootstrap return. [Build15 research report](research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
+
+The network is part of the laboratory, not an invitation to expose it. Use the authorized workspace interfaces, independent work reservations and a single central integration history. Keep private machine addresses, credentials, backup paths, billing details and raw private artifacts out of public reports. GitHub is the reviewed public record; Borg is the private recovery record. Verify backup and restore evidence rather than assuming that a successful upload is a complete recovery.
+
+This is a human-directed engineering experiment, not a claim of an autonomous team or a measured replacement for a given number of engineers. The method is portable to other tools and budgets. No service provider sponsors or endorses the project merely because its service is used.
+
 ## A personal thank-you
 
 My thanks to Sam Altman, CEO of OpenAI, and the team behind ChatGPT. Sam strikes me as a good guy, and I have a lot of respect for what they have made possible for independent developers working on ordinary PCs. ChatGPT has made a real difference to this project. The machine still gets the last word, of course.
@@ -34,7 +55,7 @@ A successful object compilation is not a kernel boot. A relocatable link is not 
 Public documentation is prepared incrementally in English. Reports state what each experiment demonstrates and what remains unverified. Publication requires provenance, license and privacy review. No automatic publication is implied by a successful experiment.
 
 
-Technical integration reviews occur every 20 significant research checkpoints. Reviewed chronological outcomes, including PASS, FAIL, HOLD and incomplete experiments, are published independently under the rule adopted after CP620. Keep the current [project state](PROJECT-STATE.json), README and qualification documents aligned. No report automatically qualifies source, closes a technical review or triggers an unreviewed push.
+Technical integration reviews occur every 20 significant research checkpoints. During DP361, reviewed significant development outcomes are published in batches of ten verified results, independently of the technical integration reviews; earlier publication is possible for a significant milestone. Keep the current [project state](PROJECT-STATE.json), README and qualification documents aligned. No report automatically qualifies source, closes a technical review or triggers an unreviewed push.
 
 ## Multi-version evidence and ordinary boot
 

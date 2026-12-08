@@ -16,7 +16,7 @@ BaseSystem First is the next graphical Darwin target after hosted kernel prerequ
 
 XNULINUX is an open engineering project and a practical guide to developing a kernel with AI. The goal is to make the software, engineering knowledge, working method, and reasoning portable. Clone the project, connect an agent to your own machine, give it the right context, and learn to produce results that another human or agent can independently check.
 
-The maintainer uses paid Pro-level services from OpenAI (ChatGPT/GPT), Anthropic (Claude), and xAI (Grok). GPT and Claude contribute to assigned engineering and review; Grok is consulted occasionally for independent comparative analysis. The maintainer controls assignments, builds, integration and publication. Use of these services does not imply sponsorship or endorsement, and the method does not require a particular paid subscription.
+One human maintainer, three paid Pro-level AI services (OpenAI ChatGPT/GPT, Anthropic Claude and xAI Grok), and a distributed engineering lab: local Intel and AMD machines, remote servers, networked tools and Borg backups. GPT and Claude handle assigned engineering and review; Grok provides occasional independent comparisons. The maintainer directs the work and controls builds and publication. [Laboratory and methodology](../AI-METHODOLOGY.md#a-distributed-engineering-laboratory).
 
 AI-assisted kernel development is already happening. We believe it will become a normal part of systems engineering. The point is not to replace technical judgment with generated answers. The point is to make good engineering judgment explicit, transferable, and testable.
 

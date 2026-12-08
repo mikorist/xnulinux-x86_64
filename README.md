@@ -20,7 +20,7 @@ XNULINUX is an independent experimental project committed to free software, deri
 
 The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) teaches how to use AI agents in real systems development: from workspace setup and first prompts to evidence, tests, independent review and handoff. The method is worth sharing even if the kernel never reaches every goal.
 
-The maintainer uses paid Pro-level services from OpenAI (ChatGPT/GPT), Anthropic (Claude), and xAI (Grok). GPT and Claude contribute to assigned engineering and review; Grok is consulted occasionally for independent comparative analysis. [How we work with AI](AI-METHODOLOGY.md).
+**One human. Three AI services. A distributed engineering lab.** One human maintainer, three paid Pro-level AI services (OpenAI ChatGPT/GPT, Anthropic Claude and xAI Grok), and a distributed engineering lab: local Intel and AMD machines, remote servers, networked tools and Borg backups. GPT and Claude handle assigned engineering and review; Grok provides occasional independent comparisons. The maintainer directs the work and controls builds and publication. [How we work with AI](AI-METHODOLOGY.md).
 
 If you want the story behind the engineering decisions, start with the [research monograph](research/monograph/README.md). If you want to know what actually works today, read the status below.
 
