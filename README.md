@@ -27,27 +27,13 @@ If you want the story behind the engineering decisions, start with the [research
 > [!IMPORTANT]
 > **Research project, not an installable release.** XNU Fusion Build15 has returned from checked early hosted XNU initialization in an isolated Intel-model TCG guest. Earlier standalone Intel and AMD model tests reached a project-owned Darwin PID 1. Full hosted execution, physical operation, Apple launchd and macOS applications remain unqualified.
 
-## XNU Fusion: hosted first, dedicated GRUB boot next
+## Two development paths
 
-**XNU Fusion. Two kernels. One system.**
+**XNULINUX Hosted.** XNU and version-matched Darwin run through FKI on an existing Linux installation, following AFK-surf. The initial goal is functional hosted execution on Intel x86_64, followed by independent AMD qualification with a shared XNU core and processor-specific adapters where needed. RAM and CPU allocations are configurable subject to host ownership and available resources.
 
-XNU Fusion is the planned integrated product of XNULINUX. The development Linux kernel has experimental built-in FKI integration; production integration remains subject to qualification. XNU remains a separate payload. No installable release or complete hosted desktop is qualified.
+**XNU Fusion.** A possible dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](docs/assets/architecture.svg).
 
-1. AFK-surf on Intel x86_64: functional hosted XNU, a version-matched Darwin userspace and a complete compatible desktop.
-2. The same architecture on AMD x86_64: a shared XNU core and FKI, with processor-specific adapters only where necessary. AMD work can proceed in parallel.
-3. A dedicated GNU GRUB boot package with both kernels: once the hosted infrastructure works on Intel and AMD, package Linux, FKI and XNU as one independently installable system.
-
-The third phase uses the results of the first two. It is not a new port, a new desktop or another product. Standard GNU GRUB starts Linux; Linux initializes and owns the hardware and drivers, then FKI starts the separate XNU payload when its dependencies are ready. The user enters Darwin. A minimal Linux initramfs and necessary host services are sufficient in principle; the actual requirements must be established by testing. No custom bootloader or mandatory conventional VM is intended.
-
-Performance is a design requirement: minimize avoidable boot work, start independent services concurrently where safe, and measure time from GRUB to a usable Darwin desktop on physical Intel and AMD machines. Measure FKI overhead, scheduling and interrupt latency and jitter, storage, networking, graphics, memory footprint and stability. Reuse Linux drivers and avoid unnecessary copies and context switches. Optimize from measurements without weakening isolation, recovery, driver correctness or security. No native boot time, speedup or performance parity is claimed yet.
-
-Liquorix is the owner-selected primary development and production Linux candidate, not a qualified final binary. The existing 7.3.5-2 reference maps to package tag 7.3-7 and Zen tag v7.3.5-lqx2. Keep the integration patch set small, retain broad driver coverage and host protections, review applicable upstream updates, and compare against independent Linux controls. The final configuration and performance must be measured on Intel and AMD.
-
-The product follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. This reuses mature drivers, avoids unnecessary kernel changes and keeps the GPL/APSL component boundary explicit; actual distribution rights still require review. Once hosted Intel and AMD work, standard GNU GRUB will boot the dedicated Linux/FKI/XNU package. Earlier XNU-only QEMU boots remain diagnostic evidence for kernel and userspace regressions, not an installation route or a physical product target. Full hosted execution and distribution remain unqualified.
-
-![Development sequence](docs/assets/parallel-boot.svg)
-
-![Dedicated dual-kernel boot](docs/assets/architecture.svg)
+Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Fusion is a separate development target built on the same foundation.
 
 ## Start here
 
@@ -97,11 +83,11 @@ The active work is Linux-hosted Monterey. The checked early XNU entry now return
 
 Build15 is the first checked return of this expanded early startup path. The original TUNABLES and LOCKS_EARLY phases and logical pmap preparation are required by the successful entry contract. Linux reported a successful return and its own PID 1 shut down cleanly. Both refusal controls passed. No Darwin scheduler, launchd or desktop ran.
 
-**Next:** Verify Build15 terminal state and owner cleanup where required, then move into the next startup and clock-init stage. Linux retains hardware and memory ownership. Full hosted and physical qualification remain open.
+**Development target:** sustained XNU execution on an existing Linux system through original kernel startup and version-matched Darwin userspace. Linux retains hardware and memory ownership. Full hosted and physical qualification remain open.
 
 **BaseSystem First:** version-matched Monterey Recovery is the first planned graphical Darwin target, after the hosted kernel prerequisites. Generic AFK-surf hosted installation remains separate from the optional Fusion GRUB/USB profile. No proprietary Recovery image is included.
 
-**25% of the desktop milestone index: 2 of 8 scoped milestones complete.** [How we count progress](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). This is not overall OS completion or a time estimate.
+[Recorded milestones and their evidence](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). Neither development target is complete.
 
 [The engineering report](research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md) · [The monograph](research/monograph/dp361-the-first-bootstrap-return.md) · [All development reports](research/2026-12/dp361-interim/README.md).
 

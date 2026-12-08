@@ -533,7 +533,7 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Retain exact Build15 checked return. Complete distinct terminal owner readback where required, then advance actual early startup and clock-init consumers under Linux ownership. Monterey Recovery remains the first planned graphical target. All HOLDs remain open.",
+  "next": "Immediate development priority: AFK-style sustained hosted XNU execution on an existing Linux system, through original kernel startup and version-matched Darwin userspace. XNU Fusion is a separate development target on the same foundation. Neither target is complete; existing qualification gates remain open.",
   "references": {
     "current_report": "research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
@@ -782,12 +782,12 @@
     "report_id": "2026-12-08-xnu-fusion-the-first-bootstrap-return"
   },
   "product": {
-    "name": "XNU Fusion",
+    "name": "XNULINUX",
     "project": "XNULINUX",
-    "tagline": "Two kernels. One system.",
+    "tagline": "XNU for the PC.",
     "status": "PLANNED_NOT_QUALIFIED",
     "linux_candidate": "Liquorix",
     "fki": "v5; review and module qualification before production built-in",
-    "description": "XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified. BaseSystem First is the next graphical Darwin target after hosted kernel prerequisites. We intend to boot version-matched Monterey Recovery before the full desktop. The optional XNU Fusion USB profile will use standard GNU GRUB, Liquorix Linux, FKI and our separate XNU, then a user-supplied BaseSystem image. Generic XNULINUX hosted installations retain the existing AFK-surf prepared-system-disk workflow. No proprietary Recovery image is included; user-supplied Apple software remains subject to applicable license restrictions. Recovery boot, installation, USB layout and physical operation are not yet qualified."
+    "description": "XNULINUX is an independent experimental XNU and Darwin project for Intel and AMD PCs following AFK-surf. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package combining Liquorix Linux, FKI and the same XNU payload. Neither is a qualified operating system or installable release. The immediate development priority is AFK-style hosted Darwin functionality on x86_64. Linux retains hardware, drivers and resources in both targets. Existing qualification and distribution gates remain unchanged."
   }
 }
