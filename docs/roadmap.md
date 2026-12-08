@@ -2,7 +2,7 @@
 
 ## XNULINUX development paths
 
-XNULINUX is an independent x86_64 XNU and Darwin project following AFK-surf. It explores two development paths: XNULINUX Hosted is the active development path, running XNU through FKI on an existing Linux installation; XNU Fusion is a paused development path for a dedicated system combining Liquorix Linux, FKI and XNU. Both use Linux-owned hardware and drivers, a separate XNU payload and a version-matched Darwin user environment. Neither a complete hosted desktop nor an installable Fusion release has been qualified.
+XNULINUX is an independent x86_64 XNU and Darwin project following AFK-surf. It explores two development paths: XNULINUX Hosted targets XNU through FKI on an existing Linux installation; XNU Fusion is a possible dedicated system combining Liquorix Linux, FKI and XNU. Both use Linux-owned hardware and drivers, a separate XNU payload and a version-matched Darwin user environment. Neither a complete hosted desktop nor an installable Fusion release has been qualified.
 
 [DP361 development report, results 81-87](../research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
 
@@ -18,13 +18,13 @@ DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kern
 
 ## Two development paths
 
-The immediate goal is the DP361 standalone PID 1 fixture running through the normal AFK-style Hosted lifecycle, followed by a version-matched system disk, original launchd, shell, normal applications and a graphical desktop. QEMU is an isolated test environment for the intended implementation. Neither path is complete. XNU Fusion development is paused; existing reports and source remain available.
+The immediate goal is the DP361 standalone PID 1 fixture running through the normal AFK-style Hosted lifecycle, followed by a version-matched system disk, original launchd, shell, normal applications and a graphical desktop. QEMU is an isolated test environment for the intended implementation. Neither path is complete. Existing research reports and source remain available.
 
-**XNULINUX Hosted (active development).** XNU and version-matched Darwin run through FKI on an existing Linux installation, following AFK-surf. The initial goal is functional hosted execution on Intel x86_64, followed by independent AMD qualification with a shared XNU core and processor-specific adapters where needed. RAM and CPU allocations are configurable subject to host ownership and available resources.
+**XNULINUX Hosted.** XNU and version-matched Darwin run through FKI on an existing Linux installation, following AFK-surf. The initial goal is functional hosted execution on Intel x86_64, followed by independent AMD qualification with a shared XNU core and processor-specific adapters where needed. RAM and CPU allocations are configurable subject to host ownership and available resources.
 
-**XNU Fusion (development paused).** A preserved plan for a dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](assets/architecture.svg).
+**XNU Fusion.** A possible dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](assets/architecture.svg).
 
-Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Fusion is preserved for possible future development; it will not resume automatically.
+Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Both targets share the same underlying architecture.
 
 The sequence below reflects project priorities rather than release dates. Start with the [DP361 desktop roadmap](../research/2026-12/dp361-interim/README.md) for the next engineering question. Dated checkpoint paragraphs record the priorities at the time; they are not a second list of current assignments. The [project philosophy](project-philosophy.md) is XNU for the PC: reuse Linux hardware infrastructure, qualify Intel and AMD x86_64 systems in parallel, and avoid dependence on traditional Hackintosh setups.
 
@@ -154,7 +154,7 @@ CP460 closes the native SRSO gate for the tested Ryzen Linux KVM component confi
 
 ## Why the QEMU diagnostic path is retained
 
-XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted is the active target on an existing Linux installation; XNU Fusion is a paused development path for a dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [current product plan](#product-plan-hosted-first-dedicated-grub-boot-next).
+XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [current product plan](#product-plan-hosted-first-dedicated-grub-boot-next).
 
 ## Historical context for the current boundary
 

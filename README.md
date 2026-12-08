@@ -29,11 +29,11 @@ If you want the story behind the engineering decisions, start with the [research
 
 ## Two development paths
 
-**XNULINUX Hosted (active development).** XNU and version-matched Darwin run through FKI on an existing Linux installation, following AFK-surf. The initial goal is functional hosted execution on Intel x86_64, followed by independent AMD qualification with a shared XNU core and processor-specific adapters where needed. RAM and CPU allocations are configurable subject to host ownership and available resources.
+**XNULINUX Hosted.** XNU and version-matched Darwin run through FKI on an existing Linux installation, following AFK-surf. The initial goal is functional hosted execution on Intel x86_64, followed by independent AMD qualification with a shared XNU core and processor-specific adapters where needed. RAM and CPU allocations are configurable subject to host ownership and available resources.
 
-**XNU Fusion (development paused).** A preserved plan for a dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](docs/assets/architecture.svg).
+**XNU Fusion.** A possible dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](docs/assets/architecture.svg).
 
-Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Fusion is preserved for possible future development; it will not resume automatically.
+Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Both targets share the same underlying architecture.
 
 ## Start here
 
@@ -85,7 +85,7 @@ Build15 is the first checked return of this expanded early startup path. The ori
 
 **Development target:** sustained XNU execution on an existing Linux system through original kernel startup and version-matched Darwin userspace. Linux retains hardware and memory ownership. Full hosted and physical qualification remain open.
 
-**Next functional target:** replay the verified DP361 Darwin PID 1 fixture through the actual Hosted lifecycle, then use a normal Monterey system disk for original launchd, shell and desktop. XNU Fusion and its GRUB/USB profile are paused. No proprietary Apple image is included.
+**Next functional target:** replay the verified DP361 Darwin PID 1 fixture through the actual Hosted lifecycle, then use a normal Monterey system disk for original launchd, shell and desktop. No proprietary Apple image is included.
 
 [Recorded milestones and their evidence](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). Neither development target is complete.
 
