@@ -2,7 +2,7 @@
 
 ## Current desktop baseline
 
-DP361 is the baseline for the hosted desktop. Two of eight scoped functional milestones are complete (25%): the integrated dual-host build and Intel/AMD QEMU PID 1. Current integration targets native hosted XNU entry and FKI memory/CPU ownership; independent userspace diagnostics retain their own scope. This index does not measure time, effort, release readiness or complete OS functionality. Hosted and physical qualification remain separate. [Current evidence and reporting method](../../research/2026-12/dp361-interim/README.md).
+DP361 is the baseline for the hosted desktop. Two of eight scoped functional milestones are complete (25%): the integrated dual-host build and Intel/AMD QEMU PID 1. Current integration builds on the Build15 checked early hosted return; terminal-state review and the next actual startup and clock-init consumers follow. Independent userspace diagnostics retain their own scope. This index does not measure time, effort, release readiness or complete OS functionality. Hosted and physical qualification remain separate. [Current evidence and reporting method](../../research/2026-12/dp361-interim/README.md).
 
 The research journal is a chronological record, not the entire public repository. Keep canonical reports linked to their source checkpoints and actual evidence.
 
@@ -46,7 +46,7 @@ For reader-facing changes, check the entry paths in the root README, getting-sta
 
 ## Reader-facing layout
 
-Keep a compact navigation line and short status summary above the detailed engineering history. Retain stable section headings used by publication updates, fold long historical detail without deleting it, and give diagrams a plain-text alternative. Group documentation by reader task rather than file chronology. Use accessible labels and genuine evidence links; do not add a build or release badge for an unqualified result. Keep [evidence navigation](../evidence/README.md) aligned with reviewed reports.
+Keep a compact navigation line and short status summary above the detailed engineering history. Show only the latest verified development phase and dated research update in the default README view. Put earlier CP/DP reports, older DP361 reports and historical engineering accounting in one closed Earlier research disclosure, with original evidence links and stable anchors. Apply the same current-first presentation on the public portal. Editorial updates do not count as development results. Retain stable section headings used by publication updates, fold long historical detail without deleting it, and give diagrams a plain-text alternative. Group documentation by reader task rather than file chronology. Use accessible labels and genuine evidence links; do not add a build or release badge for an unqualified result. Keep [evidence navigation](../evidence/README.md) aligned with reviewed reports.
 
 ## Mobile-first presentation
 
