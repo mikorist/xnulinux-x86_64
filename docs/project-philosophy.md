@@ -20,6 +20,16 @@ The intended platform includes both Intel and AMD x86_64 Linux PCs through a sha
 
 The same principle applies to XNU versions: adding Tahoe or a later target should extend the platform without discarding Monterey. Share validated infrastructure, not assumed ABI compatibility. See [version targets](version-targets.md).
 
+## A note from Mikorist
+
+I'm an old Unix guy from Zemun. I'm building this for myself. For years I've wanted to turn on a regular PC and have macOS come up. That's the whole idea. No startup pitch, no race, no need to impress anybody. I'm doing it because I damn well feel like it.
+
+I'm not on an AI company's payroll, and nobody is sponsoring me or handing me a rack of GPUs. I pay for the hardware, the AI subscriptions and the rest of the work out of my own pocket. I work with what I can afford. If somebody wants to chip in, donations made to support XNULINUX go right back into the project.
+
+If somebody else gets there first, good for them. If they've already solved a problem, I'd rather share what we know and use good free software than do the same job twice. I'm too old to race anybody. It'll take as long as it takes.
+
+*Mikorist*
+
 ## A note about the name
 
 GNU's Not Unix. XNU's Not Unix. XNU is not Linux. XNULINUX is what we call the attempt to make two very different kernels cooperate. Linux remains Linux, XNU remains XNU, and nobody has to win an operating-system argument for the project to work.
