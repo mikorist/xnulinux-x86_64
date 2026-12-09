@@ -120,3 +120,7 @@ Retain a known-good reference, distinguish a static overapproximation from a con
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
 
 If uncertainty persists, use [Recipe 06](06-MULTIPLE-AGENTS.md). If verified, prepare the handoff described in [Recipe 07](07-HANDOFF-AND-CONTRIBUTION.md).
+
+## Exercise: a module build is not an execution test
+
+Keep the candidate and integrated source identities separate. Build against the installed target headers, preserve actual MODPOST output, and compare results from cloud and local hosts without assuming interchangeable binaries. Check the same data contract independently and preserve the failing input before fixing it. A clean module build does not qualify the kernel lifecycle. [DP361 results 88-90](../../research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md).

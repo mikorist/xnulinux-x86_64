@@ -4,13 +4,15 @@
 
 ## XNU Fusion (December 5, 2026)
 
-XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, then integrate the qualified GPL provider directly into the production Linux kernel. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
+XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, and retain the shared module layout for the two development paths. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
 
-[DP361 development report, results 81-87](../research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
+[DP361 development report, results 88-90](../research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md).
 
-DP361 extraordinary update, results 81-87: exact XNU Fusion Build15 completed a checked hosted early bootstrap and returned to Linux in an isolated Broadwell-v2 TCG guest. Both negative controls refused correctly. Original TUNABLES and LOCKS_EARLY and logical pmap are required by the successful entry contract. No scheduler or Darwin userspace ran; independent Build15 terminal readback, AMD hosted, physical operation and release qualification remain open.
+DP361, results 88-90: independent Build15 terminal-state observation, a Linux-only owned-memory test, and a changed Monterey P1 kernel reaching the project-owned Darwin PID 1 in standalone Intel-model TCG. The shared Monterey P3 module sources also build and pass actual MODPOST on Liquorix, without warnings. The modules have not been activated; sustained hosted execution, physical Intel and AMD operation, original launchd and release qualification remain open.
 
-BaseSystem First is the next graphical Darwin target after hosted kernel prerequisites. We intend to boot version-matched Monterey Recovery before the full desktop. The optional XNU Fusion USB profile will use standard GNU GRUB, Liquorix Linux, FKI and our separate XNU, then a user-supplied BaseSystem image. Generic XNULINUX hosted installations retain the existing AFK-surf prepared-system-disk workflow. No proprietary Recovery image is included; user-supplied Apple software remains subject to applicable license restrictions. Recovery boot, installation, USB layout and physical operation are not yet qualified.
+Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
+
+For Fusion, version-matched user-supplied Monterey BaseSystem/Recovery is the planned first serious graphical stage. Generic Hosted uses a prepared ordinary system disk; Recovery is optional. No proprietary Apple image is included, and Recovery, installation and physical operation remain unqualified.
 
 ## Objective
 

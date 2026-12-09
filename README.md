@@ -25,7 +25,7 @@ The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) teaches how to us
 If you want the story behind the engineering decisions, start with the [research monograph](research/monograph/README.md). If you want to know what actually works today, read the status below.
 
 > [!IMPORTANT]
-> **Research project, not an installable release.** XNU Fusion Build15 has returned from checked early hosted XNU initialization in an isolated Intel-model TCG guest. Earlier standalone Intel and AMD model tests reached a project-owned Darwin PID 1. Full hosted execution, physical operation, Apple launchd and macOS applications remain unqualified.
+> **Research project, not an installable release.** The shared Monterey modules build locally, and a standalone Intel-model test of the changed P1 kernel reaches the project-owned Darwin PID 1. Complete hosted operation, physical qualification, Apple launchd and macOS applications remain open.
 
 ## Two development paths
 
@@ -33,7 +33,7 @@ If you want the story behind the engineering decisions, start with the [research
 
 **XNU Fusion.** A possible dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](docs/assets/architecture.svg).
 
-Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Both targets share the same underlying architecture.
+Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
 
 ## Start here
 
@@ -64,14 +64,15 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP361 (open) | December 8, 2026 | XNU Fusion Build15 | Result R87**
+**DP361 (open) | December 9, 2026 | Results R88-R90 | Shared Monterey modules**
 
-The active work is Linux-hosted Monterey. The checked early XNU entry now returns to Linux. We are working toward the next real kernel initialization stage, not starting another standalone port.
+DP361, results 88-90: independent Build15 terminal-state observation, a Linux-only owned-memory test, and a changed Monterey P1 kernel reaching the project-owned Darwin PID 1 in standalone Intel-model TCG. The shared Monterey P3 module sources also build and pass actual MODPOST on Liquorix, without warnings. The modules have not been activated; sustained hosted execution, physical Intel and AMD operation, original launchd and release qualification remain open.
 
 | Development area | Current evidence |
 | --- | --- |
-| Linux-hosted Monterey | Build15: checked early bootstrap return in isolated Broadwell-v2 TCG, with both negative controls correctly refused |
-| Product qualification | Full hosted Intel/AMD, physical operation, scheduler/userspace and source/license clearance remain open |
+| Shared Monterey modules | Both P3 modules build and pass actual Liquorix MODPOST; no runtime activation |
+| Functional XNU | R90 standalone Intel-model TCG reached the project-owned Darwin PID 1; earlier DP361 Intel and AMD baseline retained |
+| Product qualification | Sustained hosted runtime, physical Intel/AMD, original launchd, Recovery and distribution remain open |
 
 [Project state](PROJECT-STATE.json) · [Qualification matrix](docs/qualification-matrix.md) · [Roadmap](docs/roadmap.md).
 
@@ -79,19 +80,17 @@ The active work is Linux-hosted Monterey. The checked early XNU entry now return
 
 ### Research update
 
-**December 8, 2026: [XNU Fusion: The first bootstrap return, results 81-87](research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).**
+**December 9, 2026: [XNULINUX: Shared Monterey Module Integration, results 88-90](research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md).**
 
-Build15 is the first checked return of this expanded early startup path. The original TUNABLES and LOCKS_EARLY phases and logical pmap preparation are required by the successful entry contract. Linux reported a successful return and its own PID 1 shut down cleanly. Both refusal controls passed. No Darwin scheduler, launchd or desktop ran.
+Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
 
-**Development target:** sustained XNU execution on an existing Linux system through original kernel startup and version-matched Darwin userspace. Linux retains hardware and memory ownership. Full hosted and physical qualification remain open.
-
-**Next functional target:** replay the verified DP361 Darwin PID 1 fixture through the actual Hosted lifecycle, then use a normal Monterey system disk for original launchd, shell and desktop. No proprietary Apple image is included.
+**Next functional target:** Complete the reviewed common loader and machine-provider dependencies for the DP361-style Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, then qualify the same implementation for Fusion. Continue toward an ordinary Monterey system disk, original launchd, shell and desktop.
 
 [Recorded milestones and their evidence](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). Neither development target is complete.
 
-[The engineering report](research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md) · [The monograph](research/monograph/dp361-the-first-bootstrap-return.md) · [All development reports](research/2026-12/dp361-interim/README.md).
+[The engineering report](research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md) · [The monograph](research/monograph/dp361-shared-monterey-module-integration.md) · [All development reports](research/2026-12/dp361-interim/README.md).
 
-The public FKI source reference follows AFK-surf v5; it is not a qualified production x86 ABI. [FKI integration and upstream provenance](fki-ko/README.md). The shadow-CR3 proposal is historical research. The machine gets the last word. A successful compile is not a boot. A boot is not a desktop. [Why we keep the record](docs/project-philosophy.md#project-continuity).
+The public FKI source reference follows AFK-surf v5; it is not a qualified production x86 ABI. [FKI integration and upstream provenance](fki-ko/README.md). A successful compile is not a boot. A boot is not a desktop.
 
 <a id="earlier-research-dp017-to-dp356"></a>
 
@@ -101,6 +100,8 @@ The public FKI source reference follows AFK-surf v5; it is not a qualified produ
 These are historical snapshots, not the current development target. Original test scopes and failures remain in the reports. [Complete research journal](research/README.md) · [Earlier DP361 reports](research/2026-12/dp361-interim/README.md#dated-reports-within-dp361) · [Engineering history](ENGINEERING-HISTORY.md).
 
 ### Earlier DP361 reports
+
+- [December 8, 2026: XNU Fusion, The first bootstrap return, results 81-87](research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md)
 
 - [December 6, 2026: XNU Fusion, The bootstrap boundary, results 71-80](research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md)
 - [December 6, 2026: XNU Fusion, Building the kernel, results 61-70](research/2026-12/dp361-interim/reports/2026-12-06-xnu-fusion-building-the-kernel.md)
@@ -397,7 +398,7 @@ macOS, Metal and XNU are trademarks of Apple Inc. This project is not affiliated
 
 ## Incremental public development
 
-Reviewed DP361 development results, including meaningful failures, are published every ten distinct verified results. Earlier publication is possible for a significant milestone. The 20-checkpoint technical integration review remains separate. The latest extraordinary report covers R81-R87; the next regular cycle starts with R88. Passing research tests does not promote unqualified code or authorize redistribution. See the [publication workflow](docs/maintainers/publication-workflow.md) and [research journal](research/README.md).
+Reviewed DP361 development results, including meaningful failures, are published every ten distinct verified results. Earlier publication is possible for a significant milestone. The 20-checkpoint technical integration review remains separate. The latest extraordinary report covers R88-R90; the next regular cycle covers R91-R100. Passing research tests does not promote unqualified code or authorize redistribution. See the [publication workflow](docs/maintainers/publication-workflow.md) and [research journal](research/README.md).
 
 ## Evidence and demonstrations
 

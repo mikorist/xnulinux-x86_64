@@ -4,9 +4,9 @@
 
 XNULINUX is an independent x86_64 XNU and Darwin project following AFK-surf. It explores two development paths: XNULINUX Hosted targets XNU through FKI on an existing Linux installation; XNU Fusion is a possible dedicated system combining Liquorix Linux, FKI and XNU. Both use Linux-owned hardware and drivers, a separate XNU payload and a version-matched Darwin user environment. Neither a complete hosted desktop nor an installable Fusion release has been qualified.
 
-[DP361 development report, results 81-87](../research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
+[DP361 development report, results 88-90](../research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md).
 
-DP361 extraordinary update, results 81-87: exact XNU Fusion Build15 completed a checked hosted early bootstrap and returned to Linux in an isolated Broadwell-v2 TCG guest. Both negative controls refused correctly. Original TUNABLES and LOCKS_EARLY and logical pmap are required by the successful entry contract. No scheduler or Darwin userspace ran; independent Build15 terminal readback, AMD hosted, physical operation and release qualification remain open.
+DP361, results 88-90: independent Build15 terminal-state observation, a Linux-only owned-memory test, and a changed Monterey P1 kernel reaching the project-owned Darwin PID 1 in standalone Intel-model TCG. The shared Monterey P3 module sources also build and pass actual MODPOST on Liquorix, without warnings. The modules have not been activated; sustained hosted execution, physical Intel and AMD operation, original launchd and release qualification remain open.
 
 The active Hosted target is an ordinary Monterey system disk, original launchd and a normal Darwin user environment. Monterey Recovery remains an optional diagnostic input, not a required milestone. The optional XNU Fusion USB profile will use standard GNU GRUB, Liquorix Linux, FKI and our separate XNU, then a user-supplied BaseSystem image. Generic XNULINUX hosted installations retain the existing AFK-surf prepared-system-disk workflow. No proprietary Recovery image is included; user-supplied Apple software remains subject to applicable license restrictions. Recovery boot, installation, USB layout and physical operation are not yet qualified.
 

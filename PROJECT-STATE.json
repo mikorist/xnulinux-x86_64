@@ -533,9 +533,9 @@
       "source_license_clearance": "HOLD"
     }
   },
-  "next": "Reproduce the verified DP361 Darwin PID 1 fixture through the normal AFK-style Hosted lifecycle, then extend that same runtime to an ordinary Monterey system disk, original launchd, shell and desktop. Existing qualification gates remain open.",
+  "next": "Complete the reviewed common loader and machine-provider dependencies for the DP361-style Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, then qualify the same implementation for Fusion. Continue toward an ordinary Monterey system disk, original launchd, shell and desktop.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -705,12 +705,12 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP361 scoped integrated kernel baseline: identical 1,114-input builds on both hosts, with owned PID 1 under Intel Broadwell-v2 and AMD EPYC-Milan-v1 QEMU TCG UP. Complete hosted, physical, original launchd and clean-source qualification remain HOLD.",
-      "latest_standalone_scoped_component": "DP361: original Mach traps, commpage CPU identity and time executed in owned PID 1 fixtures on Intel and AMD QEMU TCG models; original IPC fixture static link only. No hosted or physical qualification."
+      "latest_standalone_scoped_component": "R90 changed P1 Monterey kernel reached owned Darwin PID 1 in standalone Broadwell-v2 TCG UP. Earlier DP361 Intel/AMD standalone baseline remains separate; no new AMD or hosted qualification."
     },
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361 extraordinary update, results 81-87: exact XNU Fusion Build15 completed a checked hosted early bootstrap and returned to Linux in an isolated Broadwell-v2 TCG guest. Both negative controls refused correctly. Original TUNABLES and LOCKS_EARLY and logical pmap are required by the successful entry contract. No scheduler or Darwin userspace ran; independent Build15 terminal readback, AMD hosted, physical operation and release qualification remain open.",
+      "latest_scoped_component": "DP361, results 88-90: independent Build15 terminal-state observation, a Linux-only owned-memory test, and a changed Monterey P1 kernel reaching the project-owned Darwin PID 1 in standalone Intel-model TCG. The shared Monterey P3 module sources also build and pass actual MODPOST on Liquorix, without warnings. The modules have not been activated; sustained hosted execution, physical Intel and AMD operation, original launchd and release qualification remain open.",
       "architecture_selection": "AFK_SURF_LINUX_FKI_REFERENCE_SELECTED",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -776,10 +776,10 @@
         "status": "PENDING"
       }
     ],
-    "report_date": "2026-12-08",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md",
+    "report_date": "2026-12-09",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-08-xnu-fusion-the-first-bootstrap-return"
+    "report_id": "2026-12-09-shared-monterey-module-integration"
   },
   "product": {
     "name": "XNULINUX",
@@ -787,7 +787,7 @@
     "tagline": "XNU for the PC.",
     "status": "PLANNED_NOT_QUALIFIED",
     "linux_candidate": "Liquorix",
-    "fki": "v5; review and module qualification before production built-in",
-    "description": "XNULINUX is an independent experimental XNU and Darwin project for Intel and AMD PCs following AFK-surf. XNULINUX Hosted targets an existing Linux system. XNU Fusion is a possible dedicated GNU GRUB package combining Liquorix Linux, FKI and XNU. Neither target is complete or installable. Linux retains hardware, drivers and resources. Existing qualification and distribution gates remain unchanged."
+    "fki": "v5; shared fki.ko and xnu.ko module layout, independently qualified per target",
+    "description": "Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system. Neither path is complete or installable. Linux retains hardware, drivers and resources. Existing qualification and distribution gates remain unchanged."
   }
 }

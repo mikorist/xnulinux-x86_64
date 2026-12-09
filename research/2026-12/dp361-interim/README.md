@@ -53,7 +53,7 @@ Primary receipt SHA-256 values from the journal:
 
 ## From here to the desktop
 
-The current product priority is native hosted XNU entry and FKI memory/CPU integration on Intel and AMD, following AFK-surf. Preserve the existing VM-only test path to exercise original Mach traps, commpage, time, synchronization and IPC independently where eligible. Integrate version-matched LibSystem and dyld, original launchd, applications, display and input in the hosted environment. Only after both hosted targets work will the dedicated GNU GRUB package start Linux and XNU through FKI. Linux retains the drivers and hardware; this minimizes unnecessary kernel changes and keeps component license boundaries explicit. Report each meaningful result with the exact kernel identity, executable/test scope, host and result, evidence and remaining blockers. Dates distinguish progress reports within DP361; a new kernel number is not required. All existing HOLDs remain, including ordinary AMD admission, SMP, physical/hosted qualification and source/license clearance. No installable release.
+The current product priority is native hosted XNU entry and FKI memory/CPU integration on Intel and AMD, following AFK-surf. Preserve the existing VM-only test path to exercise original Mach traps, commpage, time, synchronization and IPC independently where eligible. Integrate version-matched LibSystem and dyld, original launchd, applications, display and input in the hosted environment. Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system. Linux retains the drivers and hardware; this minimizes unnecessary kernel changes and keeps component license boundaries explicit. Report each meaningful result with the exact kernel identity, executable/test scope, host and result, evidence and remaining blockers. Dates distinguish progress reports within DP361; a new kernel number is not required. All existing HOLDs remain, including ordinary AMD admission, SMP, physical/hosted qualification and source/license clearance. No installable release.
 
 ## Dated reports within DP361
 
@@ -80,3 +80,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 6, 2026: XNU Fusion, The bootstrap boundary, results 71-80](reports/2026-12-06-xnu-fusion-the-bootstrap-boundary.md).
 
 - [December 8, 2026: XNU Fusion, The first bootstrap return, extraordinary results 81-87](reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
+
+- [December 9, 2026: XNULINUX, Shared Monterey Module Integration, extraordinary results 88-90](reports/2026-12-09-shared-monterey-module-integration.md).
