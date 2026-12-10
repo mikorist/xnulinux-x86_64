@@ -531,11 +531,34 @@
       "physical_standalone": "HOLD",
       "native_hosted": "HOLD",
       "source_license_clearance": "HOLD"
+    },
+    "shared_monterey_candidate_build": {
+      "status": "PASS_SCOPED_INCREMENTAL_BUILD",
+      "date": "2026-12-10",
+      "xnu_link_inputs": 1118,
+      "recompiled_units": 183,
+      "retained_objects": 935,
+      "undefined_symbols": 0,
+      "kernel_sha256": "5fa7e50f5dbdc2204644f278a788fb9382b7a0d1656010ff604e90b8ad106da5",
+      "target": "7.3.5-2-liquorix-amd64",
+      "fki_sha256": "9e755b4792c06ae5249b9ef512abc4930927c94d4e7bbef389e8dd061eee6cd3",
+      "xnu_module_sha256": "41021576c75cef4237f00c6f07ab9f2070f9e00914f0dcb35d49d4a8abf763d1",
+      "module_imports": [
+        156,
+        51
+      ],
+      "fki_objtool_warnings": 4,
+      "signed_modules": false,
+      "standalone": "PASS_SCOPED_BROADWELL_TCG_UP_OWNED_PID1",
+      "hosted_activation": "NOT_RUN",
+      "clean_source_build": "HOLD",
+      "runtime": "HOLD",
+      "report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md"
     }
   },
-  "next": "Complete the reviewed common loader and machine-provider dependencies for the DP361-style Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, then qualify the same implementation for Fusion. Continue toward an ordinary Monterey system disk, original launchd, shell and desktop.",
+  "next": "Review the proposed provider, protection, signing and lifecycle requirements before any separately authorized hosted test. The next functional target remains the owned Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, followed by independent Fusion qualification and an ordinary Monterey system disk, original launchd, shell and desktop.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -705,12 +728,12 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP361 scoped integrated kernel baseline: identical 1,114-input builds on both hosts, with owned PID 1 under Intel Broadwell-v2 and AMD EPYC-Milan-v1 QEMU TCG UP. Complete hosted, physical, original launchd and clean-source qualification remain HOLD.",
-      "latest_standalone_scoped_component": "R90 changed P1 Monterey kernel reached owned Darwin PID 1 in standalone Broadwell-v2 TCG UP. Earlier DP361 Intel/AMD standalone baseline remains separate; no new AMD or hosted qualification."
+      "latest_standalone_scoped_component": "December 10: the 1,118-object shared Monterey candidate reached owned Darwin PID 1 in standalone Broadwell-v2 TCG UP. Earlier DP361 Intel/AMD baseline remains separate; no new AMD, physical or hosted qualification."
     },
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "DP361, results 88-90: independent Build15 terminal-state observation, a Linux-only owned-memory test, and a changed Monterey P1 kernel reaching the project-owned Darwin PID 1 in standalone Intel-model TCG. The shared Monterey P3 module sources also build and pass actual MODPOST on Liquorix, without warnings. The modules have not been activated; sustained hosted execution, physical Intel and AMD operation, original launchd and release qualification remain open.",
+      "latest_scoped_component": "December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified.",
       "architecture_selection": "AFK_SURF_LINUX_FKI_REFERENCE_SELECTED",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -776,10 +799,10 @@
         "status": "PENDING"
       }
     ],
-    "report_date": "2026-12-09",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md",
+    "report_date": "2026-12-10",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-09-shared-monterey-module-integration"
+    "report_id": "2026-12-10-first-complete-shared-monterey-build"
   },
   "product": {
     "name": "XNULINUX",

@@ -4,15 +4,26 @@
 
 XNULINUX is an independent x86_64 XNU and Darwin project following AFK-surf. It explores two development paths: XNULINUX Hosted targets XNU through FKI on an existing Linux installation; XNU Fusion is a possible dedicated system combining Liquorix Linux, FKI and XNU. Both use Linux-owned hardware and drivers, a separate XNU payload and a version-matched Darwin user environment. Neither a complete hosted desktop nor an installable Fusion release has been qualified.
 
-[DP361 development report, results 88-90](../research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md).
+[December 10 shared Monterey build report](../research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).
 
 The active Hosted target is an ordinary Monterey system disk, original launchd and a normal Darwin user environment. Monterey Recovery remains an optional diagnostic input, not a required milestone. The optional XNU Fusion USB profile will use standard GNU GRUB, Liquorix Linux, FKI and our separate XNU, then a user-supplied BaseSystem image. Generic XNULINUX hosted installations retain the existing AFK-surf prepared-system-disk workflow. No proprietary Recovery image is included; user-supplied Apple software remains subject to applicable license restrictions. Recovery boot, installation, USB layout and physical operation are not yet qualified.
 
-DP361, results 88-90: independent Build15 terminal-state observation, a Linux-only owned-memory test, and a changed Monterey P1 kernel reaching the project-owned Darwin PID 1 in standalone Intel-model TCG. The shared Monterey P3 module sources also build and pass actual MODPOST on Liquorix, without warnings. The modules have not been activated; sustained hosted execution, physical Intel and AMD operation, original launchd and release qualification remain open.
+December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified.
 
 Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
 
 > **Project architecture:** XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
+
+## December 10 candidate build scope
+
+| Area | Recorded status | Remaining qualification |
+| --- | --- | --- |
+| Shared Monterey XNU build | PASS_SCOPED: 183 affected/new units, 1,118 linked inputs, zero undefined symbols | Independent clean-source reconstruction, optional configurations, full symbolset tool qualification |
+| Standalone regression of the changed image | PASS_SCOPED: Broadwell-v2 TCG UP, owned Darwin PID 1, observed SMEP/SMAP enabled | No direct live hook readback, no new AMD regression, no physical or hosted boot |
+| Actual Hosted module build | PASS_SCOPED: both modules built against Liquorix 7.3.5-2; 156 and 51 imports resolved | Unsigned modules, four retained FKI objtool warnings, provider and protection review, runtime and Fusion qualification |
+| Sustained hosted Darwin, original launchd, desktop and distribution | HOLD | Separate runtime, resource ownership, lifecycle, physical and license evidence |
+
+The retained DP361 reference is not replaced by this candidate. No HOLD is closed. [Full build evidence](../research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).
 
 ## DP361 interim update (December 5, 2026)
 

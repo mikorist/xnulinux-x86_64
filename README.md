@@ -64,14 +64,14 @@ No magic EFI folder, no mystery installer. If your GPU appears in a source direc
 
 ## Current status
 
-**DP361 (open) | December 9, 2026 | Results R88-R90 | Shared Monterey modules**
+**DP361 (open) | December 10, 2026 | First complete shared Monterey candidate build**
 
-DP361, results 88-90: independent Build15 terminal-state observation, a Linux-only owned-memory test, and a changed Monterey P1 kernel reaching the project-owned Darwin PID 1 in standalone Intel-model TCG. The shared Monterey P3 module sources also build and pass actual MODPOST on Liquorix, without warnings. The modules have not been activated; sustained hosted execution, physical Intel and AMD operation, original launchd and release qualification remain open.
+December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified.
 
 | Development area | Current evidence |
 | --- | --- |
-| Shared Monterey modules | Both P3 modules build and pass actual Liquorix MODPOST; no runtime activation |
-| Functional XNU | R90 standalone Intel-model TCG reached the project-owned Darwin PID 1; earlier DP361 Intel and AMD baseline retained |
+| Shared Monterey candidate | Incremental 1,118-object XNU link and both actual target modules; no runtime activation |
+| Functional XNU | New kernel repeats R90 standalone Intel-model PID 1; earlier DP361 Intel and AMD baseline retained |
 | Product qualification | Sustained hosted runtime, physical Intel/AMD, original launchd, Recovery and distribution remain open |
 
 [Project state](PROJECT-STATE.json) · [Qualification matrix](docs/qualification-matrix.md) · [Roadmap](docs/roadmap.md).
@@ -80,15 +80,15 @@ DP361, results 88-90: independent Build15 terminal-state observation, a Linux-on
 
 ### Research update
 
-**December 9, 2026: [XNULINUX: Shared Monterey Module Integration, results 88-90](research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md).**
+**December 10, 2026: [XNULINUX: First Complete Shared Monterey Build](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).**
 
 Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
 
-**Next functional target:** Complete the reviewed common loader and machine-provider dependencies for the DP361-style Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, then qualify the same implementation for Fusion. Continue toward an ordinary Monterey system disk, original launchd, shell and desktop.
+**Next functional target:** Review the proposed provider, protection, signing and lifecycle requirements before any separately authorized hosted test. The next functional target remains the owned Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, followed by independent Fusion qualification and an ordinary Monterey system disk, original launchd, shell and desktop.
 
 [Recorded milestones and their evidence](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). Neither development target is complete.
 
-[The engineering report](research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md) · [The monograph](research/monograph/dp361-shared-monterey-module-integration.md) · [All development reports](research/2026-12/dp361-interim/README.md).
+[The engineering report](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) · [The monograph](research/monograph/dp361-first-complete-shared-monterey-build.md) · [All development reports](research/2026-12/dp361-interim/README.md).
 
 The public FKI source reference follows AFK-surf v5; it is not a qualified production x86 ABI. [FKI integration and upstream provenance](fki-ko/README.md). A successful compile is not a boot. A boot is not a desktop.
 
@@ -100,6 +100,8 @@ The public FKI source reference follows AFK-surf v5; it is not a qualified produ
 These are historical snapshots, not the current development target. Original test scopes and failures remain in the reports. [Complete research journal](research/README.md) · [Earlier DP361 reports](research/2026-12/dp361-interim/README.md#dated-reports-within-dp361) · [Engineering history](ENGINEERING-HISTORY.md).
 
 ### Earlier DP361 reports
+
+- [December 9, 2026: Shared Monterey Module Integration, results 88-90](research/2026-12/dp361-interim/reports/2026-12-09-shared-monterey-module-integration.md).
 
 - [December 8, 2026: XNU Fusion, The first bootstrap return, results 81-87](research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md)
 
@@ -398,7 +400,7 @@ macOS, Metal and XNU are trademarks of Apple Inc. This project is not affiliated
 
 ## Incremental public development
 
-Reviewed DP361 development results, including meaningful failures, are published every ten distinct verified results. Earlier publication is possible for a significant milestone. The 20-checkpoint technical integration review remains separate. The latest extraordinary report covers R88-R90; the next regular cycle covers R91-R100. Passing research tests does not promote unqualified code or authorize redistribution. See the [publication workflow](docs/maintainers/publication-workflow.md) and [research journal](research/README.md).
+Reviewed DP361 development results, including meaningful failures, are published every ten distinct verified results. Earlier publication is possible for a significant milestone. The 20-checkpoint technical integration review remains separate. The last numbered extraordinary report covers R88-R90; the December 10 build report is unnumbered. The next regular cycle covers R91-R100. Passing research tests does not promote unqualified code or authorize redistribution. See the [publication workflow](docs/maintainers/publication-workflow.md) and [research journal](research/README.md).
 
 ## Evidence and demonstrations
 
