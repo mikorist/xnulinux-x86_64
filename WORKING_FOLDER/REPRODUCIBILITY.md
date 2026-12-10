@@ -12,4 +12,10 @@ Prepare isolated candidates and finite test plans. Record the exact commands, in
 
 When an artifact or original recipe is absent from the public revision, identify the precise missing dependency and whether it can be reconstructed from public sources. Report what can actually be reproduced; do not promise that every historical experiment can run from the repository alone until a clean-clone test establishes that fact.
 
+## A retained build is not a fresh build
+
+A previously verified object may be reused only within its established scope. Keep the original input identity, dependency record, compiler identity and output hash. When shared headers change, inspect their recorded consumers as well as the edited sources. Check the actual dependency paths used by the new compile; a matching filename is not proof of matching contents.
+
+The December 10 integration compiled 183 affected or new units and linked 1,118 objects, including 935 verified retained objects. The complete incremental link and target module builds are recorded separately from the standalone guest observation. Missing generated inputs and unavailable build tools remain explicit limitations. This report is not a publicly distributed clean-source build kit. [Shared Monterey build evidence](../research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).
+
 The [recovery inventory](RECOVERY.md) now carries the exact ordered DP296 input identities and normalized command vectors. This does not remove the clean-source and license HOLDs.

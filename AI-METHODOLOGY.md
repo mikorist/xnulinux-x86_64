@@ -44,6 +44,16 @@ This is a personal acknowledgment, not a claim of affiliation, sponsorship or en
 5. Distinguish guest failures from verification-harness failures.
 6. Review and integrate logically complete changes; retain failed experiments and their explanations.
 
+## A case study in independent integration
+
+The December 10 shared Monterey build is an example of why implementation and verification are separate assignments. Claude delivered the adapted candidate and recorded the limitations of its cloud build. GPT verified the transferred files, reproduced the relevant local build inputs and checked the actual target artifacts. The maintainer selected the architecture and controlled the allowed scope. A manifest established the integrity of the recorded transfer, not the completeness of the original cloud workspace.
+
+The first local compiler error was a header absent from a reduced historical build stage, not a missing upstream file. Subsequent compiler failures exposed actual Monterey compatibility differences. Those were corrected in a separate integration stage, with unsuccessful attempts retained and the original warning policy intact. Dependency records, rather than edited filenames alone, determined the recompilation scope. Actual link, module metadata and a separate standalone control were checked independently.
+
+The result is an incremental build with retained, hash-verified inputs, not a clean-environment source reconstruction. Both target modules compiled, but neither was loaded. Their signatures, execution-provider qualification and licensing remain open. Agent confidence, matching model opinions and a green compiler exit cannot authorize activation. The durable handoff and evidence receipts, rather than a chat transcript or a particular model's memory, carry the work across sessions.
+
+[Technical report](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) | [Engineering narrative](research/monograph/dp361-first-complete-shared-monterey-build.md).
+
 ## Tooling interruptions and historical record
 
 AI tooling interruptions are documented separately from kernel and test failures. The [November 26 support escalation](research/2026-11/history/ai-assisted-tooling-incident-2026-11-26.md) records the maintainer-reported disruption and subsequent observation without asserting a confirmed internal cause or resolution. Preserve authorization, isolation and host-ownership requirements. The [engineering history through CP612](research/2026-11/history/engineering-history-through-612.md) records the wider research progression.

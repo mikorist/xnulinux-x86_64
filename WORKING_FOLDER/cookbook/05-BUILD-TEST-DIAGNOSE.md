@@ -115,6 +115,12 @@ Pin the exact linked image and reconstruct actual instruction intervals with ext
 
 Retain a known-good reference, distinguish a static overapproximation from a conditional execution path, preserve negative controls, and compare the actual build and runtime receipts. Keep component, scoped execution, and full qualification separate. Assign one integrator and retain independent implementation and review provenance. [Build15 report](../../research/2026-12/dp361-interim/reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
 
+### Exercise: distinguish a missing input from a source defect
+
+For a new translation unit, compare a missing header with the pinned upstream tree, the full export tree and the reduced build stage. Preserve the first failure. Identify whether the staging recipe or the candidate source is at fault, then keep the corrected attempt separate. A previous unit's complete dependency list may be incomplete for a new consumer.
+
+Before admitting a new link, reconcile changed header consumers, retained object identities and generated metadata. Distinguish a target export-table check from an actual target build, and a complete incremental link from a clean-source reconstruction. Keep standalone regression evidence separate from hosted runtime qualification. [December 10 build report](../../research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).
+
 ## Step 4: Verify and report
 
 Compare the result with the original acceptance criteria, relevant regressions and known negative controls. Keep full local evidence, but send a compact review packet. Use [the result template](../templates/RESULT.md). Report PASS_SCOPED, FAIL, HOLD, INCOMPLETE or UNVERIFIED as warranted by the actual observation.
