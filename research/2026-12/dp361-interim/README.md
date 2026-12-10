@@ -82,3 +82,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 8, 2026: XNU Fusion, The first bootstrap return, extraordinary results 81-87](reports/2026-12-08-xnu-fusion-the-first-bootstrap-return.md).
 
 - [December 9, 2026: XNULINUX, Shared Monterey Module Integration, extraordinary results 88-90](reports/2026-12-09-shared-monterey-module-integration.md).
+
+- [December 10, 2026: First complete shared Monterey candidate build and standalone regression](reports/2026-12-10-first-complete-shared-monterey-build.md). Unnumbered build evidence; no hosted activation.

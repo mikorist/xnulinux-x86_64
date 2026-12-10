@@ -233,6 +233,10 @@ This is a reviewed research update, not a new numbered chapter.
 
 [Read the thematic monograph entry](dp361-shared-monterey-module-integration.md). The numbered chapter sequence is unchanged.
 
+### December 10, 2026: The first complete shared Monterey build
+
+[Read the engineering narrative](dp361-first-complete-shared-monterey-build.md) and its [technical report](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md). This thematic account preserves the numbered chapter sequence and does not claim a hosted boot.
+
 [Back to research journal](../README.md)
 
 ---
