@@ -22,11 +22,29 @@ The project brings XNU to standard x86_64 PCs running Linux, targeting Intel and
 
 ## Two development paths
 
-**XNULINUX Hosted.** XNU and version-matched Darwin run through FKI on an existing Linux installation, following AFK-surf. The initial goal is functional hosted execution on Intel x86_64, followed by independent AMD qualification with a shared XNU core and processor-specific adapters where needed. RAM and CPU allocations are configurable subject to host ownership and available resources.
+**XNULINUX Hosted** targets an existing Linux installation. Linux keeps the hardware, drivers and resources; `fki.ko` provides the execution backend and `xnu.ko` loads Monterey XNU. CMA supplies memory and the existing `linux64` ABI 9 provides ordinary host services.
 
-**XNU Fusion.** A possible dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](assets/architecture.svg).
+**XNU Fusion** targets a dedicated Liquorix Linux system started through standard GNU GRUB. It uses the same module sources and XNU core, with separate builds and qualification required for its own target. Installation and Recovery are future work.
 
-Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Both targets share the same underlying architecture.
+![Hosted and Fusion candidate startup paths](assets/shared-deployment-paths.svg)
+
+*Proposed Hosted and Fusion startup paths. The sources are shared; target binaries and runtime qualification are independent.*
+
+Both paths are research targets, not working hosted systems. The December 10 build and Intel TCG standalone regression passed; no Linux module was loaded. Hosted and Fusion runtime, physical Intel/AMD operation, original launchd and distribution remain unqualified.
+
+### Shared components and upstream provenance
+
+The December 10 candidate follows [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux), with a version-matched Monterey XNU core. The integration uses the reviewed [Beringia](https://github.com/cxgreat2014/Beringia) revision `39980d4b397360cd65b0adeff35b8fd8b68dacc5` for its x86 execution and hosted machine-layer reference. Beringia's `host/cpu.c`, `world.c` and `world_asm.S` (GPL-2.0-only) form the adapted execution backend in `fki.ko`. Its hosted XNU machine layer is ported to DP361 and retargeted to `linux64_x86_call`.
+
+The existing integration retains CMA-backed memory, the `xnu.ko` loader, ordinary `linux64` ABI 9 services and the FKI lifecycle. These are AFK-derived and project-maintained components, not a claim that their upstream authorship belongs to XNULINUX. The candidate uses one common service boundary. The actual target builds resolve all 156 FKI and 51 XNU module imports, with no kallsyms or kprobe imports. The execution and machine-layer code still requires runtime qualification; source licensing and distribution review remain open.
+
+[IHK/McKernel](https://ihkmckernel.readthedocs.io/en/latest/) was studied for its lifecycle model. In the reviewed IHK revision `3114d9e7101ad52030eb3effa849a5c108972a1f`, the source review counted 37 `kallsyms_lookup_name` uses in its x86 execution path, which also relies on rewriting a Linux trampoline. That dependency on unexported Linux internals is why the project did not adopt IHK as its runtime basis. The count refers to that revision and review, not every IHK release. We came close enough to supercomputer research to learn from it, but the target remains an ordinary PC.
+
+![Shared Monterey component provenance](assets/shared-component-provenance.svg)
+
+*Beringia contributes the x86 execution and machine-layer reference. Existing AFK-derived, XNULINUX-maintained components retain their service boundary. IHK is a lifecycle reference only.*
+
+[Build evidence](../research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).
 
 <a id="research-update-dp117-to-dp136"></a>
 

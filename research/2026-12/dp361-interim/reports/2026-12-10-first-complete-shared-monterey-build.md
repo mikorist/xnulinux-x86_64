@@ -20,6 +20,28 @@ The separate implementation candidate prepared by Claude combines the existing o
 
 The original DP361 source and binary, the original R90 control and the implementation candidate were preserved. Build fixes were made in a separate integration stage.
 
+## Architecture and reference selection
+
+**XNULINUX Hosted** targets an existing Linux installation. Linux keeps the hardware, drivers and resources; `fki.ko` provides the execution backend and `xnu.ko` loads Monterey XNU. CMA supplies memory and the existing `linux64` ABI 9 provides ordinary host services.
+
+**XNU Fusion** targets a dedicated Liquorix Linux system started through standard GNU GRUB. It uses the same module sources and XNU core, with separate builds and qualification required for its own target. Installation and Recovery are future work.
+
+![Hosted and Fusion candidate startup paths](../../../../docs/assets/shared-deployment-paths.svg)
+
+*Proposed Hosted and Fusion startup paths. The sources are shared; target binaries and runtime qualification are independent.*
+
+### Shared components and upstream provenance
+
+The December 10 candidate follows [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux), with a version-matched Monterey XNU core. The integration uses the reviewed [Beringia](https://github.com/cxgreat2014/Beringia) revision `39980d4b397360cd65b0adeff35b8fd8b68dacc5` for its x86 execution and hosted machine-layer reference. Beringia's `host/cpu.c`, `world.c` and `world_asm.S` (GPL-2.0-only) form the adapted execution backend in `fki.ko`. Its hosted XNU machine layer is ported to DP361 and retargeted to `linux64_x86_call`.
+
+The existing integration retains CMA-backed memory, the `xnu.ko` loader, ordinary `linux64` ABI 9 services and the FKI lifecycle. These are AFK-derived and project-maintained components, not a claim that their upstream authorship belongs to XNULINUX. The candidate uses one common service boundary. The actual target builds resolve all 156 FKI and 51 XNU module imports, with no kallsyms or kprobe imports. The execution and machine-layer code still requires runtime qualification; source licensing and distribution review remain open.
+
+[IHK/McKernel](https://ihkmckernel.readthedocs.io/en/latest/) was studied for its lifecycle model. In the reviewed IHK revision `3114d9e7101ad52030eb3effa849a5c108972a1f`, the source review counted 37 `kallsyms_lookup_name` uses in its x86 execution path, which also relies on rewriting a Linux trampoline. That dependency on unexported Linux internals is why the project did not adopt IHK as its runtime basis. The count refers to that revision and review, not every IHK release. We came close enough to supercomputer research to learn from it, but the target remains an ordinary PC.
+
+![Shared Monterey component provenance](../../../../docs/assets/shared-component-provenance.svg)
+
+*Beringia contributes the x86 execution and machine-layer reference. Existing AFK-derived, XNULINUX-maintained components retain their service boundary. IHK is a lifecycle reference only.*
+
 ## Independent compilation
 
 The initial cloud build was useful but incomplete: the two modules compiled against vanilla 7.3.5 with the target configuration and the actual target symbol table, not the actual Liquorix headers. The cloud used GCC 13.3; the target uses GCC 14.2. Its configuration conversion lost Liquorix-specific options, and its module vermagic was not the target vermagic. No XNU compile, link or standalone regression was available there.

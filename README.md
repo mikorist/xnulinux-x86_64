@@ -25,15 +25,25 @@ The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) teaches how to us
 If you want the story behind the engineering decisions, start with the [research monograph](research/monograph/README.md). If you want to know what actually works today, read the status below.
 
 > [!IMPORTANT]
-> **Research project, not an installable release.** The shared Monterey modules build locally, and a standalone Intel-model test of the changed P1 kernel reaches the project-owned Darwin PID 1. Complete hosted operation, physical qualification, Apple launchd and macOS applications remain open.
+> **Research project, not an installable release.** The shared Monterey candidate links and both modules build against actual target Liquorix headers. The changed kernel reaches the project-owned Darwin PID 1 in standalone Intel-model TCG. Complete hosted operation, physical qualification, Apple launchd and macOS applications remain open.
 
 ## Two development paths
 
-**XNULINUX Hosted.** XNU and version-matched Darwin run through FKI on an existing Linux installation, following AFK-surf. The initial goal is functional hosted execution on Intel x86_64, followed by independent AMD qualification with a shared XNU core and processor-specific adapters where needed. RAM and CPU allocations are configurable subject to host ownership and available resources.
+**XNULINUX Hosted** targets an existing Linux installation. Linux keeps the hardware, drivers and resources; `fki.ko` provides the execution backend and `xnu.ko` loads Monterey XNU. CMA supplies memory and the existing `linux64` ABI 9 provides ordinary host services.
 
-**XNU Fusion.** A possible dedicated boot package combining Liquorix Linux, FKI and the same XNU payload. Standard GNU GRUB starts Linux, which prepares the hardware and starts XNU when its dependencies are ready. This path builds on the common hosted architecture; it is not a prerequisite for using XNULINUX Hosted. [Conceptual Fusion architecture](docs/assets/architecture.svg).
+**XNU Fusion** targets a dedicated Liquorix Linux system started through standard GNU GRUB. It uses the same module sources and XNU core, with separate builds and qualification required for its own target. Installation and Recovery are future work.
 
-Both paths aim at a compatible Darwin userspace and graphical environment, with physical CPU execution and Linux driver reuse. QEMU and other virtual machines are development and regression tools, not mandatory production layers. Performance, memory footprint, device support and distribution rights must be established by independent testing. No complete hosted system or installable release is qualified. The immediate development priority is to reach AFK-style hosted Darwin functionality on x86_64. Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
+![Hosted and Fusion candidate startup paths](docs/assets/shared-deployment-paths.svg)
+
+*Proposed Hosted and Fusion startup paths. The sources are shared; target binaries and runtime qualification are independent.*
+
+The shared candidate incorporates the x86 execution backend and adapted XNU machine layer from [Beringia](https://github.com/cxgreat2014/Beringia). The CMA memory path, loader, `linux64` ABI 9 services and lifecycle remain the existing AFK-derived/XNULINUX-maintained integration. There is no second service layer. IHK/McKernel was studied as a lifecycle reference, not adopted as the execution basis.
+
+![Shared Monterey component provenance](docs/assets/shared-component-provenance.svg)
+
+*Beringia contributes the x86 execution and machine-layer reference. Existing AFK-derived, XNULINUX-maintained components retain their service boundary. IHK is a lifecycle reference only.*
+
+Both paths are research targets, not working hosted systems. The December 10 build and Intel TCG standalone regression passed; no Linux module was loaded. Hosted and Fusion runtime, physical Intel/AMD operation, original launchd and distribution remain unqualified. [Architecture and component provenance](docs/architecture.md#shared-components-and-upstream-provenance).
 
 ## Start here
 
