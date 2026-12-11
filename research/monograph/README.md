@@ -1,6 +1,6 @@
 # Research monograph
 
-The chapters below follow the decisions and failures in journal order. The dated reports record later changes to the shared XNU kernel. For the current candidate, use [December 11 shared Monterey component verification](../2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) and [Current Status](../../README.md#current-status). The [December 10 build](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
+The chapters below follow the decisions and failures in journal order. The dated reports record later changes to the shared XNU kernel. For the current candidate, use [December 11 BSP, clock and VM integration](../2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) and [Current Status](../../README.md#current-status). The [December 10 build](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
 
 ## DP361 interim update (December 5, 2026)
 
@@ -157,6 +157,10 @@ This is a reviewed research update, not a new numbered chapter.
 ### December 10, 2026: The first complete shared Monterey build
 
 [Read the engineering narrative](dp361-first-complete-shared-monterey-build.md) and its [technical report](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md). This thematic account preserves the numbered chapter sequence and does not claim a hosted boot.
+
+### December 11, 2026: From the first root to the real VM code
+
+The real difficulty in a dual-kernel system is not getting two kernels to link. It is keeping one kernel's ordinary startup assumptions from breaking the other's resource ownership. This evening's work connected three successive Monterey candidates: the owned entry and Idle successor, the shared Intel/AMD clock and CPU preparation, and the early VM/pmap and resident loader. A read-only header write moved into the loader. Late constants acquired a separate lifetime instead of making every constant writable. The module's negative MODPOST was reproduced rather than hidden. The original Monterey BSP has not executed, and no new numbered chapter or functional milestone is claimed. [Technical narrative](../2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md).
 
 [Back to research journal](../README.md)
 

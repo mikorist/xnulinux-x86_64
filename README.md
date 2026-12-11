@@ -18,16 +18,17 @@ A PC is a perfectly good computer. Why make it pretend to be a Mac? XNULINUX x86
 
 ## Current Status
 
-**December 11, 2026.** The accepted development baseline for Fusion and Hosted is `shared-execution-root-20261211`. In cloud QEMU TCG, Linux published its own copy of the first execution root. Code in loaned RAM continued to run after the original top-level table in the loan was cleared. Direct Monterey entry and physical Fusion remain on hold.
+**December 11, 2026.** The shared Monterey development candidate now links the real BSP entry, Intel/AMD machine preparation, a generation-bound clock, early VM/pmap adaptations and a resident loader. The new Mach-O and loader object reproduce byte for byte. The new provider image and loadable module are still missing; DIRECT remains held.
 
-| Environment | What ran |
+| Environment | Evidence |
 | --- | --- |
-| Two-vCPU QEMU TCG, build #3 | CPU1 completed 32 synthetic calls per run with PTI on and off. CPU0 requested recall. One CPU acknowledged each teardown flush. PCID was off. |
-| Two-vCPU QEMU TCG, build #4 | The earlier entry selftest passed with PTI on. The retained symbol files belong to this build. |
-| Production object build | Seven Linux arch/MM objects and ten FKI objects compiled with W=1. The production worker still stops before Monterey entry. |
-| Physical PC | Five PCs booted stock Liquorix. The first physical Fusion target remains the Core i5-7500T with PTI active. |
+| Earlier QEMU TCG | Linux-owned first root and scoped recall/entry tests, separate from Monterey. |
+| New Monterey build | 1,118 objects, seven rebuilt for the last link, 23,340 external names, zero undefined symbols. |
+| Target Linux and loader | W=1, objtool and partial links passed. MODPOST still rejects 27 withheld exports. |
+| Process fixtures | CPU discovery, clock conversion, pmap/alias checks, loader unwind and generation-scoped restart. No hardware qualification. |
+| Physical PCs | Five Linux-only foundation boots, not five XNU boots. |
 
-The production mailbox uses decimal 830. Its first round trip from Monterey, fault recovery, recall with IRQs masked and the MM lifetime issues are open. The hosted Tahoe port is an independent reference with a different execution contract. [December 11 execution-root report](research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md) · [Qualification and open issues](docs/qualification-matrix.md#current-status) · [Machine-readable status](PROJECT-STATE.json) · [Earlier Monterey component build](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md).
+**Next:** review the new provider and build the matching Linux image for exact MODPOST; qualify service and timer delivery, recall, drain and hardware TLB invalidation before DIRECT. The original Monterey BSP has not executed. [Engineering report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) · [Qualification matrix](docs/qualification-matrix.md#current-status) · [Machine-readable status](PROJECT-STATE.json).
 
 <a id="intended-architecture"></a>
 <a id="project-philosophy"></a>
@@ -38,7 +39,7 @@ The production mailbox uses decimal 830. Its first round trip from Monterey, fau
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 
-**XNU Fusion** targets a physical PC booted through GNU GRUB into stock Liquorix. Linux owns the hardware, memory loans and drivers. The intended path continues through FKI and the XNU loader to Monterey and its Darwin userspace. Physical Fusion is the current engineering priority.
+**XNU Fusion** targets a physical PC booted through GNU GRUB into stock Liquorix. Linux owns the hardware, memory loans and drivers. The intended path continues through FKI and the XNU loader to Monterey and its Darwin userspace. Hosted and Fusion share implementation work; qualify each deployment independently.
 
 **XNULINUX Hosted** starts from an existing Linux installation. It shares the XNU kernel and host-service interfaces with Fusion. Each target still needs its own evidence for startup, resource ownership and shutdown.
 
@@ -86,7 +87,7 @@ Liam Proven covered the original ARM64 project for *The Register* on December 3,
 
 ## Research update
 
-The [December 11 report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) identifies the selected kernel, both modules, the open firmware archive and the Darwin executable by SHA256. It preserves the difference between the Linux process tests, historical standalone boots and the physical Linux-only results. The [December 10 build report](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) remains the record for its own kernel.
+The [latest December 11 report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) follows the real Monterey entry, clock and VM/pmap integration through the resident-loader build and negative MODPOST. The [earlier execution-root report](research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md) and [component report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) retain their own execution and artifact scopes.
 
 <a id="earlier-research-dp017-to-dp356"></a>
 

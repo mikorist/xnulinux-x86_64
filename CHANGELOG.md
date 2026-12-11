@@ -1,5 +1,9 @@
 # Changelog
 
+## Shared Monterey BSP, clock and early VM integration (December 11, 2026)
+
+The real Monterey entry, Intel/AMD machine layer, RAW/TSC clock, early pmap and resident-loader paths now form one incremental candidate. Two identical Mach-O links and repeated component builds; 27 FKI exports remain held. No new Linux image, xnu.ko or hosted BSP execution. [Research report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md).
+
 ## Linux-owned first execution root (December 11, 2026)
 
 Accepted `shared-execution-root-20261211` for development. A TCG guest with active PTI executed synthetic code through the published root and recorded one CPU flush acknowledgment before release. Direct Monterey execution, its production mailbox and physical Fusion remain on hold. [Scope and remaining issues](docs/qualification-matrix.md#current-status).

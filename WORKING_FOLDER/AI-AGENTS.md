@@ -12,6 +12,10 @@ See [the author's reasoning principles](project-context/XNULINUX-MIKORIST-THINKI
 
 The central integrator admits reviewed results, maintains coherent state, and prepares publication under maintainer control. A development or compute agent works on a bounded assigned task in an isolated workspace and supplies evidence, not competing central state. An independent reviewer evaluates the exact claim, sources and evidence, identifies contradictions and missing controls, and stays read-only unless separately authorized. The maintainer makes authorization and publication decisions.
 
+## Interactive corrections
+
+When an implementation environment accepts live instructions, let the maintainer refine the current task without creating competing writers. Record the changed decision, affected source and test evidence; keep one integration owner. A modeled control or repeatable link cannot authorize a held execution path. Keep independent review and publication separate.
+
 ## Development prompt
 
 Read WORKING_FOLDER/AGENTS.md and the public project state at the checked-out commit. Continue one eligible technical task under the existing architecture and acceptance requirements. Use only this authorized workspace and actual available tools. Apply Adaptive Engineering Mode. Identify the expected technical delta, record exact evidence and limitations, and leave a reproducible handoff. Do not publish or weaken a gate.

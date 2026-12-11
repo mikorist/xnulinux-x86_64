@@ -6,6 +6,8 @@ DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kern
 
 The dated measurements on this page use the December 5 kernel. For the accepted execution-root baseline, see the [current qualification matrix](../../../docs/qualification-matrix.md#current-status). The [December 11 shared Monterey component report](reports/2026-12-11-shared-monterey-component-verification.md) records the earlier loader and userspace work.
 
+The latest [BSP, clock and VM integration report](reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) records the newer incremental candidate and reproducible negative MODPOST. No new runtime milestone.
+
 ## One kernel, two machines
 
 | Host | QEMU guest | PID 1 visible by |
@@ -90,3 +92,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 11, 2026: Shared Monterey component verification](reports/2026-12-11-shared-monterey-component-verification.md). Open firmware, checked loan plans and an HFS+ volume containing a source-built Darwin program.
 
 - [December 11, 2026: A Linux-owned first execution root](reports/2026-12-11-linux-owned-execution-root.md). Synthetic TCG execution with active PTI; direct Monterey entry remains held.
+
+- [December 11, 2026: Monterey BSP, clock and VM integration](reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md). Unnumbered source, link and modeled component evidence; DIRECT held.

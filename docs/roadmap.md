@@ -7,12 +7,12 @@
 
 The first physical Fusion target is the Core i5-7500T. Hosted shares the common Monterey candidate and FKI interfaces, and can test Linux services independently on an existing distribution. Standalone runs provide separate XNU regression coverage. Neither deployment path has a qualified dual-kernel boot.
 
-1. **Bound the resources.** The current loader can check the geometry and ownership of its proposed regions. The actual early aliases still cover memory outside the loans. Verify the first physical grant and return separately on stock Linux.
-2. **Transfer control safely.** An x86 execution provider must preserve write protection, Linux PTI and MM tracking, handle asynchronous entry and acknowledge CPU recall. No protection is disabled to get past this point.
-3. **Start a Darwin process.** Qualify a real return to Linux for typed I/O, the md0/HFS root, writable runtime state, the dynamic loader and service startup. The open x86_64 `wait4path` executable is a tested build component. An independently supplied Monterey userspace has separate policy and license dependencies.
-4. **Qualify each deployment.** Exercise shutdown and resource return. Repeat hardware qualification on the two Haswell machines, Ryzen and Alder Lake. These runs must establish their own CPU, driver and memory results.
+1. **Bind and qualify the provider.** Validate the real generation-bound memory, clock, service and CPU lifecycle; build the matching target Linux image and audit its actual export table. DIRECT stays held until the provider and all-alias invalidation are qualified.
+2. **Execute the original Monterey startup.** Confirm entry, IdlePML4, `i386_init()`, `i386_vm_init()` and `pmap_bootstrap()` in order. Preserve Linux hardware and protection ownership. The implemented pmap and resident loader are not execution proof.
+3. **Start a Darwin process.** Follow the original kernel bootstrap, VM, scheduler, Mach IPC and BSD to the owned PID 1 fixture, then the version-matched userspace. No later startup is inferred from a link.
+4. **Qualify each deployment.** Exercise stop/restart, resource return and timer delivery. Test each Intel/AMD platform separately. Hybrid CPUs require their own qualification. No installable release.
 
-[Current report](../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) · [Hardware matrix](hardware-compatibility.md) · [Distribution policy](../LICENSES/README.md).
+[Current report](../research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) · [Hardware matrix](hardware-compatibility.md) · [Distribution policy](../LICENSES/README.md).
 
 <a id="current-research-boundary-dp136"></a>
 

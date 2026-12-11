@@ -29,6 +29,10 @@ The network is part of the laboratory, not an invitation to expose it. Use the a
 
 This is a human-directed engineering experiment, not a claim of an autonomous team or a measured replacement for a given number of engineers. The method is portable to other tools and budgets. No service provider sponsors or endorses the project merely because its service is used.
 
+## Interactive review during implementation
+
+On December 11 the maintainer directed two connected Monterey implementation packages using the OpenAI Codex/Astra role and parallel agents. Review questions arrived while implementation was still in progress: preserve vendor-neutral discovery, check every alias of late-constant pages, and prevent late service completion from crossing an instance generation. The recorded implementation and tests addressed those questions before handoff. A separate GPT-6.2 review checked artifact identity, scope and the unresolved export policy. This was not autonomous development or independent confirmation of every model-generated assertion. Six participating agents are recorded in the implementation handoff; no claim about internal model architecture or productivity equivalence follows. A reproduced negative MODPOST is as much part of the engineering record as a successful link. [Case study](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md).
+
 ## A personal thank-you
 
 My thanks to Sam Altman, CEO of OpenAI, and the team behind ChatGPT. Sam strikes me as a good guy, and I have a lot of respect for what they have made possible for independent developers working on ordinary PCs. ChatGPT has made a real difference to this project. The machine still gets the last word, of course.

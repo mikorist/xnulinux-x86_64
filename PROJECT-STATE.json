@@ -554,11 +554,18 @@
       "clean_source_build": "HOLD",
       "runtime": "HOLD",
       "report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md"
+    },
+    "shared_monterey_bsp_vm_candidate": {
+      "status": "HOLD_RUNTIME",
+      "kernel_sha256": "dc586e43a6f6c37a6fdf1cd6f2c99455b7572f196468c5173305cdccb4bb0b22",
+      "linux_tree": "0dbdfb789b21e5e6f62e7b8df8652a5fcfb003e0",
+      "report": "research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md",
+      "scope": "Incremental links, Linux components and process regressions; 27 exports withheld, DIRECT refused, no module or runtime."
     }
   },
-  "next": "Continue from shared-execution-root-20261211 when development resumes. Resolve the reviewed MM lifetime and re-entry issues and the direct Monterey entry, mailbox, page-fault and masked-IRQ recall contracts. Existing qualification and distribution HOLDs remain open.",
+  "next": "Review bsp-vm, prepare the owner-run incremental target image and full external MODPOST. Qualify the existing provider, timers, recall, drain and hardware alias invalidation before DIRECT; no hosted BSP execution or release admission.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -733,7 +740,7 @@
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Shared kernel and FKI integration with Fusion. First physical target: Kaby Lake.",
-      "latest_scoped_component": "The common Monterey XNU kernel linked twice with identical bytes. Linux process tests exercised the loader's memory plan and an open Darwin component. Five physical PCs booted stock Liquorix. The new kernel has not executed in Fusion, Hosted or standalone.",
+      "latest_scoped_component": "December 11: linked shared Monterey BSP/clock/VM candidate and repeatable resident loader; 27 withheld exports, no new hosted entry.",
       "architecture_selection": "AFK_SURF_LINUX_FKI_REFERENCE_SELECTED",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -815,10 +822,35 @@
   },
   "current_status": {
     "date": "2026-12-11",
-    "title": "Linux-owned execution root for shared Fusion and Hosted development",
-    "summary": "A two-vCPU TCG guest executed synthetic code through a Linux-owned first root with PTI on and off. One executing CPU acknowledged each teardown. Direct Monterey entry remains held.",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
+    "title": "Shared Monterey BSP, clock and early VM integration",
+    "summary": "The new Monterey candidate links the real BSP entry, shared Intel/AMD machine layer, Linux RAW/TSC clock, early VM/pmap and resident-loader code. Component MODPOST still rejects 27 intentionally withheld exports. No new Linux image, loadable module or Monterey BSP execution.",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md",
     "evidence": [
+      {
+        "area": "Monterey BSP and early VM",
+        "environment": "Incremental Mach-O link",
+        "result": "Two identical links; seven rebuilt and 1,111 inherited objects; 23,340 external names, zero undefined symbols. No Monterey entry executed."
+      },
+      {
+        "area": "CPU and clock",
+        "environment": "Unprivileged observations and modeled/process controls",
+        "result": "4,311 modeled CPU preparations; Intel and Ryzen WSL2 CPUID/XCR0 observations; 100,000 monotonic fixture-rate clock pairs. Not physical hosted qualification."
+      },
+      {
+        "area": "Pmap and lockdown",
+        "environment": "Link layout and modeled provider checks",
+        "result": "195 late symbols in two RW/NX pages; 5,237 constant entries retained. Modeled stale TLB receipt and overlap refusals; no hardware flush evidence."
+      },
+      {
+        "area": "Target FKI and resident loader",
+        "environment": "Linux Kbuild component replay",
+        "result": "W=1, objtool and repeat partial link passed. Six loader objects and xnu.o repeat byte-for-byte. 27 of 32 provider imports lack export records; no xnu.ko."
+      },
+      {
+        "area": "Loader and service lifecycle",
+        "environment": "Process tests, real Mach-O input, modeled provider",
+        "result": "13 unwind paths, same-address reuse with different generations, stale stop and late reply refusal; ordinary POSIX partial I/O. No kernel instance ran."
+      },
       {
         "area": "First execution root, build #3",
         "environment": "Two-vCPU cloud QEMU TCG, PTI on and off, PCID off",
@@ -830,9 +862,14 @@
         "result": "Separate entry selftest passed. The surviving vmlinux and System.map are for #4. The original #3 bzImage survives without its corresponding symbol pair."
       },
       {
-        "area": "Production objects",
-        "environment": "W=1 Kbuild",
-        "result": "Seven arch/MM and ten FKI objects compiled. The downstream production loader link remains open."
+        "area": "Earlier standalone control",
+        "environment": "Single-vCPU QEMU TCG",
+        "result": "A DP361 kernel reached the project's PID 1 on Broadwell-v2 and EPYC-Milan-v1. The December 10 kernel repeated the Intel control. The December 11 image has no standalone execution result."
+      },
+      {
+        "area": "Linux hardware foundation",
+        "environment": "Physical PC",
+        "result": "Stock Liquorix booted on all five listed PCs. These runs exercised Linux drivers. Physical XNU, Darwin userspace and a Fusion desktop remain untested."
       },
       {
         "area": "Earlier component report: Shared XNU kernel",
@@ -858,24 +895,14 @@
         "area": "Earlier Hosted control",
         "environment": "Isolated Linux guest",
         "result": "Build15 returned through selected early XNU routines in Intel-model TCG. This was bounded early startup, before a hosted Darwin process."
-      },
-      {
-        "area": "Earlier standalone control",
-        "environment": "Single-vCPU QEMU TCG",
-        "result": "A DP361 kernel reached the project's PID 1 on Broadwell-v2 and EPYC-Milan-v1. The December 10 kernel repeated the Intel control. The December 11 image has no standalone execution result."
-      },
-      {
-        "area": "Linux hardware foundation",
-        "environment": "Physical PC",
-        "result": "Stock Liquorix booted on all five listed PCs. These runs exercised Linux drivers. Physical XNU, Darwin userspace and a Fusion desktop remain untested."
       }
     ],
     "remaining": [
-      "Define Linux MMU notifier acknowledgment for an active view and account for offline historical CPUs before retirement.",
-      "Roll back failed mapping publication and validate task-MM ownership across every re-entry.",
-      "Connect the typed loader start and Linux worker to the direct Monterey entry and subsequent XNU pmap changes.",
-      "Complete the decimal-830 mailbox round trip from Monterey. Demonstrate resumable XNU page faults and recall while guest IRQs are masked.",
-      "PCID, INVPCID, x2APIC, KVM, the first physical CMA grant and physical Fusion remain unqualified here. Existing shared lifecycle, Darwin userspace and distribution requirements still apply."
+      "Owner-run matching Linux image and full external MODPOST; exports remain deliberately withheld pending qualification.",
+      "Actual service, timer/deadline delivery, recall, worker drain and generation retirement.",
+      "Hardware all-alias TLB invalidation, indirect bootstrap writers, __KLD and LINKEDIT lifetime; validate original entry and later pmap changes.",
+      "Independent Intel and AMD runtime qualification including active Linux CPU policy; hybrid CPU support remains held.",
+      "Hosted Darwin PID 1, normal userspace, physical Fusion and distribution are unqualified."
     ],
     "hardware": [
       {
@@ -930,13 +957,13 @@
     "kernel": {
       "version": "8020.140.41",
       "source_commit": "27b03b360a988dfd3dfdf34262bb0042026747cc",
-      "sha256": "67db656f2597e4272f837a7c6f08367114d18ac0c037f766d45983be0a73cb98",
+      "sha256": "dc586e43a6f6c37a6fdf1cd6f2c99455b7572f196468c5173305cdccb4bb0b22",
       "objects": 1118,
-      "retained_objects": 1117,
-      "bytes": 22849304,
-      "external_names": 23339,
+      "retained_objects": 1111,
+      "bytes": 22852344,
+      "external_names": 23340,
       "undefined_symbols": 0,
-      "scope": "Inherited shared Monterey binary. The Linux test images are builds #3 and #4."
+      "scope": "bsp-vm incremental Mach-O; no new execution. Earlier FKI, module and firmware digests identify a different stock-target build."
     },
     "linux_target": "7.3.5-2-liquorix-amd64",
     "fki_abi": 5,
@@ -950,7 +977,7 @@
     "hosted_execution": false,
     "original_launchd_executed": false,
     "development_baseline": "shared-execution-root-20261211",
-    "linux_tree": "8858e5aa54cdfafcbf229679d2dddcaa0345b5c9",
+    "linux_tree": "0dbdfb789b21e5e6f62e7b8df8652a5fcfb003e0",
     "accepted_result_sha256": "13ce071feb15c45161936f00c942b70f5a0478706c816196b30ff65fb2ccc477",
     "earlier_component_build": {
       "report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
@@ -964,7 +991,14 @@
         "external_names": 23339,
         "undefined_symbols": 0
       },
-      "identities": "The retained fki_sha256, loader_sha256, public_firmware_sha256 and component_evidence_sha256 describe the earlier stock-target component report. They do not identify a production pair linked against the downstream root provider."
-    }
+      "identities": "The retained fki_sha256, loader_sha256, public_firmware_sha256 and component_evidence_sha256 describe the earlier stock-target component report only. No loadable FKI/loader pair or firmware package is asserted for bsp-vm."
+    },
+    "latest_candidate": "bsp-vm",
+    "candidate_receipt_sha256": "5d34ef015c35039831392ba5aea63ffa2ff1fd91f34ca34c9ddbb37ffeb2cfbd",
+    "resident_loader_object_sha256": "e2fefd678bba615db7e87a2d05218be6500f1699a76343ee369a22a0c6df4fc9",
+    "new_module_linked": false,
+    "withheld_provider_exports": 27,
+    "previous_execution_root_report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
+    "accepted_result_scope": "Earlier accepted Linux-owned execution-root baseline; current candidate receipt recorded separately."
   }
 }

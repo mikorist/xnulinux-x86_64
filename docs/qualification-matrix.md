@@ -2,6 +2,18 @@
 
 ## Current Status
 
+The latest incremental candidate is `bsp-vm`, a successor to the accepted first-root baseline below. [Current report](../research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md).
+
+| Area | Recorded scope | Remaining |
+| --- | --- | --- |
+| Monterey 8020.140.41 | Two identical links, 1,118 objects, zero undefined symbols | Original BSP, VM and later runtime execution |
+| Shared Intel/AMD and clock | Modeled CPU preparation, actual user CPUID/XCR0 and fixture-rate nanotime tests | Active Linux policy, physical clocks, independent vendor qualification |
+| Pmap and late constants | Early VM integration and 195 symbols isolated; modeled alias and TLB controls | Actual all-alias hardware TLB invalidation, indirect writes, KLD/LINKEDIT lifetime |
+| FKI and resident loader | Target compile, objtool, identical objects; 27 withheld exports | Real provider lifecycle, timer/recall/drain and exact external MODPOST |
+| DIRECT | Refused | No new image, loadable module or BSP run |
+
+### Earlier accepted execution-root baseline (historical scope)
+
 The accepted development baseline is `shared-execution-root-20261211`, Linux tree `8858e5aa54cdfafcbf229679d2dddcaa0345b5c9`. The production worker still returns `-EOPNOTSUPP` after preparing the first root.
 
 | Evidence | Verified scope |
