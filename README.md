@@ -18,18 +18,16 @@ A PC is a perfectly good computer. Why make it pretend to be a Mac? XNULINUX x86
 
 ## Current Status
 
-**December 11, 2026.** One Monterey XNU candidate for Fusion and Hosted linked twice with identical bytes. The loader builds against stock Liquorix. The new image has not executed. No installable Fusion release or working Hosted Darwin system is available.
+**December 11, 2026.** The accepted development baseline for Fusion and Hosted is `shared-execution-root-20261211`. In cloud QEMU TCG, Linux published its own copy of the first execution root. Code in loaned RAM continued to run after the original top-level table in the loan was cleared. Direct Monterey entry and physical Fusion remain on hold.
 
-| Where the test ran | What the result establishes |
+| Environment | What ran |
 | --- | --- |
-| Build host | Clang rebuilt the HFS unit. The shared kernel links from 1,118 objects with 23,339 external names and zero undefined symbols. The rebuilt loader passed Kbuild and MODPOST against the retained FKI. |
-| Ordinary Linux process | The loader rejected a mismatched EFI memory total. The open Darwin program `wait4path` linked for x86_64 and survived an HFS+ write and extraction byte for byte. The host exercised its error handling and four generated MIG server cases. |
-| Isolated kernel, earlier builds | Standalone DP361 reached the project's PID 1 fixture on Intel and AMD QEMU models. The December 10 candidate repeated the Intel control. Build15 reached a bounded early XNU return in a Linux guest. |
-| Physical PC | All five machines booted the stock Linux foundation from USB. Their Linux graphics drivers initialized. None of those boots ran Fusion XNU, original launchd or a Darwin desktop. |
+| Two-vCPU QEMU TCG, build #3 | CPU1 completed 32 synthetic calls per run with PTI on and off. CPU0 requested recall. One CPU acknowledged each teardown flush. PCID was off. |
+| Two-vCPU QEMU TCG, build #4 | The earlier entry selftest passed with PTI on. The retained symbol files belong to this build. |
+| Production object build | Seven Linux arch/MM objects and ten FKI objects compiled with W=1. The production worker still stops before Monterey entry. |
+| Physical PC | Five PCs booted stock Liquorix. The first physical Fusion target remains the Core i5-7500T with PTI active. |
 
-**First physical target:** Intel Core i5-7500T, Kaby Lake, with PTI active. The current early mappings extend beyond the RAM loan. Linux also needs to retain descriptor and exception-stack ownership, invalidate translations and reclaim the CPU with write protection intact. A separate physical measurement can answer whether Linux grants and reclaims the first aligned 40 MiB.
-
-[December 11 component report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) · [Machine-readable status](PROJECT-STATE.json) · [Qualification matrix](docs/qualification-matrix.md).
+The production mailbox uses decimal 830. Its first round trip from Monterey, fault recovery, recall with IRQs masked and the MM lifetime issues are open. The hosted Tahoe port is an independent reference with a different execution contract. [December 11 execution-root report](research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md) · [Qualification and open issues](docs/qualification-matrix.md#current-status) · [Machine-readable status](PROJECT-STATE.json) · [Earlier Monterey component build](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md).
 
 <a id="intended-architecture"></a>
 <a id="project-philosophy"></a>

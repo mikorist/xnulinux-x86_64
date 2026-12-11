@@ -556,9 +556,9 @@
       "report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md"
     }
   },
-  "next": "The i5-7500T is the first physical Fusion target. Establish loan-only mappings and Linux-owned CPU entry, exit and recall. A separately authorized stock Linux boot can measure the first CMA loan. The open Darwin runtime and per-component license review can proceed independently.",
+  "next": "Continue from shared-execution-root-20261211 when development resumes. Resolve the reviewed MM lifetime and re-entry issues and the direct Monterey entry, mailbox, page-fault and masked-IRQ recall contracts. Existing qualification and distribution HOLDs remain open.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -800,9 +800,9 @@
       }
     ],
     "report_date": "2026-12-11",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-11-shared-monterey-component-verification"
+    "report_id": "2026-12-11-linux-owned-execution-root"
   },
   "product": {
     "name": "XNULINUX",
@@ -815,29 +815,44 @@
   },
   "current_status": {
     "date": "2026-12-11",
-    "title": "Shared Monterey kernel, loader and open Darwin component media",
-    "summary": "The common Monterey XNU kernel linked twice with identical bytes. Linux process tests exercised the loader's memory plan and an open Darwin component. Five physical PCs booted stock Liquorix. The new kernel has not executed in Fusion, Hosted or standalone.",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
+    "title": "Linux-owned execution root for shared Fusion and Hosted development",
+    "summary": "A two-vCPU TCG guest executed synthetic code through a Linux-owned first root with PTI on and off. One executing CPU acknowledged each teardown. Direct Monterey entry remains held.",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
     "evidence": [
       {
-        "area": "Shared XNU kernel",
+        "area": "First execution root, build #3",
+        "environment": "Two-vCPU cloud QEMU TCG, PTI on and off, PCID off",
+        "result": "32 synthetic calls per run after clearing the original loan PML4. CPU0 requested recall, CPU1 executed the root and one CPU acknowledged the flush per teardown."
+      },
+      {
+        "area": "Entry regression, build #4",
+        "environment": "Cloud QEMU TCG, PTI on",
+        "result": "Separate entry selftest passed. The surviving vmlinux and System.map are for #4. The original #3 bzImage survives without its corresponding symbol pair."
+      },
+      {
+        "area": "Production objects",
+        "environment": "W=1 Kbuild",
+        "result": "Seven arch/MM and ten FKI objects compiled. The downstream production loader link remains open."
+      },
+      {
+        "area": "Earlier component report: Shared XNU kernel",
         "environment": "Cross-build and link",
         "result": "Monterey 8020.140.41. One rebuilt HFS unit plus 1,117 retained objects yielded 23,339 external names and no undefined symbols."
       },
       {
-        "area": "FKI and loader",
+        "area": "Earlier component report: FKI and loader",
         "environment": "Stock Linux Kbuild",
         "result": "The rebuilt loader passed W=1 and MODPOST against the retained FKI. All 54 loader imports and 158 FKI imports matched. Neither module was loaded in this test."
       },
       {
-        "area": "Darwin program and IPC",
+        "area": "Earlier component report: Darwin program and IPC",
         "environment": "Ordinary Linux process and HFS+ tools",
         "result": "Two target links reproduced wait4path. File extraction matched on a 16 MiB HFS+ volume. Eleven baseline and eleven corrected host cases ran, plus four MIG server tests. No Darwin process ran."
       },
       {
-        "area": "Memory and packaging",
+        "area": "Earlier component report: Memory and packaging",
         "environment": "Offline",
-        "result": "Three plans passed an independent C reader. The real early maps still exceed the grants. A source-built XNU cpio was byte-identical with synthetic Recovery absent, present or changed."
+        "result": "Three plans passed an independent C reader. The earlier component review found bootstrap aliases outside the grant. A source-built XNU cpio was byte-identical with synthetic Recovery absent, present or changed."
       },
       {
         "area": "Earlier Hosted control",
@@ -856,9 +871,11 @@
       }
     ],
     "remaining": [
-      "Replace the overbroad bootstrap aliases with mappings confined to Linux-owned loans. Measure the first contiguous 40 MiB grant, alignment and return on the i5-7500T.",
-      "Establish a supported Linux x86 CPU and memory-management contract with continuous write protection, PTI-safe entry, TLB retirement, NMI/MCE handling and acknowledged CPU recall.",
-      "Qualify Darwin 21 dyld, libSystem, writable runtime state and a real launchd startup. A separate user-supplied Apple root also needs compatible private policy interfaces and appropriate rights."
+      "Define Linux MMU notifier acknowledgment for an active view and account for offline historical CPUs before retirement.",
+      "Roll back failed mapping publication and validate task-MM ownership across every re-entry.",
+      "Connect the typed loader start and Linux worker to the direct Monterey entry and subsequent XNU pmap changes.",
+      "Complete the decimal-830 mailbox round trip from Monterey. Demonstrate resumable XNU page faults and recall while guest IRQs are masked.",
+      "PCID, INVPCID, x2APIC, KVM, the first physical CMA grant and physical Fusion remain unqualified here. Existing shared lifecycle, Darwin userspace and distribution requirements still apply."
     ],
     "hardware": [
       {
@@ -913,12 +930,13 @@
     "kernel": {
       "version": "8020.140.41",
       "source_commit": "27b03b360a988dfd3dfdf34262bb0042026747cc",
-      "sha256": "c67273d3f440f694325d169fde828a424895ece599ea8faff4b908f41293365a",
+      "sha256": "67db656f2597e4272f837a7c6f08367114d18ac0c037f766d45983be0a73cb98",
       "objects": 1118,
       "retained_objects": 1117,
-      "bytes": 22849056,
+      "bytes": 22849304,
       "external_names": 23339,
-      "undefined_symbols": 0
+      "undefined_symbols": 0,
+      "scope": "Inherited shared Monterey binary. The Linux test images are builds #3 and #4."
     },
     "linux_target": "7.3.5-2-liquorix-amd64",
     "fki_abi": 5,
@@ -930,6 +948,23 @@
     "release_available": false,
     "physical_fusion_executed": false,
     "hosted_execution": false,
-    "original_launchd_executed": false
+    "original_launchd_executed": false,
+    "development_baseline": "shared-execution-root-20261211",
+    "linux_tree": "8858e5aa54cdfafcbf229679d2dddcaa0345b5c9",
+    "accepted_result_sha256": "13ce071feb15c45161936f00c942b70f5a0478706c816196b30ff65fb2ccc477",
+    "earlier_component_build": {
+      "report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
+      "kernel": {
+        "version": "8020.140.41",
+        "source_commit": "27b03b360a988dfd3dfdf34262bb0042026747cc",
+        "sha256": "c67273d3f440f694325d169fde828a424895ece599ea8faff4b908f41293365a",
+        "objects": 1118,
+        "retained_objects": 1117,
+        "bytes": 22849056,
+        "external_names": 23339,
+        "undefined_symbols": 0
+      },
+      "identities": "The retained fki_sha256, loader_sha256, public_firmware_sha256 and component_evidence_sha256 describe the earlier stock-target component report. They do not identify a production pair linked against the downstream root provider."
+    }
   }
 }

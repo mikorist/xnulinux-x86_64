@@ -2,16 +2,30 @@
 
 ## Current Status
 
-| Evidence class | Result on the selected December 11 candidate |
-| --- | --- |
-| Target compilation and link | Shared Monterey kernel, 1,118 objects, reproducible link. Retained FKI and rebuilt loader match the stock Liquorix target. |
-| Ordinary Linux process | The real loader rejected inconsistent geometry before writing. Three proposed loan plans passed the independent reader. HFS reference lifetime and open Darwin component tests exercised success and failure paths. |
-| File and package checks | A source-built firmware archive was identical with synthetic Recovery absent, present and changed. The separately built HFS+ volume passed read-only fsck and yielded the original Darwin executable. |
-| Isolated kernel execution | No execution of this image. The earlier December 10 kernel reached the project's PID 1 on Broadwell-v2 TCG. Build15 exercised a bounded XNU return in an isolated Linux guest. |
-| Physical PC | Five prior stock Linux foundation boots, including Kaby Lake with PTI. None ran the selected XNU or Darwin. |
-| Product | Fusion CPU entry and recall, bounded bootstrap mappings, a real root mount, original launchd and a complete Hosted lifecycle remain open. |
+The accepted development baseline is `shared-execution-root-20261211`, Linux tree `8858e5aa54cdfafcbf229679d2dddcaa0345b5c9`. The production worker still returns `-EOPNOTSUPP` after preparing the first root.
 
-[December 11 report and exact build identities](../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) · [Physical CPU and driver observations](hardware-compatibility.md).
+| Evidence | Verified scope |
+| --- | --- |
+| Cloud QEMU TCG, build #3 | On CPU1, loan-backed code completed 32 synthetic hostcalls per run with PTI on and off after the original loan PML4 was cleared. CPU0 requested recall. Each teardown counted one online flush acknowledgment. PCID was off. |
+| Fault and CR3 controls | A foreign page fault ended the interval with `-EFAULT`. The CR3 control changed bit 3 at the same physical root address and was detected on exit. |
+| Build provenance | The original build #3 xroot bzImage survives. Its vmlinux and System.map were overwritten. Build #4 supplies the entry-test bzImage, vmlinux and System.map. Its separate PTI-on entry regression passed. |
+| Production configuration | Seven arch/MM and ten FKI objects compiled with W=1. The production downstream loader link remains open. |
+| Physical target | Five prior Linux foundation boots. Direct Monterey, PCID, INVPCID, x2APIC, KVM and physical Fusion have no qualification from this candidate. |
+
+**Open production issues**
+
+1. Define when the Linux MMU notifier can acknowledge invalidation of an active view. The test requested revocation directly.
+2. Account for every CPU that used the root before memory reuse. The retirement count currently excludes offline CPUs.
+3. Undo partial page-table and CPU-block changes after failed publication, or discard the unpublished root before a retry.
+4. Revalidate the Linux task MM at re-entry or establish that it remains current across the host service.
+5. Agree the direct Monterey entry, register state and selector layout with the Linux worker. Carry Linux root ownership into later XNU pmap transitions.
+6. Reach the production mailbox, decimal 830 (`0x33e`), and resume Monterey with the Linux service result. The synthetic operation was `0x830` (2096).
+7. Establish correct Monterey page-fault handling and resumption.
+8. Demonstrate acknowledged recall with guest IRQs masked. The tested payload entered with IF set.
+
+The Tahoe port author reported hosted KVM boots with PTI inactive and without integration with Linux PCID/ASID management or TLB invalidation. A forced-PTI run was announced. [Pinned port](https://github.com/surprizeattackxx-dotcom/xnulinux/commit/4ba77c84f90dbe7273de22fe2e470df07664a34c) · [Author's confirmation](https://github.com/AFK-surf/xnulinux/issues/10#issuecomment-7622138479).
+
+[Earlier component build](../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) · [Physical CPU and driver observations](hardware-compatibility.md).
 
 ## December 10 candidate build scope
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Linux-owned first execution root (December 11, 2026)
+
+Accepted `shared-execution-root-20261211` for development. A TCG guest with active PTI executed synthetic code through the published root and recorded one CPU flush acknowledgment before release. Direct Monterey execution, its production mailbox and physical Fusion remain on hold. [Scope and remaining issues](docs/qualification-matrix.md#current-status).
+
 ## Shared Monterey component verification (December 11, 2026)
 
 The shared kernel and matched loader were rebuilt after HFS vnode-lifetime and boot-memory fixes. Open Darwin component media and public-firmware isolation were tested offline. Kernel and module activation on a physical PC remain open. This is a research snapshot. [Component report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md)
