@@ -1,22 +1,8 @@
 # Welcome to XNULINUX
 
-## XNULINUX development paths
+**Adapt XNU to the PC, not the PC to the Mac.** Linux owns the hardware. XNU provides Mach and BSD to Darwin. In Fusion, GRUB starts a dedicated Liquorix system. Hosted starts from an existing Linux installation. Both use the same Monterey kernel candidate. The project also boots separate standalone kernels in QEMU for controlled regression tests.
 
-XNULINUX is an independent x86_64 XNU and Darwin project following AFK-surf. It explores two development paths: XNULINUX Hosted targets XNU through FKI on an existing Linux installation; XNU Fusion is a possible dedicated system combining Liquorix Linux, FKI and XNU. Both use Linux-owned hardware and drivers, a separate XNU payload and a version-matched Darwin user environment. Neither a complete hosted desktop nor an installable Fusion release has been qualified.
-
-[December 10 shared Monterey build report](../research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).
-
-December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified.
-
-The active Hosted target is an ordinary Monterey system disk, original launchd and a normal Darwin user environment. Monterey Recovery remains an optional diagnostic input, not a required milestone. The optional XNU Fusion USB profile will use standard GNU GRUB, Liquorix Linux, FKI and our separate XNU, then a user-supplied BaseSystem image. Generic XNULINUX hosted installations retain the existing AFK-surf prepared-system-disk workflow. No proprietary Recovery image is included; user-supplied Apple software remains subject to applicable license restrictions. Recovery boot, installation, USB layout and physical operation are not yet qualified.
-
-> **Project architecture:** XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
-
-**Adapt XNU to the PC, not the PC to the Mac.**
-
-GNU's Not Unix. XNU's Not Unix. XNU is not Linux. Hence XNULINUX. The last distinction matters here: Linux is the host, XNU is a different kernel, and XNULINUX is the project that aims to make them cooperate.
-
-This is an independent open-source research project. You can follow the research, read the code already published and run small public tests. You cannot install a supported macOS application environment from this repository today. If a boot log is your idea of light reading, the [monograph](../research/monograph/README.md) explains the work in chronological order.
+You can read the source, run two small tests on Linux and compare their results with the [current status](../README.md#current-status). There is no installable dual-kernel release. The [distribution policy](../LICENSES/README.md) explains the open Darwin work and the boundary for independently supplied Apple software.
 
 ## Coming from macOS
 
@@ -40,9 +26,9 @@ Read [hardware compatibility](hardware-compatibility.md), [version targets](vers
 
 Keep your distribution, package manager, shell and GNU userland (if that is what you use). Linux remains in charge of the physical machine. Nobody is proposing to replace your init system with Finder.
 
-The proposed Foreign Kernel Interface (FKI) connects hosted XNU to Linux services. The intended product does not require a conventional macOS virtual machine. QEMU and KVM are used for isolated development and regression, and a QEMU standalone result must never be called native Linux-hosted execution.
+The Foreign Kernel Interface (FKI) defines how XNU can request Linux-owned services. The execution path that gets the CPU safely back into Linux remains under development. The intended product does not require a conventional macOS virtual machine. QEMU and KVM are used for isolated development and regression, and a QEMU standalone result must never be called native Linux-hosted execution.
 
-Current focused Linux component regression uses two exact kernel versions; this is not a minimum supported version or a promise for every distribution. No unqualified kernel module should be loaded on a machine you rely on.
+The current module pair targets stock `7.3.5-2-liquorix-amd64`. Earlier tests used other named kernel versions. No unqualified kernel module should be loaded on a machine you rely on.
 
 Start with [platform scope](platform-scope.md), [host interface](subsystems/host-interface.md), [testing](testing.md) and [hardware evidence](hardware-compatibility.md).
 

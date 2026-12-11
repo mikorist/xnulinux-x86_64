@@ -30,12 +30,12 @@ Directory presence does not establish runtime support. Some material is retained
 
 1. Development agents record significant results with evidence, test scope and unresolved questions. Intel and AMD share the same source baseline; compute and regression lanes remain distinct.
 2. Documentation maintainers review each checkpoint in chronological order, including failed and incomplete outcomes. They reconcile the root README, qualification matrix, roadmap and relevant indexes with verified results.
-3. The central integrator reviews source provenance, licensing, build and regression gates and publishes explicit reviewed changes. Documentation can be published independently of code qualification.
+3. The integrator checks provenance, licenses and regression evidence for each release candidate. The maintainer approves and publishes the reviewed changes. Documentation can be published independently of code qualification.
 4. The next agent verifies the current state and continues the first unfinished eligible task.
 
 Public main and x86_64-port normally contain the same reviewed increments. The arm64-reference branch preserves the original ARM64 implementation. Experimental candidates remain separate from the qualified baseline. During current DP361 development, reviewed publication follows ten distinct significant verified results. The historical twenty-checkpoint technical review remains separate and does not delay reviewed publication.
 
-The technical sequence is shared hosted machine layer, hosted Darwin userspace and open headless runtime, then display and graphics integration with separate desktop and seamless acceptance, followed by dedicated GRUB packaging on the qualified Intel and AMD hosted base. Independent host-only GPU work may proceed earlier. Reproducibility and source review apply throughout; see [post-kernel platform](post-kernel-platform.md). See the roadmap for the actual acceptance gates. VM diagnostic evidence remains separate from full hosted boot, which remains open.
+Fusion and Hosted share the machine layer and Darwin ABI. The first physical target is the Core i5-7500T. The [roadmap](roadmap.md) identifies the memory and CPU ownership work that still blocks entry. Independent HFS, IPC, userspace and Linux driver work can proceed against their own contracts. See the [post-kernel plan](post-kernel-platform.md) for later device and display work.
 
 Version targets share one repository and central chronology. Monterey is the active baseline; Tahoe source preparation is separate. Track evidence and qualification per version and CPU vendor. See [architecture](architecture.md) and [CP628 comparison](../research/2026-11/checkpoint-628.md).
 

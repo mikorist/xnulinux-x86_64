@@ -1,8 +1,6 @@
 # Publishing research incrementally
 
-## Current desktop baseline
-
-DP361 is the baseline for the hosted desktop. Two of eight scoped functional milestones are complete (25%): the integrated dual-host build and Intel/AMD QEMU PID 1. Current integration builds on the Build15 checked early hosted return; terminal-state review and the next actual startup and clock-init consumers follow. Independent userspace diagnostics retain their own scope. This index does not measure time, effort, release readiness or complete OS functionality. Hosted and physical qualification remain separate. [Current evidence and reporting method](../../research/2026-12/dp361-interim/README.md).
+Start from the [public project state](../../PROJECT-STATE.json), its exact source commit and [the current report](../../README.md#current-status). Select redistributable facts and files for a proposed revision before building the portal preview. Publish the engineering commit first. The website then consumes that public revision. The operator can compare the served page and build fingerprint with the reviewed preview. An owner push and a production deployment are separate operations.
 
 The research journal is a chronological record, not the entire public repository. Keep canonical reports linked to their source checkpoints and actual evidence.
 

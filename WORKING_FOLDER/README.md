@@ -2,27 +2,11 @@
 
 # XNULINUX: the kernel development cookbook
 
-## XNU Fusion (December 5, 2026)
+This is the project's AI Kernel Engineering Handbook. Start on a Linux machine you control. The first exercise reads a public result, finds its source revision and checks what actually ran. Later recipes cover build inputs, failure logs, independent review and handoff.
 
-XNU Fusion is the planned integrated product of the XNULINUX project. Two kernels. One system. Liquorix is the primary Linux candidate, with a small XNULINUX integration patch set. Linux retains the PC hardware and drivers. Review and improve AFK-surf FKI v5, qualify the development fki.ko on Intel and AMD, and retain the shared module layout for the two development paths. Standard GNU GRUB starts Linux, which prepares and starts the separate XNU payload when its dependencies are ready. Darwin is the user environment. No complete hosted desktop or installable XNU Fusion release has been qualified.
+One maintainer owns the project. Agents can work in parallel on separate code and test assignments. One integrator checks their patches and results against the same candidate. The maintainer decides what to accept and publish. [Laboratory and methodology](../AI-METHODOLOGY.md#a-distributed-engineering-laboratory)
 
-[December 10 shared Monterey build report](../research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).
-
-December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified.
-
-Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
-
-For Fusion, version-matched user-supplied Monterey BaseSystem/Recovery is the planned first serious graphical stage. Generic Hosted uses a prepared ordinary system disk; Recovery is optional. No proprietary Apple image is included, and Recovery, installation and physical operation remain unqualified.
-
-**The future of AI-assisted systems engineering is not a demo. It's a working method.**
-
-XNULINUX is an open engineering project and a practical guide to developing a kernel with AI. The goal is to make the software, engineering knowledge, working method, and reasoning portable. Clone the project, connect an agent to your own machine, give it the right context, and learn to produce results that another human or agent can independently check.
-
-One human maintainer, three paid Pro-level AI services (OpenAI ChatGPT/GPT, Anthropic Claude and xAI Grok), and a distributed engineering lab: local Intel and AMD machines, remote servers, networked tools and Borg backups. GPT and Claude handle assigned engineering and review; Grok provides occasional independent comparisons. The maintainer directs the work and controls builds and publication. [Laboratory and methodology](../AI-METHODOLOGY.md#a-distributed-engineering-laboratory).
-
-AI-assisted kernel development is already happening. We believe it will become a normal part of systems engineering. The point is not to replace technical judgment with generated answers. The point is to make good engineering judgment explicit, transferable, and testable.
-
-Adapt XNU to the PC, not the PC to the Mac.
+For a worked example, follow the [December 11 component verification](../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md). Then compare it with the [standalone console evidence](../research/2026-12/dp361-interim/README.md). The two reports answer different questions about what ran.
 
 ## Cook from the beginning
 
@@ -61,4 +45,6 @@ WORKING_FOLDER is not merely an educational supplement. It is the compact, trans
 
 ## Recovery and actual lab operation
 
-Read [RECOVERY.md](RECOVERY.md) for the public reconstruction baseline, ordered object identities and normalized recipes. [OPERATIONS.md](OPERATIONS.md) covers the full session and ownership lifecycle; [MCP-ENGINEERING.md](MCP-ENGINEERING.md) explains the observed server/client contract and measured refinements. These are shared reference chapters, not new qualification gates.
+Read [the reconstruction guide](RECOVERY.md) for the public DP296 build records, ordered object identities and normalized recipes. [OPERATIONS.md](OPERATIONS.md) covers the full session and ownership lifecycle; [MCP-ENGINEERING.md](MCP-ENGINEERING.md) explains the observed server/client contract and measured refinements. These are shared reference chapters, not new qualification gates.
+
+Here, recovery means reconstructing a development workspace. Apple Recovery is separate, proprietary software. It stays outside the public repository and build. [What We Never Distribute](../LICENSES/README.md#what-we-never-distribute)

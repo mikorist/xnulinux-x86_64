@@ -1,5 +1,9 @@
 # Changelog
 
+## Shared Monterey component verification (December 11, 2026)
+
+The shared kernel and matched loader were rebuilt after HFS vnode-lifetime and boot-memory fixes. Open Darwin component media and public-firmware isolation were tested offline. Kernel and module activation on a physical PC remain open. This is a research snapshot. [Component report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md)
+
 ## DP361 first complete shared candidate build (December 10, 2026)
 
 December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified. [Research report](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).

@@ -8,6 +8,8 @@ For every significant result record source revision, target version, host and ex
 
 Before reporting PASS, check the exact applicable criteria and the actual evidence. PASS_SCOPED describes a narrower verified result. HOLD remains open until its original closure conditions and review are satisfied. INCOMPLETE and UNVERIFIED distinguish missing evidence from a demonstrated failure. Do not invent a result, relax a criterion, or infer physical or hosted success from a TCG test.
 
+Count what was measured. A checksum list records artifact identities. A functional test needs an executed path, an input and an observed outcome. The [component report](../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) gives distinct results for source replay, compiler/linker output, HFS+ file contents and the unexecuted physical interval.
+
 Use the repository's public qualification matrix and current project state. If the required acceptance condition or proof is not public, record that limitation and seek maintainer clarification or independently establish the necessary evidence. Never silently reconstruct unavailable evidence from an old summary.
 
 Use templates/RESULT.md and templates/HANDOFF.md. These are documentation aids, not new gates or a replacement for the established checkpoint and review history.

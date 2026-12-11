@@ -18,6 +18,8 @@ Copy [the helper assignment prompt](../prompts/06-ASSIGN-HELPER.md). The helper 
 
 Use a separate read-only session when a difficult mechanism, contradictory evidence, repeated failure or significant consequence warrants another view. The maintainer uses paid Pro-level OpenAI ChatGPT, Anthropic Claude and xAI Grok services. GPT and Claude take assigned implementation or review roles; Grok is an occasional comparative reviewer. Provide an exact question and approved evidence, not a private archive. For the full two-stage process use [the review form](../project-context/XNULINUX-GROK-FORMULAR.md); for a shorter question use [the review prompt](../prompts/03-REVIEW.md).
 
+For the December 11 candidate, separate assignments covered HFS device references, boot-memory planning and firmware packaging. Integration used the exact common Mach-O produced by the HFS change as input to both sets of checks. Running them on the old image would have tested a different product. [Worked example](../../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md)
+
 ## Step 3: Reconcile, don't vote
 
 The integrator checks the exact source and evidence behind each recommendation. Two AI models agreeing is not two independent physical tests. A reviewer can be right about a bug and wrong about its cause. Retain contrary findings, negative results and remaining uncertainty. Apply only an authorized, justified change after reviewing its scope.

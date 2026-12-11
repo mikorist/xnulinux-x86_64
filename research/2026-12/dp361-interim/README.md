@@ -4,6 +4,8 @@ December 5, 2026. Interim report following DP356 (CP1355), covering CP1356-1359 
 
 DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kernel and userspace diagnostics. The integrated 1,114-object build produces the same kernel on two independent development hosts. Standard GNU GRUB reaches the project-owned PID 1 on Intel Broadwell-v2 and AMD EPYC-Milan-v1 under single-vCPU QEMU TCG. The original console captures show XNUL_PID1_624_PASS, HFS root mount and SMEP/SMAP enabled. We now test original Darwin userspace components incrementally on this kernel, changing it only when a demonstrated functional need warrants a reproducible test. This is not bare-metal or desktop qualification.
 
+The dated measurements on this page use the December 5 kernel. For current Fusion and Hosted evidence and the later open userspace work, see [December 11 shared Monterey component verification](reports/2026-12-11-shared-monterey-component-verification.md).
+
 ## One kernel, two machines
 
 | Host | QEMU guest | PID 1 visible by |
@@ -84,3 +86,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 9, 2026: XNULINUX, Shared Monterey Module Integration, extraordinary results 88-90](reports/2026-12-09-shared-monterey-module-integration.md).
 
 - [December 10, 2026: First complete shared Monterey candidate build and standalone regression](reports/2026-12-10-first-complete-shared-monterey-build.md). Unnumbered build evidence; no hosted activation.
+
+- [December 11, 2026: Shared Monterey component verification](reports/2026-12-11-shared-monterey-component-verification.md). Open firmware, checked loan plans and an HFS+ volume containing a source-built Darwin program.

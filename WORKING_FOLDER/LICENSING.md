@@ -14,7 +14,8 @@ WORKING_FOLDER is the portable operational and development minimum of XNULINUX, 
 | Linux and FKI code | Actual GPL terms and applicable source obligations |
 | Third-party tools, examples and libraries | Their verified licenses (including permissive or other copyleft terms); record origin and exact revision |
 | Generated files and build dependencies | Review input provenance, generator and output terms; generation alone does not establish a grant |
-| Proprietary, unclear or confidential material | Exclude until rights and disclosure are established |
+| Proprietary Apple software | Exclude from all public outputs, including Git history and nested packages. See [What We Never Distribute](../LICENSES/README.md#what-we-never-distribute). |
+| Other material with unclear rights or confidential content | Withhold from publication until rights and disclosure are established. |
 
 ## Before adding a component
 

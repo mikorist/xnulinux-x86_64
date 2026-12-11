@@ -1,6 +1,6 @@
 # Project philosophy
 
-> **Project architecture:** XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
+The [architecture](architecture.md) describes how Fusion and Hosted use one shared XNU kernel. The [qualification matrix](qualification-matrix.md) records the results for each deployment or test environment.
 
 **Adapt XNU to the PC, not the PC to the Mac.**
 
@@ -9,8 +9,6 @@
 Software freedom is an architectural requirement. See [license compliance](../LICENSE-COMPLIANCE.md).
 
 A standard PC already has hardware, firmware and an operating system that know how to work together. We would rather use those contracts than invent Mac hardware to satisfy an assumption in XNU. The long-term goal is to remove the need for traditional Hackintosh setups by using existing Linux hardware infrastructure and adapting XNU to standard x86_64 PCs.
-
-Rather than making a PC pretend to be a Mac, we aim to make XNU work with the PC as it is.
 
 PC is the project identity and x86_64 is the target architecture. Intel and AMD Ryzen development now proceeds in parallel, with Intel as the established reference lane. The goal is broad compatibility with standard Linux PCs, not a restriction to one CPU vendor. Scoped native AMD KVM component replay is qualified at CP460; complete AMD XNU boot and hosted application execution remain unqualified. Native vendor-aware XNU adaptation is one option; a narrowly scoped XNU-facing CPU compatibility layer is another. The implementation will be selected by measured compatibility, correctness and maintainability, while preserving actual host capabilities and Linux ownership. No unsupported CPU instructions or features may be advertised. Linux remains responsible for physical hardware and host resources; the project aims to reuse that infrastructure rather than require Mac hardware emulation. This is an independent, experimental open-source project and is not affiliated with Apple Inc.
 

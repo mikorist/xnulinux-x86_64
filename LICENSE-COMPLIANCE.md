@@ -18,7 +18,7 @@ XNULINUX aims to preserve the freedom to run the software for any purpose, study
 - Preserve actual copyright and license notices, corresponding-source obligations, exact upstream pins and build recipes. Compilation, public availability, SPDX markers, AI suggestions and matching hashes alone do not establish redistribution rights.
 - Review actual linking, interfaces and distribution boundaries. The FSF considers APSL 2.0 free software but GPL-incompatible. Preserve the GPL-2.0-only Linux FKI and APSL-2.0 XNU boundaries; separate modules alone do not establish compatibility.
 - Apply the [source remediation policy](LICENSES/README.md#source-remediation-policy): restore verified notices, select a compatible free alternative, independently implement a required capability, or remove unnecessary code with regression evidence. Withhold affected distribution when rights remain unresolved. No false module licensing or GPL-only export circumvention.
-- Optional proprietary macOS applications are outside the free platform, are not mandatory runtime dependencies, and are not distributed or licensed by us. Compatibility is not permission to use or redistribute them.
+- The [distribution policy](LICENSES/README.md#what-we-never-distribute) excludes proprietary Apple software from every public output. Users supply any such input independently under the rights applicable to them. The open Darwin path has its own source and license review.
 
 ## Audit and evidence
 

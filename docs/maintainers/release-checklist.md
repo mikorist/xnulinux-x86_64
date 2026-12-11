@@ -24,8 +24,10 @@ Use this checklist for an actual public distribution. A documentation-only resea
 ## Licensing and distribution
 
 - [ ] File-level provenance and third-party terms reviewed.
-- [ ] Existing license texts, copyright notices and source obligations preserved.
-- [ ] Proprietary Apple content excluded unless independently authorized for redistribution.
+- [ ] Existing license texts, copyright notices and source obligations preserved. Compare every intended public member against [the canonical distribution policy](../../LICENSES/README.md#what-we-distribute).
+- [ ] Exclude proprietary Apple software from Git history, release archives, website assets, CI artifacts and caches, Hosted packages and Fusion media, including every nested archive or disk-image member.
+- [ ] Build from independently reviewed source and license provenance. Test the default public build with external Apple inputs absent and verify that adding such private inputs cannot change any output.
+- [ ] Document the optional, independently user-supplied macOS root and applicable license limits. The project provides no Apple license. The open Darwin userspace has a separate source manifest.
 - [ ] No secrets, identifying private data or raw sensitive traces.
 - [ ] Artifact checksums and corresponding source information included.
 - [ ] Complete corresponding source and required build/install recipes available for every distributed binary; authenticated manifests, separate debug assets and tested update/recovery/rollback.

@@ -556,9 +556,9 @@
       "report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md"
     }
   },
-  "next": "Review the proposed provider, protection, signing and lifecycle requirements before any separately authorized hosted test. The next functional target remains the owned Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, followed by independent Fusion qualification and an ordinary Monterey system disk, original launchd, shell and desktop.",
+  "next": "The i5-7500T is the first physical Fusion target. Establish loan-only mappings and Linux-owned CPU entry, exit and recall. A separately authorized stock Linux boot can measure the first CMA loan. The open Darwin runtime and per-component license review can proceed independently.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -732,8 +732,8 @@
     },
     "hosted_monterey": {
       "status": "HOLD",
-      "priority": "Primary product integration; Linux retains hardware ownership",
-      "latest_scoped_component": "December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified.",
+      "priority": "Shared kernel and FKI integration with Fusion. First physical target: Kaby Lake.",
+      "latest_scoped_component": "The common Monterey XNU kernel linked twice with identical bytes. Linux process tests exercised the loader's memory plan and an open Darwin component. Five physical PCs booted stock Liquorix. The new kernel has not executed in Fusion, Hosted or standalone.",
       "architecture_selection": "AFK_SURF_LINUX_FKI_REFERENCE_SELECTED",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -799,10 +799,10 @@
         "status": "PENDING"
       }
     ],
-    "report_date": "2026-12-10",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md",
+    "report_date": "2026-12-11",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-10-first-complete-shared-monterey-build"
+    "report_id": "2026-12-11-shared-monterey-component-verification"
   },
   "product": {
     "name": "XNULINUX",
@@ -811,6 +811,125 @@
     "status": "PLANNED_NOT_QUALIFIED",
     "linux_candidate": "Liquorix",
     "fki": "v5; shared fki.ko and xnu.ko module layout, independently qualified per target",
-    "description": "Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system. Neither path is complete or installable. Linux retains hardware, drivers and resources. Existing qualification and distribution gates remain unchanged."
+    "description": "XNU Fusion targets a physical PC booted through GNU GRUB into Liquorix. XNULINUX Hosted targets an existing Linux installation. Both use one shared Monterey XNU candidate and FKI. Linux owns the hardware. The public packaging path builds a source-based firmware component. The Darwin userspace and complete dual-kernel boot are still in development."
+  },
+  "current_status": {
+    "date": "2026-12-11",
+    "title": "Shared Monterey kernel, loader and open Darwin component media",
+    "summary": "The common Monterey XNU kernel linked twice with identical bytes. Linux process tests exercised the loader's memory plan and an open Darwin component. Five physical PCs booted stock Liquorix. The new kernel has not executed in Fusion, Hosted or standalone.",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
+    "evidence": [
+      {
+        "area": "Shared XNU kernel",
+        "environment": "Cross-build and link",
+        "result": "Monterey 8020.140.41. One rebuilt HFS unit plus 1,117 retained objects yielded 23,339 external names and no undefined symbols."
+      },
+      {
+        "area": "FKI and loader",
+        "environment": "Stock Linux Kbuild",
+        "result": "The rebuilt loader passed W=1 and MODPOST against the retained FKI. All 54 loader imports and 158 FKI imports matched. Neither module was loaded in this test."
+      },
+      {
+        "area": "Darwin program and IPC",
+        "environment": "Ordinary Linux process and HFS+ tools",
+        "result": "Two target links reproduced wait4path. File extraction matched on a 16 MiB HFS+ volume. Eleven baseline and eleven corrected host cases ran, plus four MIG server tests. No Darwin process ran."
+      },
+      {
+        "area": "Memory and packaging",
+        "environment": "Offline",
+        "result": "Three plans passed an independent C reader. The real early maps still exceed the grants. A source-built XNU cpio was byte-identical with synthetic Recovery absent, present or changed."
+      },
+      {
+        "area": "Earlier Hosted control",
+        "environment": "Isolated Linux guest",
+        "result": "Build15 returned through selected early XNU routines in Intel-model TCG. This was bounded early startup, before a hosted Darwin process."
+      },
+      {
+        "area": "Earlier standalone control",
+        "environment": "Single-vCPU QEMU TCG",
+        "result": "A DP361 kernel reached the project's PID 1 on Broadwell-v2 and EPYC-Milan-v1. The December 10 kernel repeated the Intel control. The December 11 image has no standalone execution result."
+      },
+      {
+        "area": "Linux hardware foundation",
+        "environment": "Physical PC",
+        "result": "Stock Liquorix booted on all five listed PCs. These runs exercised Linux drivers. Physical XNU, Darwin userspace and a Fusion desktop remain untested."
+      }
+    ],
+    "remaining": [
+      "Replace the overbroad bootstrap aliases with mappings confined to Linux-owned loans. Measure the first contiguous 40 MiB grant, alignment and return on the i5-7500T.",
+      "Establish a supported Linux x86 CPU and memory-management contract with continuous write protection, PTI-safe entry, TLB retirement, NMI/MCE handling and acknowledged CPU recall.",
+      "Qualify Darwin 21 dyld, libSystem, writable runtime state and a real launchd startup. A separate user-supplied Apple root also needs compatible private policy interfaces and appropriate rights."
+    ],
+    "hardware": [
+      {
+        "cpu": "Intel Core i5-7500T",
+        "boot": "Legacy BIOS",
+        "logical_cpus": 4,
+        "drivers": [
+          "i915"
+        ],
+        "protection": "PTI active. WP, SMEP, SMAP and PCID set in the captured register state."
+      },
+      {
+        "cpu": "Intel Core i7-4770",
+        "boot": "UEFI",
+        "logical_cpus": 8,
+        "drivers": [
+          "i915",
+          "amdgpu"
+        ],
+        "protection": "PTI active. Linux initialized the Polaris10 DRM framebuffer."
+      },
+      {
+        "cpu": "Intel Core i5-4460",
+        "boot": "UEFI",
+        "logical_cpus": 4,
+        "drivers": [
+          "i915",
+          "nouveau"
+        ],
+        "protection": "PTI active. Linux reported standard-format xstate."
+      },
+      {
+        "cpu": "AMD Ryzen 7 5700X",
+        "boot": "UEFI",
+        "logical_cpus": 16,
+        "drivers": [
+          "nouveau"
+        ],
+        "protection": "UMIP active. Linux reported Meltdown unaffected. Active CET state was unrecorded."
+      },
+      {
+        "cpu": "Intel Core i7-12700H",
+        "boot": "UEFI",
+        "logical_cpus": 20,
+        "drivers": [
+          "i915",
+          "nouveau"
+        ],
+        "protection": "Kernel IBT and UMIP active. PCID disabled on this boot."
+      }
+    ],
+    "kernel": {
+      "version": "8020.140.41",
+      "source_commit": "27b03b360a988dfd3dfdf34262bb0042026747cc",
+      "sha256": "c67273d3f440f694325d169fde828a424895ece599ea8faff4b908f41293365a",
+      "objects": 1118,
+      "retained_objects": 1117,
+      "bytes": 22849056,
+      "external_names": 23339,
+      "undefined_symbols": 0
+    },
+    "linux_target": "7.3.5-2-liquorix-amd64",
+    "fki_abi": 5,
+    "linux64_wire_abi": 9,
+    "fki_sha256": "df635d5d2f354d5186270e65c2383387abb077b1a8c279d24d172ec300b33d86",
+    "loader_sha256": "9bdf4e0493b243d96359f2ed4aab132bdfeba0ab3a49cea2d81d484d77d3c779",
+    "public_firmware_sha256": "bc952d23d0c18703de05905fa3688cded5770c696ce309a3bcd99753241ded4e",
+    "component_evidence_sha256": "de089e5676208759e395742157f7ad7a4d795ff0d6406766fe1e525e7d397ffd",
+    "release_available": false,
+    "physical_fusion_executed": false,
+    "hosted_execution": false,
+    "original_launchd_executed": false
   }
 }

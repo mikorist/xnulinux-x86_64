@@ -13,7 +13,7 @@ Use the repository's private vulnerability reporting feature if available under 
 Include privately, where applicable:
 
 - Affected commit, architecture, host kernel and configuration.
-- Whether the issue occurs in standalone or Linux-hosted execution.
+- The affected path (standalone, Hosted or Fusion) and where it was observed (host process, isolated guest or physical machine).
 - Expected and observed behavior, impact and relevant sanitized evidence.
 - Any safe reproduction constraints and affected versions you have actually tested.
 
@@ -29,4 +29,4 @@ For ordinary non-sensitive build and compatibility failures, use the normal issu
 
 ## Software freedom and provenance reports
 
-See [software freedom and license compliance](LICENSE-COMPLIANCE.md) and [source remediation](LICENSES/README.md). Report suspected licensing or provenance issues through [Discussions](https://github.com/mikorist/xnulinux-x86_64/discussions). Request private contact for sensitive reports without disclosing restricted material. Source clearance and security qualification are independent release gates.
+See [software freedom and license compliance](LICENSE-COMPLIANCE.md) and [source remediation](LICENSES/README.md). For accidentally staged Apple software, identify the path, commit and build step without uploading a copy. Review [the excluded inputs](LICENSES/README.md#what-we-never-distribute). Report suspected licensing or provenance issues through [Discussions](https://github.com/mikorist/xnulinux-x86_64/discussions). Request private contact for sensitive reports without disclosing restricted material. Source clearance and security qualification are independent release gates.

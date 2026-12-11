@@ -1,7 +1,7 @@
 # XNULINUX x86_64
 
 <p align="center">
-  <img src="docs/assets/xnulinux-logo.svg" alt="XNULINUX mascot" width="160">
+  <img src="docs/assets/xnulinux-logo.svg" alt="XNULINUX mascot" width="128">
 </p>
 
 **XNU for the PC. One platform, multiple XNU versions, Intel and AMD.**
@@ -10,97 +10,85 @@
 
 *GNU's Not Unix. XNU's Not Unix. XNU is not Linux. Hence XNULINUX.*
 
-**[Start here](docs/getting-started.md) · [Status](#current-status) · [Architecture](docs/architecture.md) · [Tests](tests/README.md) · [Evidence](docs/evidence/README.md) · [Documentation](docs/README.md) · [AI engineering cookbook](WORKING_FOLDER/README.md)**
+A PC is a perfectly good computer. Why make it pretend to be a Mac? XNULINUX x86_64 is an independent project derived from [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). We adapt XNU and Darwin to ordinary Intel and AMD PCs. Linux owns the physical devices and provides drivers. The Foreign Kernel Interface (FKI) connects it to a separate XNU kernel, where Mach and BSD belong.
 
----
-
-A PC is a perfectly good computer. Why make it pretend to be a Mac? We are adapting XNU and Darwin to ordinary Intel and AMD PCs using the AFK-surf Linux/FKI architecture. The hardware stays honest.
-
-XNULINUX is an independent experimental project committed to free software, derived from [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The goal is compatible Darwin and macOS software on standard x86_64 PCs, with Linux-hosted XNU and a versioned Foreign Kernel Interface (FKI), without a conventional macOS virtual machine or Hackintosh installation.
-
-The [AI kernel engineering cookbook](WORKING_FOLDER/README.md) teaches how to use AI agents in real systems development: from workspace setup and first prompts to evidence, tests, independent review and handoff. The method is worth sharing even if the kernel never reaches every goal.
-
-**One human. Three AI services. A distributed engineering lab.** One human maintainer, three paid Pro-level AI services (OpenAI ChatGPT/GPT, Anthropic Claude and xAI Grok), and a distributed engineering lab: local Intel and AMD machines, remote servers, networked tools and Borg backups. GPT and Claude handle assigned engineering and review; Grok provides occasional independent comparisons. The maintainer directs the work and controls builds and publication. [How we work with AI](AI-METHODOLOGY.md).
-
-If you want the story behind the engineering decisions, start with the [research monograph](research/monograph/README.md). If you want to know what actually works today, read the status below.
-
-> [!IMPORTANT]
-> **Research project, not an installable release.** The shared Monterey candidate links and both modules build against actual target Liquorix headers. The changed kernel reaches the project-owned Darwin PID 1 in standalone Intel-model TCG. Complete hosted operation, physical qualification, Apple launchd and macOS applications remain open.
-
-## Two development paths
-
-**XNULINUX Hosted** targets an existing Linux installation. Linux keeps the hardware, drivers and resources; `fki.ko` provides the execution backend and `xnu.ko` loads Monterey XNU. CMA supplies memory and the existing `linux64` ABI 9 provides ordinary host services.
-
-**XNU Fusion** targets a dedicated Liquorix Linux system started through standard GNU GRUB. It uses the same module sources and XNU core, with separate builds and qualification required for its own target. Installation and Recovery are future work.
-
-![Hosted and Fusion candidate startup paths](docs/assets/shared-deployment-paths.svg)
-
-*Proposed Hosted and Fusion startup paths. The sources are shared; target binaries and runtime qualification are independent.*
-
-The shared candidate incorporates the x86 execution backend and adapted XNU machine layer from [Beringia](https://github.com/cxgreat2014/Beringia). The CMA memory path, loader, `linux64` ABI 9 services and lifecycle remain the existing AFK-derived/XNULINUX-maintained integration. There is no second service layer. IHK/McKernel was studied as a lifecycle reference, not adopted as the execution basis.
-
-![Shared Monterey component provenance](docs/assets/shared-component-provenance.svg)
-
-*Beringia contributes the x86 execution and machine-layer reference. Existing AFK-derived, XNULINUX-maintained components retain their service boundary. IHK is a lifecycle reference only.*
-
-Both paths are research targets, not working hosted systems. The December 10 build and Intel TCG standalone regression passed; no Linux module was loaded. Hosted and Fusion runtime, physical Intel/AMD operation, original launchd and distribution remain unqualified. [Architecture and component provenance](docs/architecture.md#shared-components-and-upstream-provenance).
-
-## Start here
-
-**Follow the project:** [Official website](https://xnulinux.mikorist.com/) · [Discussions](https://github.com/mikorist/xnulinux-x86_64/discussions) · [Contributing](CONTRIBUTING.md). Star or watch the repository for future milestones and releases.
-
-Coming from macOS, OpenCore or a Linux terminal? You are in the right repository. You do not need to know Mach internals to understand what we are building.
-
-- **[macOS users](docs/getting-started.md#coming-from-macos):** What might run on Linux?
-- **[Hackintosh users](docs/getting-started.md#coming-from-hackintosh):** Why a different approach to PC hardware?
-- **[Linux users](docs/getting-started.md#coming-from-linux):** How does XNU fit into the existing system?
-- **[Developers and testers](docs/getting-started.md#for-developers-and-testers):** Where are the code, tests and evidence?
-- **[FAQ](docs/faq.md) and [hardware evidence](docs/hardware-compatibility.md):** Does it work on my machine?
-
-No magic EFI folder, no mystery installer. If your GPU appears in a source directory, that is not yet a driver for your GPU.
-
-> [!TIP]
-> Want to try something today? Start with [Tests](tests/README.md). No root, macOS image or kernel module insertion is needed for the two public userspace tests. Downloadable packages are subject to the [distribution gates](docs/maintainers/distribution-plan.md).
-
-[Official XNULINUX project portal](https://xnulinux.mikorist.com/)
-
-## Press
-
-- **The Register, December 3, 2026:** Liam Proven, [XNU Linux: macOS running under Arm64 Linux](https://www.theregister.com/applications/2026/12/03/xnu-linux-macos-running-under-arm64-linux/5313707). Coverage of the original ARM64 project, with a mention of XNULINUX x86_64 and a direct link to this repository.
-
-[Press & media](https://xnulinux.mikorist.com/press/)
+**[Current status](#current-status) · [Architecture](docs/architecture.md) · [Hardware](docs/hardware-compatibility.md) · [Public tests](tests/README.md) · [Distribution policy](LICENSES/README.md) · [Project portal](https://xnulinux.mikorist.com/)**
 
 <a id="current-development-status"></a>
 
-## Current status
+## Current Status
 
-**DP361 (open) | December 10, 2026 | First complete shared Monterey candidate build**
+**December 11, 2026.** One Monterey XNU candidate for Fusion and Hosted linked twice with identical bytes. The loader builds against stock Liquorix. The new image has not executed. No installable Fusion release or working Hosted Darwin system is available.
 
-December 10, 2026: the shared Monterey candidate completes an incremental XNU build with 1,118 linked objects and no undefined symbols. Both unsigned modules build and pass strict MODPOST against the actual Liquorix 7.3.5-2 target. The changed kernel reaches the owned Darwin PID 1 in standalone Broadwell-v2 TCG. No module was loaded. Hosted execution, physical Intel/AMD operation, original launchd, clean-source reconstruction and distribution remain unqualified.
-
-| Development area | Current evidence |
+| Where the test ran | What the result establishes |
 | --- | --- |
-| Shared Monterey candidate | Incremental 1,118-object XNU link and both actual target modules; no runtime activation |
-| Functional XNU | New kernel repeats R90 standalone Intel-model PID 1; earlier DP361 Intel and AMD baseline retained |
-| Product qualification | Sustained hosted runtime, physical Intel/AMD, original launchd, Recovery and distribution remain open |
+| Build host | Clang rebuilt the HFS unit. The shared kernel links from 1,118 objects with 23,339 external names and zero undefined symbols. The rebuilt loader passed Kbuild and MODPOST against the retained FKI. |
+| Ordinary Linux process | The loader rejected a mismatched EFI memory total. The open Darwin program `wait4path` linked for x86_64 and survived an HFS+ write and extraction byte for byte. The host exercised its error handling and four generated MIG server cases. |
+| Isolated kernel, earlier builds | Standalone DP361 reached the project's PID 1 fixture on Intel and AMD QEMU models. The December 10 candidate repeated the Intel control. Build15 reached a bounded early XNU return in a Linux guest. |
+| Physical PC | All five machines booted the stock Linux foundation from USB. Their Linux graphics drivers initialized. None of those boots ran Fusion XNU, original launchd or a Darwin desktop. |
 
-[Project state](PROJECT-STATE.json) · [Qualification matrix](docs/qualification-matrix.md) · [Roadmap](docs/roadmap.md).
+**First physical target:** Intel Core i5-7500T, Kaby Lake, with PTI active. The current early mappings extend beyond the RAM loan. Linux also needs to retain descriptor and exception-stack ownership, invalidate translations and reclaim the CPU with write protection intact. A separate physical measurement can answer whether Linux grants and reclaims the first aligned 40 MiB.
+
+[December 11 component report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) · [Machine-readable status](PROJECT-STATE.json) · [Qualification matrix](docs/qualification-matrix.md).
+
+<a id="intended-architecture"></a>
+<a id="project-philosophy"></a>
+
+<a id="beyond-a-conventional-port"></a>
+
+## Two development paths
+
+**Adapt XNU to the PC, not the PC to the Mac.**
+
+**XNU Fusion** targets a physical PC booted through GNU GRUB into stock Liquorix. Linux owns the hardware, memory loans and drivers. The intended path continues through FKI and the XNU loader to Monterey and its Darwin userspace. Physical Fusion is the current engineering priority.
+
+**XNULINUX Hosted** starts from an existing Linux installation. It shares the XNU kernel and host-service interfaces with Fusion. Each target still needs its own evidence for startup, resource ownership and shutdown.
+
+![Target startup paths for Hosted and physical Fusion](docs/assets/shared-deployment-paths.svg)
+
+**Standalone** is the independent XNU kernel test path. It can exercise root mount, process creation and traps in QEMU without requiring the Linux execution handoff. The archived PID 1 screenshots identify the particular kernel and CPU model.
+
+[Shared components and upstream provenance](docs/architecture.md#shared-components-and-upstream-provenance) · [Standalone captures](research/2026-12/dp361-interim/README.md#one-kernel-two-machines) · [Hardware evidence](docs/hardware-compatibility.md).
+
+<a id="source-availability-and-research-documentation"></a>
+
+## What We Distribute
+
+Public material includes reviewed project source, patches, build tools, component tests and documentation. Eligible components include source-built XNU and Darwin software, FKI, the loader and Linux integration. Each distributed file needs a verified origin, applicable terms and the required notices or corresponding source. A lab build or firmware image does not automatically qualify for release. [Full distribution policy](LICENSES/README.md#what-we-distribute).
+
+## What We Never Distribute
+
+XNULINUX excludes proprietary Apple software from Git history, releases, CI artifacts, Hosted packages, firmware archives, Fusion media and the website, including all nested archives and disk images. This covers Apple Recovery and `BaseSystem.dmg`, IPSWs, installers, proprietary launchd and dyld, libraries and frameworks, dyld shared caches, kexts, kernelcache, proprietary kernel collections, AMFI and Sandbox binaries, trust caches, cryptex contents, and macOS System and Data volumes. [Canonical exclusions](LICENSES/README.md#what-we-never-distribute).
+
+## User-Supplied Apple Software
+
+XNULINUX does not include macOS. Any proprietary Apple components are independently supplied by the user under the applicable license. Section 2J of the standard Monterey license restricts installation, use and execution of the Apple Software on non-Apple-branded computers, including enabling others to do so. XNULINUX grants no Apple license. Open Darwin development can proceed entirely separately. [User-supplied input policy](LICENSES/README.md#user-supplied-apple-software) · [Apple Monterey license](https://www.apple.com/legal/sla/docs/macOSMonterey.pdf).
+
+<a id="documentation-and-research-archive"></a>
+
+## Start here
+
+Run the [public component tests](docs/getting-started.md#what-you-can-run-today) on Linux with a compiler and Python. They run as an ordinary user and need no Apple image. The [build reference](docs/build.md) distinguishes these commands from research builds whose full inputs are not in this checkout.
+
+- [Getting started](docs/getting-started.md) · [FAQ](docs/faq.md) · [Documentation](docs/README.md)
+- [Developer source map](docs/source-map.md) · [Engineering evidence](docs/evidence/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [AI Kernel Engineering Handbook](WORKING_FOLDER/README.md) · [AI methodology and maintainer responsibilities](AI-METHODOLOGY.md)
+- [Research journal](research/README.md) · [Monograph](research/monograph/README.md) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/mikorist/xnulinux-x86_64/discussions)
+
+**One human. Three AI services. A distributed engineering lab.** The maintainer assigns implementation and review, checks the evidence and decides what ships. The handbook follows that work from an isolated experiment to a reproducible result.
+
+## Press
+
+Liam Proven covered the original ARM64 project for *The Register* on December 3, 2026, with a mention of the independent x86_64 project. [Article](https://www.theregister.com/applications/2026/12/03/xnu-linux-macos-running-under-arm64-linux/5313707) · [Press and media](https://xnulinux.mikorist.com/press/).
 
 <a id="dp361-the-road-to-a-desktop"></a>
 
-### Research update
+<a id="evidence-and-demonstrations"></a>
+<a id="incremental-public-development"></a>
 
-**December 10, 2026: [XNULINUX: First Complete Shared Monterey Build](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md).**
+## Research update
 
-Hosted and XNU Fusion are developed in parallel from one Monterey implementation. Hosted uses an existing Linux installation; Fusion adds standard GNU GRUB, dedicated Liquorix and Recovery/installation provisioning. The intended shared module layout is fki.ko and xnu.ko. Hosted component validation comes first where practical, but Fusion development does not wait for a finished Hosted system.
-
-**Next functional target:** Review the proposed provider, protection, signing and lifecycle requirements before any separately authorized hosted test. The next functional target remains the owned Darwin PID 1 fixture in an ordinary Linux-hosted lifecycle, followed by independent Fusion qualification and an ordinary Monterey system disk, original launchd, shell and desktop.
-
-[Recorded milestones and their evidence](research/2026-12/dp361-interim/README.md#road-to-a-desktop-milestone-index). Neither development target is complete.
-
-[The engineering report](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) · [The monograph](research/monograph/dp361-first-complete-shared-monterey-build.md) · [All development reports](research/2026-12/dp361-interim/README.md).
-
-The public FKI source reference follows AFK-surf v5; it is not a qualified production x86 ABI. [FKI integration and upstream provenance](fki-ko/README.md). A successful compile is not a boot. A boot is not a desktop.
+The [December 11 report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) identifies the selected kernel, both modules, the open firmware archive and the Darwin executable by SHA256. It preserves the difference between the Linux process tests, historical standalone boots and the physical Linux-only results. The [December 10 build report](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) remains the record for its own kernel.
 
 <a id="earlier-research-dp017-to-dp356"></a>
 
@@ -256,182 +244,33 @@ The PID 1 marker is an owned test program, not desktop readiness. Guest kernel t
 
 </details>
 
+<a id="xnu-versions"></a>
+
 ## One platform, extensible version targets
 
-| Target | XNU family | Current status |
-| --- | --- | --- |
-| Monterey 12.5 | 8020.140.41 | Active development baseline; [validated descriptor](targets/monterey/target.json) |
-| Tahoe 26 | 12377 | Active preparation; implementation gated; [descriptor](targets/tahoe/target.json), [dependency comparison](research/2026-11/checkpoint-640.md); no qualified build |
-| Golden Gate 27 | Source pin unverified | Research only; [x86_64 feasibility](docs/golden-gate-research.md) |
+Monterey 12.5 uses XNU 8020.140.41. Tahoe is in source preparation; Golden Gate is research only. Each target needs its own pinned sources, version-matched runtime and independent Intel and AMD qualification. [Version targets](docs/version-targets.md) · [Preserved ARM64 reference](https://github.com/mikorist/xnulinux-x86_64/tree/arm64-reference).
 
-Shared platform contracts, build/test infrastructure and Linux backends are reused where compatibility is demonstrated. Source pins, generated headers, patches, binaries, Darwin runtimes and qualification remain version-specific. Intel and AMD qualification is independent for each target. See [version targets and entry gates](docs/version-targets.md).
-
-The original ARM64 implementation remains preserved in [arm64-reference](https://github.com/mikorist/xnulinux-x86_64/tree/arm64-reference). The active tree retains potentially reusable components for review, not an inherited claim of x86_64 support. See [repository inventory](docs/README.md).
-
-## Beyond a conventional port
-
-The goal is a shared Intel/AMD platform with Linux-hosted XNU and version-matched Darwin runtimes. See [platform scope and evidence](docs/platform-scope.md) and the [post-kernel plan](docs/post-kernel-platform.md).
-
-## Project philosophy
-
-**Adapt XNU to the PC, not the PC to the Mac.**
-
-Linux retains hardware ownership in the product. One shared XNU core per version, independent Intel and AMD qualification, and a standard GRUB dual-kernel package after the hosted work. XNU-only QEMU tests remain diagnostic evidence. [Design principles](docs/project-philosophy.md).
-
-Getting a test program to PID 1 is a milestone, not the definition of a working kernel. We study the actual processor documentation, preserve hardware protections, and test Intel and AMD independently. The goal is a kernel someone can eventually trust on a real PC, not a screenshot that makes a good headline. [Why we do the work this way](docs/project-philosophy.md#a-boot-marker-is-not-a-kernel-port).
+<a id="roadmap"></a>
 
 ## What we want to build
 
-For each qualified version target, one hosted XNU kernel and its shared, version-matched Darwin runtime support three intended modes:
-
-| Mode | Goal |
-| --- | --- |
-| **Seamless** | Launch individual macOS applications (.app bundles) and use their windows alongside Linux applications on X11 or Wayland, without opening a full macOS desktop. |
-| **Desktop** | Run a complete compatible macOS graphical environment, including its system services, Finder and Dock, in a Linux window or fullscreen. |
-| **Headless** | Run Darwin command-line programs, development tools and services without a graphical environment or a mandatory proprietary macOS installation. |
-
-Seamless application execution is a major practical goal of the x86_64 project. The complete desktop is a separate, optional mode. For each version target, all three modes are intended to share its hosted kernel and version-matched runtime rather than starting a separate kernel for every application.
-
-The intended product runs on the same physical Intel or AMD CPU as its Linux host, without mandatory conventional VM or instruction emulation. Linux retains hardware ownership. Real GPU acceleration through qualified Linux graphics infrastructure and maximum practical measured performance are goals, not demonstrated capabilities. Desktop may be the primary fullscreen startup session; Headless and Seamless remain separate modes of the shared runtime. Prefer compact maintainable code, mature host services, measured memory and runtime cost, focused defect regressions and preserved negative evidence. Lossless distribution compression is separate from runtime optimization. No fixed performance ratio, universal device support, bug-free claim or new release gate.
-
-## Intended architecture
-
-**Applications → Darwin runtime → XNU → FKI → Linux → Intel/AMD PC.**
-
-This is the intended hosted architecture, not a demonstrated end-to-end runtime.
-
-<details>
-<summary>Expand architecture diagram</summary>
-
-```mermaid
-flowchart TD
-    H["Headless / Darwin CLI"] --> R["Version-matched Darwin runtime"]
-    D["Desktop"] --> R
-    S["Seamless applications"] --> R
-    R --> X["XNU version target (x86_64)"]
-    X --> L["xnu.ko / machine-layer adapter"]
-    L --> F["Versioned FKI"]
-    F --> K["Linux kernel / fki.ko"]
-    N["Linux applications"] --> K
-    K --> P["Intel or AMD PC"]
-```
-
-</details>
-
-<details>
-<summary>Plain-text architecture diagram</summary>
-
-```text
- Darwin CLI       macOS applications       macOS desktop
-      |                   |                     |
-      +-------------------+---------------------+
-                          |
-             Version-matched Darwin runtime
-                          |
-             XNU version target (x86_64)
-                          |
-           xnu.ko / x86_64 machine-layer adapter
-                          |
-                Versioned FKI interface
-                          |
-                  fki.ko (Linux side)
-                          |
-            Linux kernel on Intel or AMD CPU
-```
-
-</details>
-
-Read [the architecture reference](docs/architecture.md) for the detailed design.
-
-Linux remains responsible for host resources. The shared x86_64 implementation must establish its own CPU-context, memory, interrupt, scheduling and lifecycle contracts. ARM64-specific code is a reference, not a drop-in x86_64 implementation.
-
-CPU-specific behavior is selected by detected capabilities and vendor-aware adapters where necessary. The diagram describes the intended architecture, not a completed implementation. QEMU/KVM are development and regression environments, not intended requirements of the finished product.
+A headless Darwin system that can run real command-line programs and services comes first. A desktop and application windows alongside Linux programs also require working graphics, input, libraries and process lifecycle. See the [platform plan](docs/post-kernel-platform.md) and [roadmap](docs/roadmap.md).
 
 ## Hardware and Linux compatibility
 
-The project targets standard x86_64 PCs, not a single CPU model. Current development proceeds on both Intel and AMD Ryzen, including investigation of older Intel generations, rather than matching a particular Mac model.
-
-- Intel reference and regression host: Core i5-7500T (Kaby Lake), Debian Linux.
-- Primary compute and AMD development host: Ryzen 7 5700X (Zen 3, 8 cores / 16 threads), Linux under WSL2.
-- Older Intel target under investigation: Core i7-4770 (Haswell).
-- Earlier host-service and VM regression series covered representative distribution kernels from Linux 6.0 through 6.19.
-- Current dedicated Fusion development build: Linux `7.3.5-lqx2-xnufusion-dev1 #15`, tested in isolated TCG. Reference compatibility targets include Linux `7.3.5-2-liquorix-amd64` and `6.19.14-2-liquorix-amd64`.
-
-The historical kernel matrix covers specific components and configurations, not a guarantee of full XNU compatibility with every Linux release. AMD development is active in parallel with Intel; full AMD compatibility remains unqualified. A minimum supported CPU or kernel version has not yet been established. The intended implementation shares its source tree, FKI ABI, build system and Darwin runtime across Intel and AMD. Development now uses both an Intel Linux host and an AMD Ryzen 7 5700X Linux environment under WSL2. Ryzen is a primary compute and AMD development host; Intel remains a separate reference and regression host. AMD-model TCG tests, nested hardware virtualization, and bare-metal qualification remain distinct. See the [cross-vendor testing plan](docs/testing.md#planned-cross-vendor-x86_64-test-strategy).
-
-## XNU versions
-
-Monterey is the active baseline; Tahoe preparation is gated, and Golden Gate is research only. See [version targets and entry gates](docs/version-targets.md), including separate Intel/AMD qualification and version-matched runtimes.
-
-## Roadmap
-
-- [x] Standalone Intel-model XNU build and owned test-program completion, including ordinary boot without debugger.
-- [x] First declarative Monterey target descriptor, offline identity validation.
-- [ ] Maintain eligible Intel/AMD QEMU diagnostic regressions without making a separate physical XNU product.
-- [ ] Clean-source regeneration and versioned build orchestration.
-- [ ] Tahoe preparation, then implementation after the approved Monterey hosted gate.
-- [x] Bounded physical execution of selected XNU source components and FKI services.
-- [x] Initial source-backed hosted VM, startup, clock and scheduler-facing integration tests.
-- [x] Scoped Build15 hosted early bootstrap return through LOCKS_EARLY and logical pmap in isolated Intel-model TCG; full hosted qualification remains open.
-- [x] Establish parallel Intel and Ryzen development environments.
-- [ ] Complete shared x86_64 hosted machine layer, address-space and execution-context integration, with vendor-specific qualification where required.
-- [ ] Native hosted task, scheduler, Mach IPC, BSD and userspace startup.
-- [ ] Open headless Darwin runtime and compatible application execution.
-- [ ] Version-matched Monterey system disk, original launchd, shell and a compatible graphical desktop; seamless integration later. Recovery remains optional diagnostic evidence.
-- [ ] Dedicated GNU GRUB package with Linux, FKI and XNU after both hosted targets work; reproducible release and hardware compatibility documentation.
-- [ ] Golden Gate 27 research: source availability, x86_64 kernel and userspace feasibility.
-- [ ] Continue parallel AMD-model regressions and qualify native AMD execution on Linux PCs.
-
-## Source availability and research documentation
-
-The x86_64 work uses AI-assisted engineering with independent implementation and review, and a human maintainer who controls integration, builds and publication. Successful and failed experiments are recorded with their source revisions, test conditions, evidence and limitations.
-
-The public tree carries reviewed source and documentation on main and the [x86_64-port branch](https://github.com/mikorist/xnulinux-x86_64/tree/x86_64-port). Active laboratory work is integrated only after the applicable evidence, provenance and license review. There is no supported x86_64 installation command or public binary release at this stage.
-
-The original discussion and earlier public milestone report are available in [upstream Issue #10](https://github.com/AFK-surf/xnulinux/issues/10) and the [x86_64 progress update](https://github.com/AFK-surf/xnulinux/issues/10#issuecomment-7174745326).
+The [hardware matrix](docs/hardware-compatibility.md) records the five actual Linux boots, their firmware modes, Linux drivers and observed protections. A GPU in a Linux log does not establish accelerated graphics in Darwin. No minimum supported PC has been qualified.
 
 ## Open source, licensing and attribution
 
-**Software freedom is an architectural requirement.** See [license compliance and reporting](LICENSE-COMPLIANCE.md).
+The Linux code, XNU source, build tools and other components retain their individual grants and notices. The paired Linux modules' import and metadata checks establish which exports the build accepts. Distribution of the combination still requires separate review. [LICENSE](LICENSE) · [Licenses and notices](LICENSES/README.md) · [Compliance reporting](LICENSE-COMPLIANCE.md).
 
-The x86_64 platform implementation is intended to be fully open source, including its required build tools and dependencies. The Linux FKI and XNU sides retain separate licensing and provenance: GPL-2.0-only and APSL-2.0 respectively, with file-specific licenses preserved. See [LICENSE](LICENSE) and [LICENSES](LICENSES/). License compatibility and source redistribution remain subject to review.
-
-Our [source remediation policy](LICENSES/README.md#source-remediation-policy) requires restoring verified original attribution, finding a compatible licensed replacement, independently implementing required capabilities where necessary, removing unnecessary code after dependency and regression review, and keeping unresolved essential components and affected artifacts on redistribution HOLD. It applies to all supported version targets, Intel and AMD, the kernel, Darwin runtime, SDK, toolchain and their dependencies. Successful builds do not establish redistribution rights.
-
-Proprietary macOS system components, libraries and applications are separate from the open-source platform implementation. No proprietary Apple system images or binaries are distributed by this project. Compatibility does not grant permission to use or redistribute proprietary software; applicable licenses and hardware restrictions must be respected.
-
-This project preserves the Git history and attribution of [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). The original ARM64 project remains independently maintained by its authors. Its documentation and achievements are not presented as x86_64 results.
+This project preserves the history and attribution of [AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux). [Beringia](https://github.com/cxgreat2014/Beringia) supplies the x86 execution and machine-layer reference. Original upstream work has its own authors and its own operating conditions.
 
 Thanks to Heyang Zhou and the original xnulinux contributors, Apple Open Source, [macOS-DroidVM](https://github.com/Droid-VM/macOS-DroidVM), [UniXNU](https://github.com/UniXNU), and the contributors to LLVM, cctools, metal2vulkan, Mesa, virglrenderer and krunkit for their respective upstream work. Original copyright and license notices remain in the source tree and Git history.
 
 Copyright © 2026 Heyang Zhou and contributors (original xnulinux).
 
 macOS, Metal and XNU are trademarks of Apple Inc. This project is not affiliated with or endorsed by Apple.
-
-## Incremental public development
-
-Reviewed DP361 development results, including meaningful failures, are published every ten distinct verified results. Earlier publication is possible for a significant milestone. The 20-checkpoint technical integration review remains separate. The last numbered extraordinary report covers R88-R90; the December 10 build report is unnumbered. The next regular cycle covers R91-R100. Passing research tests does not promote unqualified code or authorize redistribution. See the [publication workflow](docs/maintainers/publication-workflow.md) and [research journal](research/README.md).
-
-## Evidence and demonstrations
-
-[Evidence index](docs/evidence/README.md) is the entry point for verified results, reports and future screenshots or recordings. No simulated desktop screenshot is presented as a running system.
-
-## Documentation and research archive
-
-New here? Read the [getting-started guide](docs/getting-started.md). If you are looking for installation commands, there are none yet. We do have two small [public userspace tests](docs/getting-started.md#what-you-can-run-today) that require neither a Mac image nor a kernel module.
-
-The [engineering history through CP612](research/2026-11/history/engineering-history-through-612.md) connects the original port investigation with the shared PC-platform effort, retained evidence and development-tool incidents.
-
-- [Project navigation and responsibilities](docs/project-navigation.md)
-- [Developer documentation](docs/README.md)
-- [Research journal and chronological monograph](research/README.md) (47 individual historical accounts, a thematic Build15 entry and 1,334 indexed journal records through DP356; [coverage](research/monograph/README.md))
-- [Architecture decisions](docs/adr/README.md)
-- [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
-- [Changelog](CHANGELOG.md) and [AI-assisted development](AI-METHODOLOGY.md)
-- [Planned downloads and distribution gates](docs/maintainers/distribution-plan.md)
-
-The historical reports are edited accounts of recorded experiments; they are not a full public reproduction bundle or a certification of every underlying test.
-
 
 > If you’re in a hurry, remember: The compiler may ignore copyright. We don't.
 

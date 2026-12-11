@@ -1,5 +1,7 @@
 # XnuCpuMetal: a CPU Metal device for the hosted macOS
 
+**ARM64 reference.** The implementation and results below belong to the upstream ARM64 graphics work. On the five x86_64 PCs, the physical tests cover Linux drivers. Darwin graphics and Metal execution on those machines remain unverified. [x86_64 hardware evidence](../../docs/hardware-compatibility.md)
+
 `XnuCpuMetal.bundle` is a Metal plugin (`/Library/GPUBundles`) whose device runs in the calling process:
 Metal API → `XnuCpuMetalDevice` (an `IOGPUMetalDevice` subclass) → metal2vulkan (AIR → SPIR-V, Metal runtime on Vulkan) →
 Vulkan loader → Mesa lavapipe (llvmpipe JIT on the CPU). The kernel side is `kexts/XnuCpuMetal` (an `IOAccelerator` naming the plugin).

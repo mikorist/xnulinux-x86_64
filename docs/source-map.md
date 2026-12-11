@@ -18,7 +18,7 @@ The following paths were inspected in the pinned Apple XNU 8020.140.41 checkout.
 | config/ and makedefs/ | Configuration and build rules |
 | EXTERNAL_HEADERS/ | External interface headers |
 
-The intended fork also retains the upstream xnulinux FKI, loader, patch and tool separation. Exact new x86_64 public paths must be verified against the integration branch before publication.
+This repository also contains the [AFK FKI reference](../fki-ko/README.md), [loader reference](../xnu-ko/), [XNU patches](../xnu-patches/) and [tools](../tools/). The pinned ARM64 sources in this tree and the matched x86_64 development binaries have distinct provenance. The [December 11 report](../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) identifies the shared x86_64 build.
 
 The pinned source is not a place for undocumented experiments. Keep source provenance and architecture-specific patches separate.
 

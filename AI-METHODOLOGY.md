@@ -54,6 +54,12 @@ The result is an incremental build with retained, hash-verified inputs, not a cl
 
 [Technical report](research/2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) | [Engineering narrative](research/monograph/dp361-first-complete-shared-monterey-build.md).
 
+## An ordinary test with a physical limit
+
+The December 11 integration on the central Linux development host used separate assignments for the loader, filesystem, open userspace and packaging checks. The HFS fix changed the shared kernel bytes. The integrator used that exact new kernel for the loan-plan reader and for all three public firmware builds. A reviewer could repeat the link, compare the package members and inspect the rejected inputs without loading a module.
+
+One result remained negative even though the new plan passed. The actual early CPU mappings still reached outside the proposed loans. The test kept those results side by side. No agreement between reviewers could turn the accepted data structure into a physical mapping. [December 11 component verification](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md)
+
 ## Tooling interruptions and historical record
 
 AI tooling interruptions are documented separately from kernel and test failures. The [November 26 support escalation](research/2026-11/history/ai-assisted-tooling-incident-2026-11-26.md) records the maintainer-reported disruption and subsequent observation without asserting a confirmed internal cause or resolution. Preserve authorization, isolation and host-ownership requirements. The [engineering history through CP612](research/2026-11/history/engineering-history-through-612.md) records the wider research progression.

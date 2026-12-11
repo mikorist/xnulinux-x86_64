@@ -1,8 +1,8 @@
 # Testing and evidence
 
-> **Project architecture:** XNULINUX follows AFK-surf: Linux retains PC hardware and drivers, FKI connects the separate XNU kernel, and Darwin provides the user environment. XNULINUX Hosted targets an existing Linux installation; XNU Fusion is a possible dedicated GNU GRUB package with Linux, FKI and XNU. Both share the XNU core and host-service architecture. Earlier XNU-only QEMU boots remain diagnostic evidence, not an installation route or required runtime layer. Full hosted execution and distribution remain unqualified; component licensing and distribution rights require review. See the [product plan](architecture.md#product-plan-hosted-first-dedicated-grub-boot-next).
-
 The platform is developed through independent build reproduction, cross-vendor CPU-model probes, negative controls, and separately qualified native hardware execution. A working kernel on one model is insufficient to establish PC-platform compatibility. See [platform scope and evidence](platform-scope.md).
+
+The [December 11 component report](../research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) separates the common link, ordinary process, packaging and physical execution results.
 
 ## Evidence classes
 
@@ -11,6 +11,8 @@ The platform is developed through independent build reproduction, cross-vendor C
 | Compile-only | A particular translation unit builds |
 | Relocatable link | A defined object set links as MH_OBJECT |
 | Strict executable link | Executable layout and symbol closure for the audited input set |
+| Ordinary Linux process | Behavior of the selected compiled code and its test inputs in a host process |
+| Linux foundation boot | Boot and driver observations on the recorded physical PC while Linux is running alone |
 | Standalone runtime | Observed kernel behavior in a specified guest |
 | Hosted runtime | Behavior through the Linux hosting boundary |
 | Physical hosted runtime | Behavior on an identified physical x86_64 Linux host, with CPU vendor and model recorded |
@@ -54,7 +56,7 @@ Record host and guest CPU, effective capabilities, accelerator, kernel, source a
 
 ## Historical strict replay through CP612
 
-CP561 introduced a strict offline Intel standalone evidence gate with 19 rejected negative controls. It distinguishes a diagnostic exit from verified HFS contents, ENOENT, unchanged disk, owned Darwin PID 1 in user mode and native Mach/BSD returns. CP602-604 recorded six qualifying Broadwell TCG UP runs. The corresponding Milan replays reach the RTC/lock-timeout observation boundary; they are not AMD PID 1 runs. CP525 native Linux SMCA inventory is distinct from XNU hardware execution. See [latest report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [native inventory context](../research/2026-11/hosted/amd-startup-498-555.md).
+CP561 introduced a strict offline Intel standalone evidence gate with 19 rejected negative controls. It distinguishes a diagnostic exit from verified HFS contents, ENOENT, unchanged disk, owned Darwin PID 1 in user mode and native Mach/BSD returns. CP602-604 recorded six qualifying Broadwell TCG UP runs. The corresponding Milan replays reach the RTC/lock-timeout observation boundary; they are not AMD PID 1 runs. CP525 native Linux SMCA inventory is distinct from XNU hardware execution. See [CP599-612 report](../research/2026-11/hosted/commpage-reproduction-599-612.md) and [native inventory context](../research/2026-11/hosted/amd-startup-498-555.md).
 
 ## Ordinary standalone boot acceptance
 

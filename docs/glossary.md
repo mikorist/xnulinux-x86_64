@@ -6,7 +6,8 @@
 | Darwin | The operating-system foundation used by macOS |
 | FKI | Foreign Kernel Interface between Linux and hosted XNU |
 | World switch | Architecture-specific transition between Linux and XNU execution contexts |
-| Hosted | XNU executes through the Linux hosting boundary |
+| Hosted | Target integration of XNU with an existing Linux installation through FKI |
+| Fusion | Target physical-PC system in which GRUB boots Linux Liquorix, which owns the hardware and hosts the shared XNU kernel |
 | Standalone | Independent XNU diagnostic execution, currently tested in QEMU |
 | TCG | QEMU software execution backend used in recorded standalone tests |
 | Mach-O | Object and executable format used by XNU |
@@ -17,7 +18,7 @@
 | pmap | Machine-dependent virtual-memory mapping layer |
 | VFS | Virtual filesystem layer |
 | vnode | Kernel representation of a filesystem object |
-| md0 | Memory-backed root device in the recorded fixture |
+| md0 | Memory-disk device. Its backing and geometry are specific to each root configuration |
 | KAT | Known-answer test |
 | POST | Diagnostic power-on self-test in the provider research |
 | ADR | Architecture decision record |

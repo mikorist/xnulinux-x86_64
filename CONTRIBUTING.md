@@ -5,7 +5,7 @@ Thank you for contributing to XNU for the PC, the x86_64 project derived from [x
 This is experimental kernel research. Contributions are welcome in the form of source changes, reproducible tests, technical documentation, dependency audits and reports of failed approaches. A build that fails for a well-understood reason can be a valuable contribution.
 
 > [!IMPORTANT]
-> XNU-only VM diagnostics and Linux-hosted XNU are distinct evidence classes, not separate product paths. State which path you tested. Do not load unqualified experimental kernel modules on a production host.
+> Identify the path you tested: standalone XNU, XNULINUX Hosted, or XNU Fusion. For each result, name the test environment. A successful Linux foundation boot on a PC proves only the Linux portion of that run.
 
 ## Start here
 
@@ -60,7 +60,7 @@ Stage specific reviewed paths, not the entire research archive. Keep unrelated c
 
 ## Licensing and privacy
 
-Keep original copyright and SPDX notices. Respect the existing APSL/GPL separation and third-party terms. Do not upload proprietary macOS components, private SDKs, credentials, identifying host data, raw entropy or large build trees. When rights are unclear, hold the affected material for review.
+Keep original copyright and SPDX notices. Respect the existing APSL/GPL separation and third-party terms. Do not upload proprietary macOS components, private SDKs, credentials, identifying host data, raw entropy or large build trees. Apply [What We Never Distribute](LICENSES/README.md#what-we-never-distribute) to Git history, archives and CI artifacts as well as the working tree. Hold material with unclear rights for review.
 
 For a security-sensitive report, follow [SECURITY.md](SECURITY.md) rather than posting sensitive details in a public issue.
 

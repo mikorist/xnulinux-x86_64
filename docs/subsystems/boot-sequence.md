@@ -1,6 +1,6 @@
 # Standalone boot sequence
 
-This diagram summarizes observed boundaries across the experimental kernel lineage, rather than claiming a single instruction trace of every stage.
+This diagram ends at the HFS reads recorded through CP154. Later standalone QEMU runs reached a project-owned Darwin PID 1. See the [qualification matrix](../qualification-matrix.md) for the Intel and AMD model results and the separate physical Linux tests.
 
 <details>
 <summary>Expand diagram</summary>
