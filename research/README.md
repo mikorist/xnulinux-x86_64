@@ -1,6 +1,6 @@
 # Research journal
 
-The research journal records the original test environment and measured boundary of each result. For the current candidate, use [December 11 shared Monterey component verification](2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) and [Current Status](../README.md#current-status). The [December 10 build](2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
+The research journal records the original test environment and measured boundary of each result. For the current candidate, use [December 12 Darwin desktop](2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md) and [Current Status](../README.md#current-status). The [December 10 build](2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
 
 ## DP361 interim update (December 5, 2026)
 

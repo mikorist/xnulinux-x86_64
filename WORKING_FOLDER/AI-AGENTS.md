@@ -25,3 +25,7 @@ Read WORKING_FOLDER/AGENTS.md and the public project state at the checked-out co
 Review the supplied technical claim against the public sources, exact revision, applicable requirements and supplied evidence. Distinguish observations, inference and uncertainty. Identify the strongest contrary explanation and missing evidence or controls. Do not mutate files, run development jobs, change Git state, or advance checkpoints. Missing private evidence is a limitation, not permission to access another system. Return specific findings and the next safe test or review question.
 
 Seek independent review when evidence conflicts, an unfamiliar mechanism matters, an approach repeats without progress, or consequences justify it. Do not create an automatic review quota or assume agreement constitutes qualification.
+
+## Visible runtime evidence
+
+The December 12 DP361 example separates guest-origin pixels, scripted input, a maintainer screenshot, actual negative provider tests and compiled fixes. Preserve the test medium, exact kernel identity and capture provenance; never infer FKI execution from a direct GRUB/XNU guest. [Case study](../research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md).

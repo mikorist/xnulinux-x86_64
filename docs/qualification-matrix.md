@@ -2,7 +2,7 @@
 
 ## Current Status
 
-The latest candidate is `bsp-exec` (R92). [Report](../research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md). The actual development image and all nine identities passed; eleven FKI imports remain withheld and DIRECT is refused. Linked RETHUNK is verified, not executed. Early console and timer lifecycle have modeled evidence only; active-thread timer IRQ delivery, recall/drain and actual TLB qualification remain open. No new hosted or physical execution.
+R94: actual standalone GRUB/XNU DP361 terminal and two-window software desktop on both CPU models, 15/15 PTY checks each and fourteen verified frames. R95: new owner image and linked RETHUNK verified, eleven Fusion imports held. R93 active ENTRY failed before foreign execution and exposed shutdown lockdep; the fix is built but not executed. Hosted modules linked only. Original Apple launchd, WindowServer, shared Hosted/Fusion execution and physical qualification remain open. [Report](../research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md).
 
 ### Previous BSP VM candidate (historical scope)
 

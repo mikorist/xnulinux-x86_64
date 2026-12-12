@@ -1,5 +1,9 @@
 # Changelog
 
+## December 12, 2026: Darwin terminal and two-window desktop (R93-R95)
+
+Actual standalone DP361 PTY shell and software desktop on both Intel/AMD TCG models; all fourteen saved frames verified. R93 active ENTRY refused and exposed shutdown lockdep; R95 image built, not executed. Hosted modules linked; Fusion DIRECT and eleven imports remain held. [Report](research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md).
+
 ## Shared Monterey BSP execution boundary (December 12, 2026)
 
 R91 and R92: two owner-built Linux images, exact external MODPOST and 27 to 11 withheld imports without changing export policy. R92 verifies the linked return thunk and return-site record. No module, DIRECT, hosted Monterey execution or release. [Research report](research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md).

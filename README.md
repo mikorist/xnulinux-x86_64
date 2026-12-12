@@ -18,17 +18,19 @@ A PC is a perfectly good computer. Why make it pretend to be a Mac? XNULINUX x86
 
 ## Current Status
 
-**December 12, 2026.** Two matching development Linux images are now built. The shared Monterey BSP candidate adds early console and timer lifecycle code, a smaller interval loader and a checked linked return to Linux. Actual external MODPOST retains eleven withheld imports. DIRECT remains held; no original Monterey BSP ran.
+**December 12, 2026.** Darwin now has a working development shell and a small two-window desktop on the standalone DP361 kernel. GRUB boots XNU directly in QEMU; this is not yet a working XNU Fusion or Hosted desktop. The shared R95 provider image is built and verified, with the next runtime test pending.
+
+![Darwin terminal and file browser, actual standalone guest output](docs/evidence/screenshots/dp361-darwin-desktop-file-read.png)
 
 | Environment | Evidence |
 | --- | --- |
-| Earlier QEMU TCG | Linux-owned first root and scoped recall/entry tests, not Monterey. |
-| New Monterey build | Two identical links, 1,118 objects, zero undefined symbols. |
-| Owner-built Linux image | R92 image and nine artifact identities verified; linked return thunk and return-site record checked. |
-| Loader | 13 imports, two exported, 11 withheld; exact external MODPOST fails. |
-| Runtime | No xnu.ko, DIRECT, asynchronous XNU timer IRQ or physical qualification. |
+| Intel and AMD-model QEMU TCG | 15/15 terminal checks each, real PTYs, processes and HFS+ reads. |
+| Standalone desktop | Two windows, focus, drag, close and reopen; all 14 archived frames independently reconstructed. |
+| Shared Monterey / R95 Linux | Repeatable XNU link and actual owner Linux image verified. |
+| Hosted | Both stock-target modules linked; 44 imports matched; not loaded. |
+| Fusion | Eleven withheld imports, DIRECT held. Original shared Monterey startup unexecuted. |
 
-**Next:** qualify the existing provider's service, timer, recall/drain and TLB contract before DIRECT. [Engineering report](research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md) · [Qualification matrix](docs/qualification-matrix.md#current-status) · [Machine-readable status](PROJECT-STATE.json).
+**Next:** qualify the actual provider, then replay the Darwin userspace and display workload through FKI. [Engineering report](research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md) · [Qualification matrix](docs/qualification-matrix.md#current-status) · [Machine-readable status](PROJECT-STATE.json).
 
 <a id="intended-architecture"></a>
 <a id="project-philosophy"></a>
@@ -87,7 +89,7 @@ Liam Proven covered the original ARM64 project for *The Register* on December 3,
 
 ## Research update
 
-The [December 12 report](research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md) records R91 and R92, both actual owner images, the reduced import boundary and linked RETHUNK check. The [December 11 report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) retains its earlier source and component scope.
+The [December 12 desktop report](research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md) records actual standalone Darwin terminal and desktop execution plus the R93 and R95 provider builds. The [earlier BSP execution report](research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md) preserves the earlier boundary.
 
 <a id="earlier-research-dp017-to-dp356"></a>
 

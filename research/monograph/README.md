@@ -1,6 +1,6 @@
 # Research monograph
 
-The chapters below follow the decisions and failures in journal order. The dated reports record later changes to the shared XNU kernel. For the current candidate, use [December 12 BSP execution boundary](../2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md) and [Current Status](../../README.md#current-status). The [December 10 build](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
+The chapters below follow the decisions and failures in journal order. The dated reports record later changes to the shared XNU kernel. For the current candidate, use [December 12 Darwin desktop](../2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md) and [Current Status](../../README.md#current-status). The [December 10 build](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
 
 ## DP361 interim update (December 5, 2026)
 
@@ -165,6 +165,10 @@ The real difficulty in a dual-kernel system is not getting two kernels to link. 
 ### December 12, 2026: The last eleven imports
 
 The actual Linux build made the failure precise. Instead of publishing every symbol to get a green MODPOST, the next loader removed sixteen irrelevant dependencies and retained the existing export gate. The linked return thunk now has its actual return-site record. [Read the engineering report](../2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md). No original BSP execution claimed.
+
+### December 12, 2026: A screen a human can use
+
+After years of Unix teaching us to love terminals, we finally have one of our own. Two Darwin processes, two windows, real files. GRUB starts the standalone reference; the shared Linux provider is still being qualified. [Read the engineering report](../2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md).
 
 [Back to research journal](../README.md)
 

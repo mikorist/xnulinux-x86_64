@@ -568,11 +568,18 @@
       "linux_tree": "5dd373b143651e6010b3f251f20e064cb02a02bb",
       "report": "research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md",
       "scope": "Owner image and linked RETHUNK verified; 11 withheld imports; no loadable module, DIRECT or runtime."
+    },
+    "shared_monterey_system_integration": {
+      "status": "HOLD_RUNTIME",
+      "kernel_sha256": "455f97d361b4e07b41da6701fd3d7667db2009ed69c6354798b3db9e502e359d",
+      "linux_tree": "aec5bd541b7ba86de59b885fbf063f62f02ccbfd",
+      "report": "research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md",
+      "scope": "R95 image verified, Hosted modules linked only, Fusion eleven imports held. R94 standalone desktop separate."
     }
   },
-  "next": "Continue R92 provider qualification from the verified bsp-exec image, with exact overlay provenance. No unchanged rebuild or DIRECT admission.",
+  "next": "Qualify the R95 provider and replay standalone Darwin userspace through the shared kernel when eligible. DIRECT remains held.",
   "references": {
-    "current_report": "research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md",
+    "current_report": "research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md",
     "build_report": "research/2026-11/checkpoint-613-620.md",
     "qualification_matrix": "docs/qualification-matrix.md",
     "roadmap": "docs/roadmap.md",
@@ -742,12 +749,12 @@
       ],
       "replacement_startup": "CP974 and CP982 scoped ordinary Broadwell-v2 TCG UP, both hosts; actual provider and psynch qualification HOLD",
       "latest_scoped_candidate": "DP361 scoped integrated kernel baseline: identical 1,114-input builds on both hosts, with owned PID 1 under Intel Broadwell-v2 and AMD EPYC-Milan-v1 QEMU TCG UP. Complete hosted, physical, original launchd and clean-source qualification remain HOLD.",
-      "latest_standalone_scoped_component": "December 10: the 1,118-object shared Monterey candidate reached owned Darwin PID 1 in standalone Broadwell-v2 TCG UP. Earlier DP361 Intel/AMD baseline remains separate; no new AMD, physical or hosted qualification."
+      "latest_standalone_scoped_component": "December 12 R94: same standalone DP361 ISO, Intel/AMD TCG, 15/15 TTY checks each and real two-window development desktop. Direct GRUB/XNU, not FKI."
     },
     "hosted_monterey": {
       "status": "HOLD",
       "priority": "Shared kernel and FKI integration with Fusion. First physical target: Kaby Lake.",
-      "latest_scoped_component": "December 12 R92: actual owner image and linked return verified, 11 withheld imports, DIRECT held.",
+      "latest_scoped_component": "December 12 R95: owner image verified; Hosted stock-target fki.ko and xnu.ko linked, 44 imports matched, not loaded; Fusion eleven held.",
       "architecture_selection": "AFK_SURF_LINUX_FKI_REFERENCE_SELECTED",
       "public_arm_fki_v0": "Historical reference only; current public module source v5"
     }
@@ -806,17 +813,18 @@
       },
       {
         "name": "Darwin applications",
-        "status": "PENDING"
+        "status": "IN_PROGRESS"
       },
       {
         "name": "Functional Linux-hosted PC desktop",
         "status": "PENDING"
       }
     ],
-    "report_date": "2026-12-11",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
+    "report_date": "2026-12-12",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md",
     "index": "research/2026-12/dp361-interim/README.md",
-    "report_id": "2026-12-11-linux-owned-execution-root"
+    "report_id": "2026-12-12-darwin-terminal-and-two-window-desktop",
+    "standalone_development_desktop": "R94 observed on Intel/AMD TCG; not complete Hosted PC desktop."
   },
   "product": {
     "name": "XNULINUX",
@@ -829,29 +837,34 @@
   },
   "current_status": {
     "date": "2026-12-12",
-    "title": "Shared Monterey BSP execution boundary: two owner builds",
-    "summary": "R91 and R92 Linux images built and verified. R92 links the corrected Linux return thunk and reduces withheld loader imports from 27 to 11 without changing export policy. No xnu.ko, DIRECT or original Monterey execution.",
-    "report": "research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md",
+    "title": "Darwin terminal and two-window desktop",
+    "summary": "A real standalone GRUB/XNU DP361 development shell and two-window desktop run on Intel and AMD TCG. R95 shared provider image built; Hosted modules linked only, eleven Fusion imports held and DIRECT refused. No original Apple launchd or WindowServer execution.",
+    "report": "research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md",
     "evidence": [
       {
-        "area": "Actual R91/R92 Linux images",
-        "environment": "Owner incremental Kbuild",
-        "result": "Both images built; nine R92 image identities and seventeen rollback files verified. Module.symvers unchanged."
+        "area": "Standalone Darwin terminal",
+        "environment": "Direct GRUB/XNU, Intel and AMD TCG",
+        "result": "15/15 checks each: HFS+, owned PID 1, Mach IPC, PTY, actual child processes and file I/O."
       },
       {
-        "area": "Monterey and loader",
-        "environment": "Incremental Mach-O and actual external MODPOST",
-        "result": "Two identical Monterey links; 23,340 external names, zero undefined. 13 loader imports, 11 withheld. No xnu.ko."
+        "area": "Two-window development desktop",
+        "environment": "Same standalone ISO, guest-rendered serial pixels and scripted X11 input",
+        "result": "Fourteen captures exactly reconstructed. Maintainer also opened desktop locally; not Apple WindowServer or FKI display."
       },
       {
-        "area": "Return to Linux",
-        "environment": "Final linked vmlinux inspection",
-        "result": "Corrected return thunk jump and one matching .return_sites record verified. Four inherited objtool warnings unchanged; boot-time alternatives untested."
+        "area": "R93 ENTRY runtime",
+        "environment": "Two-vCPU Intel/AMD TCG with PTI",
+        "result": "Both refused active entry rc=-95 before foreign instruction; shutdown lockdep warning observed. Missing TSC flags identified by source/binary inference."
       },
       {
-        "area": "Early console and timers",
-        "environment": "Source, link and process models",
-        "result": "Bound console and ARM/CANCEL/TAKE/WAIT retirement implemented. Four new Clang console warnings retained. Actual active-thread IRQ and original i386_init unobserved."
+        "area": "R95 owner image",
+        "environment": "Actual incremental Linux Kbuild",
+        "result": "Nine identities, three changed objects, 33 rollback files and linked RETHUNK verified. New image not booted."
+      },
+      {
+        "area": "Shared Monterey and loader",
+        "environment": "Incremental Mach-O / stock Hosted and Fusion MODPOST",
+        "result": "Two identical XNU links; Hosted modules link with 44 matching imports, not loaded. Fusion still has eleven held imports."
       },
       {
         "area": "First execution root, build #3",
@@ -864,45 +877,15 @@
         "result": "Separate entry selftest passed. The surviving vmlinux and System.map are for #4. The original #3 bzImage survives without its corresponding symbol pair."
       },
       {
-        "area": "Earlier standalone control",
-        "environment": "Single-vCPU QEMU TCG",
-        "result": "A DP361 kernel reached the project's PID 1 on Broadwell-v2 and EPYC-Milan-v1. The December 10 kernel repeated the Intel control. The December 11 image has no standalone execution result."
-      },
-      {
         "area": "Linux hardware foundation",
         "environment": "Physical PC",
         "result": "Stock Liquorix booted on all five listed PCs. These runs exercised Linux drivers. Physical XNU, Darwin userspace and a Fusion desktop remain untested."
-      },
-      {
-        "area": "Earlier component report: Shared XNU kernel",
-        "environment": "Cross-build and link",
-        "result": "Monterey 8020.140.41. One rebuilt HFS unit plus 1,117 retained objects yielded 23,339 external names and no undefined symbols."
-      },
-      {
-        "area": "Earlier component report: FKI and loader",
-        "environment": "Stock Linux Kbuild",
-        "result": "The rebuilt loader passed W=1 and MODPOST against the retained FKI. All 54 loader imports and 158 FKI imports matched. Neither module was loaded in this test."
-      },
-      {
-        "area": "Earlier component report: Darwin program and IPC",
-        "environment": "Ordinary Linux process and HFS+ tools",
-        "result": "Two target links reproduced wait4path. File extraction matched on a 16 MiB HFS+ volume. Eleven baseline and eleven corrected host cases ran, plus four MIG server tests. No Darwin process ran."
-      },
-      {
-        "area": "Earlier component report: Memory and packaging",
-        "environment": "Offline",
-        "result": "Three plans passed an independent C reader. The earlier component review found bootstrap aliases outside the grant. A source-built XNU cpio was byte-identical with synthetic Recovery absent, present or changed."
-      },
-      {
-        "area": "Earlier Hosted control",
-        "environment": "Isolated Linux guest",
-        "result": "Build15 returned through selected early XNU routines in Intel-model TCG. This was bounded early startup, before a hosted Darwin process."
       }
     ],
     "remaining": [
-      "Resolve the eleven withheld imports under the existing qualification and licensing contract; DIRECT still refuses before the worker.",
-      "Actual asynchronous timer delivery, service return, recall/drain and all-alias hardware TLB invalidation.",
-      "Original BSP, VM/Mach, Darwin PID 1 and separate Intel/AMD runtime qualification; no physical or release admission."
+      "R95 actual guest provider qualification, including clock prerequisites, recall/drain, timer and all-alias TLB; no fabricated capability.",
+      "Original shared Monterey startup and FKI-backed root, Darwin PID 1, Apple launchd and dynamic userspace.",
+      "Replay standalone shell/display through qualified Hosted and Fusion; physical, source and release qualification remain separate."
     ],
     "hardware": [
       {
@@ -957,13 +940,13 @@
     "kernel": {
       "version": "8020.140.41",
       "source_commit": "27b03b360a988dfd3dfdf34262bb0042026747cc",
-      "sha256": "d79ea597d708542e12bff535a5ef92b829d39a912a385f926e55cbfc945b8091",
+      "sha256": "455f97d361b4e07b41da6701fd3d7667db2009ed69c6354798b3db9e502e359d",
       "objects": 1118,
-      "retained_objects": 1114,
-      "bytes": 22857624,
+      "retained_objects": 1112,
+      "bytes": 22861504,
       "external_names": 23340,
       "undefined_symbols": 0,
-      "scope": "bsp-exec incremental Mach-O, no execution; earlier stock modules and firmware have separate identities."
+      "scope": "system-integration shared Monterey Mach-O, not executed. Standalone DP361 kernel has separate identity."
     },
     "linux_target": "7.3.5-2-liquorix-amd64",
     "fki_abi": 5,
@@ -977,7 +960,7 @@
     "hosted_execution": false,
     "original_launchd_executed": false,
     "development_baseline": "shared-execution-root-20261211",
-    "linux_tree": "5dd373b143651e6010b3f251f20e064cb02a02bb",
+    "linux_tree": "aec5bd541b7ba86de59b885fbf063f62f02ccbfd",
     "accepted_result_sha256": "13ce071feb15c45161936f00c942b70f5a0478706c816196b30ff65fb2ccc477",
     "earlier_component_build": {
       "report": "research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md",
@@ -993,15 +976,19 @@
       },
       "identities": "The retained fki_sha256, loader_sha256, public_firmware_sha256 and component_evidence_sha256 describe the earlier stock-target component report only. No loadable FKI/loader pair or firmware package is asserted for bsp-vm."
     },
-    "latest_candidate": "bsp-exec",
-    "candidate_receipt_sha256": "901d30ea5cd1f43dd864ed276b72eed3a0f21e93305a570a9edd8a2052b32d51",
-    "resident_loader_object_sha256": "7289b9d684a55d2ae1dd6861128ca980c3c54ef512ed2a7c38dcec0196ec039d",
+    "latest_candidate": "system-integration",
+    "candidate_receipt_sha256": "15d6555a6a5d005d7f585f1eaa917b78db3409586d0fe57a855eacc85cde5eed",
+    "resident_loader_object_sha256": "1704f1c7186f344e5e4b633d8f08a3dee81e36e0e88b8c8d7b156cc92231f564",
     "new_module_linked": false,
     "withheld_provider_exports": 11,
     "previous_execution_root_report": "research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md",
     "accepted_result_scope": "Earlier accepted Linux-owned execution-root baseline; current candidate receipt recorded separately.",
-    "owner_linux_image_sha256": "7c94703c8764cf4fbbf287ff0ff17448b8efd235860202e4cf66972d310acdd3",
+    "owner_linux_image_sha256": "43337fd4fad3047d5fd26737db0767d4c0ed7afd81f589e5b556908411304a28",
     "owner_linux_symvers_sha256": "6692e35a5c72ae124d1b4db4b1ac7598f25d76da853ae73508bb72d57a54331c",
-    "owner_build_review_sha256": "6059c6d48919b10deaf36e8fa90496327bae2bc90c5f06acc215588ab447ea0e"
+    "owner_build_review_sha256": "995842e58d5afba82821ef7c3afdc2f7adf01d8c89134ae04a13b0ef8c17bcb5",
+    "hosted_module_pair_linked": true,
+    "standalone_desktop_observed": true,
+    "standalone_desktop_scope": "Direct GRUB/XNU, DP361 TCG, development PID1, serial software display, scripted XCB input. Not a Fusion or Hosted boot.",
+    "desktop_screenshot": "docs/evidence/screenshots/dp361-darwin-desktop-file-read.png"
   }
 }

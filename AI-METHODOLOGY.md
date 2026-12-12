@@ -90,3 +90,7 @@ Public guides start with the practical question, explain abbreviations on first 
 Write public documentation for human readers from macOS, Hackintosh and Linux communities. Put the current scope and practical entry points before the research history; use precise technical English and restrained dry humor in introductory prose. Preserve the exact wording and meaning of evidence, historical records, license notices and safety boundaries. Personal acknowledgments are not contributor attribution or endorsements. The human maintainer owns editorial decisions; AI-assisted drafting must not invent authorship or results.
 
 The public reader-facing layout uses concise navigation, scoped status text, an intended-architecture diagram with a plain-text alternative and a separate evidence index. Detailed history remains accessible. Do not manufacture visual evidence, popularity claims or unsupported badges.
+
+## December 12: from a kernel to visible userspace
+
+The maintainer assigned parallel OpenAI Codex implementation areas for provider, startup, userspace, terminal and display. GPT-6.2 independently reproduced the archived terminal and pixel verification and checked the owner builds. The maintainer opened the resulting desktop locally. Separate negative R93 ENTRY results remain part of the record; no agreement or screenshot qualifies the shared provider. [Report](research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md).

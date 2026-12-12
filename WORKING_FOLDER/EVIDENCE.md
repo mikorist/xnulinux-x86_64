@@ -13,3 +13,7 @@ Count what was measured. A checksum list records artifact identities. A function
 Use the repository's public qualification matrix and current project state. If the required acceptance condition or proof is not public, record that limitation and seek maintainer clarification or independently establish the necessary evidence. Never silently reconstruct unavailable evidence from an old summary.
 
 Use templates/RESULT.md and templates/HANDOFF.md. These are documentation aids, not new gates or a replacement for the established checkpoint and review history.
+
+## DP361 desktop evidence
+
+R94: standalone GRUB/XNU, two TCG models, owned PID 1, independent PTYs and two windows. Saved raw guest records reconstruct fourteen identical-scope frames. R95 is a separate Linux image, not a boot observation. [Report](../research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md).

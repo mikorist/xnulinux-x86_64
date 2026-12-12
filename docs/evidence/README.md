@@ -18,6 +18,7 @@ These are linked reports, not downloadable kernel artifacts. Consult the [curren
 
 ## Screenshots and recordings
 
+- [R94 two-window Darwin desktop](screenshots/dp361-darwin-desktop-file-read.png), lossless guest capture, and [maintainer screenshot](screenshots/dp361-darwin-desktop-owner.png), cropped and palette-normalized. [Full report](../../research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md). Standalone GRUB/XNU, Intel and AMD TCG, not Fusion or Hosted.
 - [DP216 console capture](screenshots/dp216-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1196-1215/README.md).
 - [DP196 console capture](screenshots/dp196-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1176-1195/README.md).
 - [DP165 console capture](screenshots/dp165-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1156-1175/README.md).
