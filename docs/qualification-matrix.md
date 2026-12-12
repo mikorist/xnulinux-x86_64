@@ -2,6 +2,10 @@
 
 ## Current Status
 
+The latest candidate is `bsp-exec` (R92). [Report](../research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md). The actual development image and all nine identities passed; eleven FKI imports remain withheld and DIRECT is refused. Linked RETHUNK is verified, not executed. Early console and timer lifecycle have modeled evidence only; active-thread timer IRQ delivery, recall/drain and actual TLB qualification remain open. No new hosted or physical execution.
+
+### Previous BSP VM candidate (historical scope)
+
 The latest incremental candidate is `bsp-vm`, a successor to the accepted first-root baseline below. [Current report](../research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md).
 
 | Area | Recorded scope | Remaining |

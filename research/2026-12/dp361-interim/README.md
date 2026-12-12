@@ -6,7 +6,7 @@ DP361 is our kernel baseline for the hosted desktop; QEMU provides isolated kern
 
 The dated measurements on this page use the December 5 kernel. For the accepted execution-root baseline, see the [current qualification matrix](../../../docs/qualification-matrix.md#current-status). The [December 11 shared Monterey component report](reports/2026-12-11-shared-monterey-component-verification.md) records the earlier loader and userspace work.
 
-The latest [BSP, clock and VM integration report](reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) records the newer incremental candidate and reproducible negative MODPOST. No new runtime milestone.
+The latest [BSP execution boundary report](reports/2026-12-12-monterey-bsp-execution-boundary.md) records the two actual owner images, R91 and R92, and eleven remaining imports. The [BSP, clock and VM report](reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) retains its earlier component scope. No new runtime milestone.
 
 ## One kernel, two machines
 
@@ -94,3 +94,5 @@ This page is the baseline and index, not a replacement for the older DP chronolo
 - [December 11, 2026: A Linux-owned first execution root](reports/2026-12-11-linux-owned-execution-root.md). Synthetic TCG execution with active PTI; direct Monterey entry remains held.
 
 - [December 11, 2026: Monterey BSP, clock and VM integration](reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md). Unnumbered source, link and modeled component evidence; DIRECT held.
+
+- [December 12, 2026: Monterey, the last eleven imports, R91-R92](reports/2026-12-12-monterey-bsp-execution-boundary.md). Actual image builds, negative MODPOST and linked return verification; no runtime milestone.

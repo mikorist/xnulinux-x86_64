@@ -1,6 +1,6 @@
 # Research monograph
 
-The chapters below follow the decisions and failures in journal order. The dated reports record later changes to the shared XNU kernel. For the current candidate, use [December 11 BSP, clock and VM integration](../2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) and [Current Status](../../README.md#current-status). The [December 10 build](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
+The chapters below follow the decisions and failures in journal order. The dated reports record later changes to the shared XNU kernel. For the current candidate, use [December 12 BSP execution boundary](../2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md) and [Current Status](../../README.md#current-status). The [December 10 build](../2026-12/dp361-interim/reports/2026-12-10-first-complete-shared-monterey-build.md) has its own standalone observation.
 
 ## DP361 interim update (December 5, 2026)
 
@@ -161,6 +161,10 @@ This is a reviewed research update, not a new numbered chapter.
 ### December 11, 2026: From the first root to the real VM code
 
 The real difficulty in a dual-kernel system is not getting two kernels to link. It is keeping one kernel's ordinary startup assumptions from breaking the other's resource ownership. This evening's work connected three successive Monterey candidates: the owned entry and Idle successor, the shared Intel/AMD clock and CPU preparation, and the early VM/pmap and resident loader. A read-only header write moved into the loader. Late constants acquired a separate lifetime instead of making every constant writable. The module's negative MODPOST was reproduced rather than hidden. The original Monterey BSP has not executed, and no new numbered chapter or functional milestone is claimed. [Technical narrative](../2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md).
+
+### December 12, 2026: The last eleven imports
+
+The actual Linux build made the failure precise. Instead of publishing every symbol to get a green MODPOST, the next loader removed sixteen irrelevant dependencies and retained the existing export gate. The linked return thunk now has its actual return-site record. [Read the engineering report](../2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md). No original BSP execution claimed.
 
 [Back to research journal](../README.md)
 

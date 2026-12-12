@@ -1,5 +1,9 @@
 # Changelog
 
+## Shared Monterey BSP execution boundary (December 12, 2026)
+
+R91 and R92: two owner-built Linux images, exact external MODPOST and 27 to 11 withheld imports without changing export policy. R92 verifies the linked return thunk and return-site record. No module, DIRECT, hosted Monterey execution or release. [Research report](research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md).
+
 ## Shared Monterey BSP, clock and early VM integration (December 11, 2026)
 
 The real Monterey entry, Intel/AMD machine layer, RAW/TSC clock, early pmap and resident-loader paths now form one incremental candidate. Two identical Mach-O links and repeated component builds; 27 FKI exports remain held. No new Linux image, xnu.ko or hosted BSP execution. [Research report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md).

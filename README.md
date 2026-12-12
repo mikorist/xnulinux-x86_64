@@ -18,17 +18,17 @@ A PC is a perfectly good computer. Why make it pretend to be a Mac? XNULINUX x86
 
 ## Current Status
 
-**December 11, 2026.** The shared Monterey development candidate now links the real BSP entry, Intel/AMD machine preparation, a generation-bound clock, early VM/pmap adaptations and a resident loader. The new Mach-O and loader object reproduce byte for byte. The new provider image and loadable module are still missing; DIRECT remains held.
+**December 12, 2026.** Two matching development Linux images are now built. The shared Monterey BSP candidate adds early console and timer lifecycle code, a smaller interval loader and a checked linked return to Linux. Actual external MODPOST retains eleven withheld imports. DIRECT remains held; no original Monterey BSP ran.
 
 | Environment | Evidence |
 | --- | --- |
-| Earlier QEMU TCG | Linux-owned first root and scoped recall/entry tests, separate from Monterey. |
-| New Monterey build | 1,118 objects, seven rebuilt for the last link, 23,340 external names, zero undefined symbols. |
-| Target Linux and loader | W=1, objtool and partial links passed. MODPOST still rejects 27 withheld exports. |
-| Process fixtures | CPU discovery, clock conversion, pmap/alias checks, loader unwind and generation-scoped restart. No hardware qualification. |
-| Physical PCs | Five Linux-only foundation boots, not five XNU boots. |
+| Earlier QEMU TCG | Linux-owned first root and scoped recall/entry tests, not Monterey. |
+| New Monterey build | Two identical links, 1,118 objects, zero undefined symbols. |
+| Owner-built Linux image | R92 image and nine artifact identities verified; linked return thunk and return-site record checked. |
+| Loader | 13 imports, two exported, 11 withheld; exact external MODPOST fails. |
+| Runtime | No xnu.ko, DIRECT, asynchronous XNU timer IRQ or physical qualification. |
 
-**Next:** review the new provider and build the matching Linux image for exact MODPOST; qualify service and timer delivery, recall, drain and hardware TLB invalidation before DIRECT. The original Monterey BSP has not executed. [Engineering report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) · [Qualification matrix](docs/qualification-matrix.md#current-status) · [Machine-readable status](PROJECT-STATE.json).
+**Next:** qualify the existing provider's service, timer, recall/drain and TLB contract before DIRECT. [Engineering report](research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md) · [Qualification matrix](docs/qualification-matrix.md#current-status) · [Machine-readable status](PROJECT-STATE.json).
 
 <a id="intended-architecture"></a>
 <a id="project-philosophy"></a>
@@ -87,7 +87,7 @@ Liam Proven covered the original ARM64 project for *The Register* on December 3,
 
 ## Research update
 
-The [latest December 11 report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) follows the real Monterey entry, clock and VM/pmap integration through the resident-loader build and negative MODPOST. The [earlier execution-root report](research/2026-12/dp361-interim/reports/2026-12-11-linux-owned-execution-root.md) and [component report](research/2026-12/dp361-interim/reports/2026-12-11-shared-monterey-component-verification.md) retain their own execution and artifact scopes.
+The [December 12 report](research/2026-12/dp361-interim/reports/2026-12-12-monterey-bsp-execution-boundary.md) records R91 and R92, both actual owner images, the reduced import boundary and linked RETHUNK check. The [December 11 report](research/2026-12/dp361-interim/reports/2026-12-11-monterey-bsp-clock-and-vm-integration.md) retains its earlier source and component scope.
 
 <a id="earlier-research-dp017-to-dp356"></a>
 
