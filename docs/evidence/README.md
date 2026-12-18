@@ -18,6 +18,7 @@ These are linked reports, not downloadable kernel artifacts. Consult the [curren
 
 ## Screenshots and recordings
 
+- [Fusion XNU Astra Gold Recovery demo (2026-12-18, MP4)](videos/Fusion-XNU-Astra-Gold-Demo.mp4): owner-recorded experimental QEMU boot of Monterey 12.7.6 (21H1320), ending at the original Recovery language chooser. The accelerated video is 45.32 seconds long; this is playback duration, not a measured boot time. Keyboard, complete interactive Recovery, installation, desktop and physical hardware qualification remain open. This is a demonstration recording, not a kernel, installer or release artifact.
 - [R94 two-window Darwin desktop](screenshots/dp361-darwin-desktop-file-read.png), lossless guest capture, and [maintainer screenshot](screenshots/dp361-darwin-desktop-owner.png), cropped and palette-normalized. [Full report](../../research/2026-12/dp361-interim/reports/2026-12-12-darwin-terminal-and-two-window-desktop.md). Standalone GRUB/XNU, Intel and AMD TCG, not Fusion or Hosted.
 - [DP216 console capture](screenshots/dp216-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1196-1215/README.md).
 - [DP196 console capture](screenshots/dp196-grub-pid1.png) and [chronological report](../../research/2026-12/updates-1176-1195/README.md).
